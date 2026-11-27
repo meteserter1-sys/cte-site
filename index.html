@@ -346,6 +346,7 @@
   .news-tip{ position:absolute; top:0; transform:translate(-50%, -6px); pointer-events:none; padding:8px 12px; border-radius:14px; white-space:nowrap; font-size:12px; opacity:0; transition:opacity .12s; z-index:3;
     background:rgba(255,253,250,.86); border:1px solid #fff; -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); box-shadow:0 12px 28px -12px rgba(40,26,12,.45); }
   .news-tip b{ font-weight:700; } .news-tip .t{ color:var(--ink-3); font-size:10.5px; font-weight:600; }
+  .news-tip .k.hl{ white-space:normal; max-width:300px; align-items:flex-start; } .news-tip .k.hl i{ margin-top:4px; flex:none; }
   .news-tip .k{ display:flex; align-items:center; gap:6px; margin-top:2px; } .news-tip i{ width:8px; height:8px; border-radius:50%; display:inline-block; }
 
   .news-ticker{ display:flex; align-items:center; gap:12px; padding:7px 16px 7px 7px; margin-bottom:12px; overflow:hidden; border-radius:999px; }
@@ -593,6 +594,39 @@
     .sb-legs td::before{ content:attr(data-l); display:block; font-size:10px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-3); margin-bottom:3px; }
     .sb-legs td.sb-lbl::before{ content:none; }
     .sb-legs input.cell{ width:100%; box-sizing:border-box; }
+  }
+
+
+  /* ===== 2026-11-16, Mete: Sandbox 2 (beta) — free-form vessel builder. Reuses the .sb-* styles. */
+  .sb2-beta{ display:inline-block; margin-left:10px; padding:2px 9px; border-radius:999px; font-size:10.5px; font-weight:800; letter-spacing:.08em; vertical-align:middle; background:var(--orange-soft); color:var(--orange); }
+  .sb2-col{ display:flex; flex-direction:column; gap:14px; min-width:0; }
+  .sb2-h{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin:0 0 8px; }
+  .sb2-h b{ font-size:12px; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:var(--ink-2); }
+  .sb2-h span{ font-size:12px; font-weight:700; color:var(--ink-3); }
+  .sb2-warn{ margin:0 0 8px; padding:6px 10px; border-radius:10px; background:#fff3d6; color:#9a4a00; font-size:12.5px; font-weight:600; }
+  .sb2-note{ margin-top:8px; font-size:12px; color:var(--ink-3); font-weight:500; }
+  .sb2-row{ margin:0 0 8px; } .sb2-row label{ display:block; font-size:10.5px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--ink-3); margin:0 0 4px 12px; }
+  .sb2-check{ display:flex; align-items:center; gap:8px; margin:10px 2px 4px; font-size:13px; font-weight:600; cursor:pointer; }
+  .sb-select.sm{ display:inline-block; width:auto; max-width:100%; padding:6px 30px 6px 12px; font-size:13px; }
+  .sb2-legs input.cell{ width:62px; } .sb2-legs td.sb2-x{ width:22px; text-align:center; }
+  .sb2-legs td.sb2-calc{ font-weight:600; color:var(--ink-2); } .sb2-legs td.sb2-cfr{ font-weight:800; color:var(--ink); } .sb2-res td.sb-lbl{ white-space:normal; }
+  .sb2-legs .sb-select.sm{ padding:6px 28px 6px 12px; min-width:88px; }
+  @media (max-width:640px){
+    .sb2-legs tr:first-child{ display:none; }
+    .sb2-legs tr{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px 10px; padding:10px 0; border-bottom:1px solid var(--hair); position:relative; }
+    .sb2-legs td{ border:none; padding:0; text-align:left; white-space:normal; }
+    .sb2-legs td.sb2-x{ position:absolute; right:0; top:8px; width:auto; }
+    .sb2-legs td::before{ content:attr(data-l); display:block; font-size:10px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-3); margin-bottom:3px; }
+    .sb2-legs td.sb2-x::before{ content:none; }
+    .sb2-legs input.cell, .sb2-legs .sb-select.sm{ width:100%; box-sizing:border-box; }
+    .sb2-legs .sb-select.sm{ padding:7px 22px 7px 9px; font-size:12.5px; background-position:right 8px center; }
+    .sb2-res tr:first-child{ display:none; }
+    .sb2-res tr{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:4px 10px; padding:8px 0; border-bottom:1px solid var(--hair); }
+    .sb2-res td{ border:none; padding:0; text-align:left; white-space:normal; }
+    .sb2-res td.sb-lbl{ grid-column:1 / -1; } .sb2-res td.sb-na{ display:none; }
+    .sb2-res td::before{ content:attr(data-l); display:block; font-size:10px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-3); }
+    .sb2-res td.sb-lbl::before{ content:none; }
+    .sb2-res .sb-role{ display:inline-block; }
   }
 
   /* ===== 2026-10-05 (2), Mete: speed. The expensive part of a glass UI is backdrop blur over LARGE
@@ -3321,9 +3355,12 @@ let vnSupplyUI = { cargo: 'Corn', month: null, region: 'All' };
 // handleExcelImport) and this tab then died on its first line, import button included. A block
 // that is not shaped like a real import now falls back to the built-in figures, so the tab always
 // opens and the supply Excel can simply be imported again.
+// 2026-11-26 (Mete): the month list is the report year (Jan–Dec) plus any later months that already
+// carry on-the-way tonnage (Jan-27, Feb-27 …), so every per-month array has months.length cells (≥ 12).
 function vnSupplyValid(v){
-  const arr12 = a => Array.isArray(a) && a.length === 12;
-  return !!v && typeof v.asOf === 'string' && arr12(v.months) && v.months.every(m => typeof m === 'string') &&
+  const n = v && Array.isArray(v.months) ? v.months.length : 0;
+  const arr12 = a => Array.isArray(a) && a.length === n;
+  return !!v && typeof v.asOf === 'string' && n >= 12 && v.months.every(m => typeof m === 'string') &&
     Array.isArray(v.cargoes) && v.cargoes.length > 0 &&
     v.cargoes.every(c => c && typeof c.name === 'string' && arr12(c.arrivedNorth) && arr12(c.arrivedSouth)) &&
     Array.isArray(v.origins) && v.origins.every(o => o && typeof o.origin === 'string' && arr12(o.north) && arr12(o.south)) &&
@@ -3338,6 +3375,17 @@ function vnSupplyData(){
 function vnSupplyBroken(){ return !!state.vnSupply && vnSupplyData() !== state.vnSupply; }
 function vnSupplyCargoRow(name){ return vnSupplyData().cargoes.find(c => c.name === name); }
 function vnSupplyMonths(){ return vnSupplyData().months; }
+function vnSupplyN(){ return vnSupplyMonths().length; }
+// Month labels: the report year's months are "Jan".."Dec"; later months carry the year ("Jan-27").
+// The whole-year option is labelled with the year itself ("2026"; was "All" until 2026-11-26).
+function vnSupplyYearLabel(){ return (vnSupplyMonths()[0] || '2026').slice(0, 4); }
+function vnSupplyMonthLabel(i){
+  const m = vnSupplyMonths()[i]; if (!m) return '';
+  const y = m.slice(0, 4), mi = parseInt(m.slice(5, 7), 10) - 1;
+  return y === vnSupplyYearLabel() ? MONTHS_FULL[mi] : MONTHS_FULL[mi] + '-' + y.slice(2);
+}
+function vnSupplyMonthIdx(label){ for (let i = 0; i < vnSupplyN(); i++) if (vnSupplyMonthLabel(i) === label) return i; return -1; }
+function vnSupplyIsYear(month){ return month === vnSupplyYearLabel() || month === 'All'; }
 function vnSupplyCutoffMonthIdx(){
   const vs = vnSupplyData();
   return vs.months.indexOf((vs.asOf || '').slice(0, 7));
@@ -3353,7 +3401,7 @@ function formatDDMMYYYY(iso){
 // region: 'All' | 'North' | 'South'. Arrived-only (Dashboard/Excel's "Arrived" row), never on-the-way.
 function vnSupplyArrivedSeries(cargoName, region){
   const row = vnSupplyCargoRow(cargoName);
-  if (!row) return Array(12).fill(0);
+  if (!row) return Array(vnSupplyN()).fill(0);
   if (region === 'North') return row.arrivedNorth.slice();
   if (region === 'South') return row.arrivedSouth.slice();
   return row.arrivedNorth.map((v, i) => (v || 0) + (row.arrivedSouth[i] || 0));
@@ -3382,10 +3430,10 @@ function vnSupplyBoostedCutoffMonthVal(cargoName, region){
 // changes until the next Excel import fills the full 12-month arrays.
 function vnSupplyOnTheWaySeries(cargoName, region){
   const row = vnSupplyCargoRow(cargoName);
-  const out = Array(12).fill(0);
+  const out = Array(vnSupplyN()).fill(0);
   if (!row) return out;
   if (Array.isArray(row.otwLineup)){
-    for (let i = 0; i < 12; i++){
+    for (let i = 0; i < out.length; i++){
       const n = (row.otwNorth && row.otwNorth[i]) || 0, so = (row.otwSouth && row.otwSouth[i]) || 0;
       out[i] = (row.otwLineup[i] || 0) + (region === 'North' ? n : region === 'South' ? so : n + so);
     }
@@ -3468,12 +3516,13 @@ function vnSupplyKpiValues(){
   const cutoffIdx = vnSupplyCutoffMonthIdx();
   const avg = vnSupplyMonthlyAvg(cargo, region);
   const n = cutoffIdx + 1;
-  if (month === 'All'){
+  if (vnSupplyIsYear(month)){
+    // 2026-11-26: the year option ("2026") = the whole report year Jan–Dec, Arrived + On the way — same as the Excel Overview
     let a = 0, o = 0;
-    for (let i = 0; i <= cutoffIdx; i++){ a += arr[i] || 0; o += otw[i] || 0; }
+    for (let i = 0; i < 12; i++){ a += arr[i] || 0; o += otw[i] || 0; }
     return { selected: a + o, arrived: a, onTheWay: o, prev: null, avg: avg * n, isYtd: true, n };
   }
-  const idx = MONTHS_FULL.indexOf(month);
+  const idx = vnSupplyMonthIdx(month);
   const arrived = idx >= 0 ? (arr[idx] || 0) : 0;
   const onTheWay = idx >= 0 ? (otw[idx] || 0) : 0;
   const prev = idx > 0 ? (arr[idx - 1] || 0) + (otw[idx - 1] || 0) : null;
@@ -3481,10 +3530,10 @@ function vnSupplyKpiValues(){
 }
 
 function vnSupplyMonthValue(series, month, cutoffIdx){
-  if (month === 'All'){
-    let v = 0; for (let i = 0; i <= cutoffIdx; i++) v += series[i] || 0; return v;
+  if (vnSupplyIsYear(month)){
+    let v = 0; for (let i = 0; i < 12; i++) v += series[i] || 0; return v;
   }
-  const idx = MONTHS_FULL.indexOf(month);
+  const idx = vnSupplyMonthIdx(month);
   return idx >= 0 ? (series[idx] || 0) : 0;
 }
 
@@ -3544,7 +3593,7 @@ function vnSupplyMainChartSvg(width, height){
   const n = 12, gap = 8;
   const bw = Math.max(6, (w - gap * (n - 1)) / n);
   const yFor = v => padT + h - (v / maxV) * h;
-  const selIdx = vnSupplyUI.month === 'All' ? -1 : MONTHS_FULL.indexOf(vnSupplyUI.month);
+  const selIdx = vnSupplyIsYear(vnSupplyUI.month) ? -1 : vnSupplyMonthIdx(vnSupplyUI.month);   // chart shows the report year (12 bars), like the Excel Overview
 
   let bars = '', axisLabels = '';
   for (let i = 0; i < n; i++){
@@ -3623,7 +3672,11 @@ function vnSupplyChipRowGeneric(el, label, options, current, onPick, mobileSelec
 function vnSupplyControls(el){
   const vs = vnSupplyData();
   const cargoNames = vs.cargoes.map(c => c.name);
-  const monthOptions = MONTHS_FULL.slice(0, Math.max(0, vnSupplyLastMonthIdx() + 1)).concat(['All']);
+  // Jan..(last month with data in the report year), then the year itself ("2026"), then later months (Jan-27, Feb-27 …)
+  const lastIdx = vnSupplyLastMonthIdx(), monthOptions = [];
+  for (let i = 0; i <= Math.min(lastIdx, 11); i++) monthOptions.push(vnSupplyMonthLabel(i));
+  monthOptions.push(vnSupplyYearLabel());
+  for (let i = 12; i <= lastIdx; i++) monthOptions.push(vnSupplyMonthLabel(i));
 
   vnSupplyChipRowGeneric(el, 'Product', cargoNames, vnSupplyUI.cargo, (v) => { vnSupplyUI.cargo = v; renderVnSupplyTab(); }, true);
   vnSupplyChipRowGeneric(el, 'Month', monthOptions, vnSupplyUI.month, (v) => { vnSupplyUI.month = v; renderVnSupplyTab(); }, true);
@@ -3648,7 +3701,7 @@ function vnSupplyComparisonBox(el){
 
   const tile1 = document.createElement('div');
   tile1.className = 'news-tile';
-  tile1.innerHTML = `<div class="news-tile-head"><span class="news-tile-name">${k.isYtd ? 'YEAR TO DATE' : 'SELECTED MONTH'}</span></div>` +
+  tile1.innerHTML = `<div class="news-tile-head"><span class="news-tile-name">${k.isYtd ? 'YEAR ' + vnSupplyYearLabel() : 'SELECTED MONTH'}</span></div>` +
     `<div class="news-tile-val">${fmtVnsMT(k.selected)}</div><div class="news-tile-sub">${vnSupplyUI.cargo} · MT · ${vnSupplyUI.region}</div>` +
     `<div class="vns-split"><span>Arrived</span><b class="vns-cell-arrived">${fmtVnsMT(k.arrived)}</b></div>` +
     `<div class="vns-split"><span>On the way</span><b class="vns-cell-onway${k.onTheWay ? '' : ' zero'}">${fmtVnsMT(k.onTheWay)}</b></div>`;
@@ -3774,7 +3827,7 @@ function vnSupplySnapshotSection(el){
   const table = document.createElement('table');
   table.className = 'grid-table vns-snap-table';
   const thead = document.createElement('tr');
-  thead.innerHTML = `<th class="rowlabel">Product</th><th>${vnSupplyUI.month === 'All' ? 'Year to date' : 'Selected month'}</th><th>Arrived</th><th>On the way</th><th>Trend</th><th>Peak / Trough</th>`;
+  thead.innerHTML = `<th class="rowlabel">Product</th><th>${vnSupplyIsYear(vnSupplyUI.month) ? 'Year ' + vnSupplyYearLabel() : 'Selected month'}</th><th>Arrived</th><th>On the way</th><th>Trend</th><th>Peak / Trough</th>`;
   table.appendChild(thead);
 
   const vs = vnSupplyData();
@@ -3867,6 +3920,9 @@ function parseVnSupplyWorkbook(wb){
   const cutoffMonth = asOf.slice(0, 7);
   const reportYear = parseInt(asOf.slice(0, 4), 10);
   const months = Array.from({ length: 12 }, (_, i) => `${reportYear}-${String(i + 1).padStart(2, '0')}`);
+  const yearEnd = `${reportYear}-12`;
+  let lastExtra = null;                  // latest month after the report year that carries on-the-way tonnage
+  const noteExtra = (ym) => { if (ym > yearEnd && (!lastExtra || ym > lastExtra)) lastExtra = ym; };
 
   const wsAD = wb.Sheets['Arr Data'];
   if (!wsAD) throw new Error('This file has no "Arr Data" sheet.');
@@ -3884,12 +3940,38 @@ function parseVnSupplyWorkbook(wb){
   const missing = need.filter(k => col[k] < 0);
   if (missing.length) throw new Error(`Could not find these Arr Data columns: ${missing.join(', ')}.`);
 
+  for (let r = 1; r < adRows.length; r++){
+    const row = adRows[r]; if (!row || !row.length) continue;
+    const d = excelSerialToISODate(row[col.date]); if (!d || d <= asOf) continue;
+    if (String(row[col.syes] || '').trim().toLowerCase() === 'yes' || (Number(row[col.tbal]) || 0) > 0) noteExtra(String(row[col.month] || '').trim());
+  }
+  const wsLSpre = wb.Sheets['Lineup SUM'];
+  if (wsLSpre){
+    const pre = XLSX.utils.sheet_to_json(wsLSpre, { header: 1, raw: true, defval: '' });
+    const hi = vnSupplyFindHeaderRow(pre, ['cargo', 'tons', 'on-the-way period']);
+    if (hi >= 0){
+      const h = pre[hi].map(v => String(v || '').trim().toLowerCase());
+      const ti = h.indexOf('tons'), pi = h.findIndex(v => v.includes('on-the-way period'));
+      for (let r = hi + 1; r < pre.length; r++){
+        const row = pre[r]; if (!row) continue;
+        const p = excelSerialToISODate(row[pi]); if (p && (Number(row[ti]) || 0) > 0) noteExtra(p.slice(0, 7));
+      }
+    }
+  }
+  if (lastExtra){
+    let y = reportYear + 1, m = 1;
+    for (let guard = 0; guard < 6; guard++){
+      const ym = `${y}-${String(m).padStart(2, '0')}`; if (ym > lastExtra) break;
+      months.push(ym); m++; if (m > 12){ m = 1; y++; }
+    }
+  }
+  const M = months.length;
   const cargoMatrix = {}, originMap = {}, buyerMap = {}, sepBoost = {};
   // 2026-10-05: on-the-way per origin too (Origin breakdown shows Arrived + On the way as one total)
   const originRec = (cargo, origin) => {
     const ok = cargo + '|' + origin;
-    if (!originMap[ok]) originMap[ok] = { cargo, origin, north: Array(12).fill(0), south: Array(12).fill(0),
-      otwLineup: Array(12).fill(0), otwNorth: Array(12).fill(0), otwSouth: Array(12).fill(0) };
+    if (!originMap[ok]) originMap[ok] = { cargo, origin, north: Array(M).fill(0), south: Array(M).fill(0),
+      otwLineup: Array(M).fill(0), otwNorth: Array(M).fill(0), otwSouth: Array(M).fill(0) };
     return originMap[ok];
   };
   // 2026-10-02: on-the-way per month for ALL months (not just the cutoff month) — see vnSupplyOnTheWaySeries().
@@ -3914,12 +3996,12 @@ function parseVnSupplyWorkbook(wb){
     if (dateIso <= asOf){
       const mi = months.indexOf(monthTxt);
       if (mi < 0) continue;
-      if (!cargoMatrix[cargo]) cargoMatrix[cargo] = { north: Array(12).fill(0), south: Array(12).fill(0) };
+      if (!cargoMatrix[cargo]) cargoMatrix[cargo] = { north: Array(M).fill(0), south: Array(M).fill(0) };
       cargoMatrix[cargo][rk][mi] += vol;
       if (origin) originRec(cargo, origin)[rk][mi] += vol;
       if (buyer){
         const bk = cargo + '|' + buyer;
-        if (!buyerMap[bk]) buyerMap[bk] = { cargo, buyer, north: Array(12).fill(0), south: Array(12).fill(0) };
+        if (!buyerMap[bk]) buyerMap[bk] = { cargo, buyer, north: Array(M).fill(0), south: Array(M).fill(0) };
         buyerMap[bk][rk][mi] += vol;
       }
     } else {
@@ -3927,7 +4009,7 @@ function parseVnSupplyWorkbook(wb){
       const tbalVal = Number(row[col.tbal]) || 0;
       const mi = months.indexOf(monthTxt);
       if (mi >= 0){
-        if (!otwArr[cargo]) otwArr[cargo] = { north: Array(12).fill(0), south: Array(12).fill(0) };
+        if (!otwArr[cargo]) otwArr[cargo] = { north: Array(M).fill(0), south: Array(M).fill(0) };
         otwArr[cargo][rk][mi] += (isYes ? vol : 0) + tbalVal;
         if (origin) originRec(cargo, origin)[rk === 'north' ? 'otwNorth' : 'otwSouth'][mi] += (isYes ? vol : 0) + tbalVal;
       }
@@ -3963,7 +4045,7 @@ function parseVnSupplyWorkbook(wb){
           if (periodIso.slice(0, 7) === cutoffMonth) sepLineup[cargo] = (sepLineup[cargo] || 0) + tons;
           const pmi = months.indexOf(periodIso.slice(0, 7));
           if (pmi >= 0){
-            if (!otwLineup[cargo]) otwLineup[cargo] = Array(12).fill(0);
+            if (!otwLineup[cargo]) otwLineup[cargo] = Array(M).fill(0);
             otwLineup[cargo][pmi] += tons;
             cargoNamesSeen.add(cargo);
             const lsOrigin = lc.origin >= 0 ? String(row[lc.origin] || '').trim() : '';
@@ -3981,7 +4063,7 @@ function parseVnSupplyWorkbook(wb){
 
   const round1 = n => Math.round((n || 0) * 10) / 10;
   const cargoes = orderedNames.map(name => {
-    const m = cargoMatrix[name] || { north: Array(12).fill(0), south: Array(12).fill(0) };
+    const m = cargoMatrix[name] || { north: Array(M).fill(0), south: Array(M).fill(0) };
     const b = sepBoost[name] || { syesNorth: 0, syesSouth: 0, tbalNorth: 0, tbalSouth: 0 };
     return {
       name,
@@ -3989,9 +4071,9 @@ function parseVnSupplyWorkbook(wb){
       sepLineup: round1(sepLineup[name] || 0),
       sepSyesNorth: round1(b.syesNorth), sepSyesSouth: round1(b.syesSouth),
       sepTbalNorth: round1(b.tbalNorth), sepTbalSouth: round1(b.tbalSouth),
-      otwLineup: (otwLineup[name] || Array(12).fill(0)).map(round1),
-      otwNorth: (otwArr[name] ? otwArr[name].north : Array(12).fill(0)).map(round1),
-      otwSouth: (otwArr[name] ? otwArr[name].south : Array(12).fill(0)).map(round1),
+      otwLineup: (otwLineup[name] || Array(M).fill(0)).map(round1),
+      otwNorth: (otwArr[name] ? otwArr[name].north : Array(M).fill(0)).map(round1),
+      otwSouth: (otwArr[name] ? otwArr[name].south : Array(M).fill(0)).map(round1),
     };
   });
   if (!cargoes.length) throw new Error('No cargo rows found in Arr Data.');
@@ -4041,7 +4123,10 @@ function renderVnSupplyTab(){
   const vs = vnSupplyData();
   if (vnSupplyUI.month === null){
     const idx = vnSupplyCutoffMonthIdx();
-    vnSupplyUI.month = idx >= 0 ? MONTHS_FULL[idx] : 'Jan';
+    vnSupplyUI.month = idx >= 0 ? vnSupplyMonthLabel(idx) : 'Jan';
+  }
+  if (vnSupplyUI.month === 'All' || (!vnSupplyIsYear(vnSupplyUI.month) && vnSupplyMonthIdx(vnSupplyUI.month) < 0)){
+    vnSupplyUI.month = vnSupplyIsYear(vnSupplyUI.month) ? vnSupplyYearLabel() : vnSupplyMonthLabel(Math.max(0, vnSupplyCutoffMonthIdx()));
   }
   if (!vs.cargoes.some(c => c.name === vnSupplyUI.cargo)) vnSupplyUI.cargo = vs.cargoes[0] ? vs.cargoes[0].name : 'Corn';
 
@@ -4098,8 +4183,8 @@ const SB_SBM_VN = {
   '2M3C': SB_T([['SBM', 21000], ['UPR', 22500], ['BBNC', 12000]], '2M3C'),
 };
 const SB_CORN = {
-  '7C ARG': SB_T([['ARGCORN', 63000]], '7CARG'), '5C ARG': SB_T([['ARGCORN', 47000]], '5CARG'),
-  '7C BRA': SB_T([['BRACORN', 63000]], '7CBRA'), '5C BRA': SB_T([['BRACORN', 47000]], '5CBRA'),
+  '7C ARG': SB_T([['ARGCORN', 71500]], '7CARG'), '5C ARG': SB_T([['ARGCORN', 47500]], '5CARG'),
+  '7C BRA': SB_T([['BRACORN', 71500]], '7CBRA'), '5C BRA': SB_T([['BRACORN', 47500]], '5CBRA'),
 };
 const SB_MARKETS = {
   vietnam: {
@@ -4131,90 +4216,8 @@ const SB_MARKETS = {
     ind: { sbm: i => state.indonesia.indication[i] },
   },
 };
-const SB_KEY = 'cteSandbox.v1';
-function sbLoad(){ try { return JSON.parse(localStorage.getItem(SB_KEY) || 'null') || {}; } catch (_e){ return {}; } }
-function sbStore(obj){ try { localStorage.setItem(SB_KEY, JSON.stringify(obj)); return true; } catch (_e){ return false; } }
-const sbStored = sbLoad();
-let sbSel = Object.assign({ market: 'vietnam', month: new Date().getMonth(), combo: '5M2C', carry: false }, sbStored.last || {});
-let sbOv = {};                     // overrides: qty{leg}, fob{leg}, freight, cornSale, wheatSale, spSBM, spCorn
-function sbValidSel(){
-  if (!SB_MARKETS[sbSel.market]) sbSel.market = 'vietnam';
-  const m = SB_MARKETS[sbSel.market];
-  if (!m.combos[sbSel.combo]) sbSel.combo = Object.keys(m.combos)[0];
-  if (!(sbSel.month >= 0 && sbSel.month <= 11)) sbSel.month = 0;
-}
 // Pure calculation — `ov` overrides any live input. Returns every intermediate number for display.
-function sbCompute(sel, ov){
-  ov = ov || {};
-  const m = SB_MARKETS[sel.market], t = m.combos[sel.combo], i = sel.month, carry = !!sel.carry;
-  const prev = (i - 1 + 12) % 12, idxIndexed = carry ? prev : i;
-  const pick = (o, live) => (o === null || o === undefined) ? live : o;
-  const liveFreight = carry ? (m.freight(t.fk, i) + m.freight(t.fk, prev)) / 2 : m.freight(t.fk, i);
-  const freight = pick(ov.freight, liveFreight);
-  const spSBM = pick(ov.spSBM, carry ? spreadSBM(i) : 0);
-  const spCorn = pick(ov.spCorn, carry ? spreadCorn(i) : 0);
-  const cSale = pick(ov.cornSale, m.cornSale(i));
-  const sSale = pick(ov.sbmSale, null);          // 2026-10-22: SBM sale price — blank until the desk types one
-  const wSale = pick(ov.wheatSale, m.wheatSale(i));
-  const legs = t.legs.map(([code, q], k) => {
-    const p = SB_PRODUCTS[code];
-    const liveFob = p.fob(p.indexed ? idxIndexed : i);
-    const fob = pick(ov.fob && ov.fob[k], liveFob);
-    const qty = pick(ov.qty && ov.qty[k], q);
-    const sp = p.indexed ? (p.kind === 'sbm' ? spSBM : spCorn) : 0;
-    let cfr;
-    if (p.kind === 'sbm') cfr = freight / 1.1023 + fob + sp;
-    else if (p.kind === 'corn') cfr = freight / 0.39368 + fob + sp;
-    else cfr = freight + fob;
-    // 2026-10-22, Mete: main leg too — SBM sale / corn sale (one corn price for upriver and BB/NC) / wheat sale.
-    // P&L in USD: SBM $/st × st, corn ¢/bu → $ (39.37 bu/MT ÷ 100), wheat $/t × t. Main-leg P&L uses the
-    // CFR BEFORE top-off credits, so Total P&L never counts a top-off twice.
-    const sale = p.kind === 'corn' ? cSale : (p.kind === 'wheat' ? wSale : sSale);
-    let pnl = null;
-    if (sale !== null && sale !== undefined)
-      pnl = p.kind === 'corn' ? (sale - cfr) * qty * 0.3937 : p.kind === 'sbm' ? (sale - cfr) * qty * 1.1023 : (sale - cfr) * qty;
-    return { code, label: p.label, kind: p.kind, main: k === 0, qty, liveQty: q, fob, liveFob, sp, cfr, sale, pnl };
-  });
-  const main = legs[0];
-  const credit = legs.slice(1).reduce((a, l) => a + (l.pnl || 0), 0);
-  const otherCost = pick(ov.otherCost, null);
-  const anyPnl = legs.some(l => l.pnl !== null) || (otherCost !== null && otherCost !== undefined);
-  const totalPnl = anyPnl ? legs.reduce((a, l) => a + (l.pnl || 0), 0) + (otherCost || 0) : null;
-  const conv = main.kind === 'sbm' ? 1.1023 : (main.kind === 'corn' ? 0.39368 : 1);
-  const netRaw = main.qty ? main.cfr - credit / conv / main.qty : main.cfr;
-  const net = mround(netRaw, 0.5);
-  const fam = main.kind === 'corn' ? 'corn' : 'sbm';
-  const rf = m.repl[fam];
-  const repl = rf ? rf[carry ? 1 : 0](i).replacement : null;
-  const ind = m.ind[fam] ? m.ind[fam](i) : null;
-  return { m, t, legs, main, freight, liveFreight, spSBM, spCorn, cSale, wSale, sSale, otherCost, totalPnl, credit, net, netRaw, repl, ind, unit: SB_UNIT[main.kind], fam,
-           liveCornSale: m.cornSale(i), liveWheatSale: m.wheatSale(i), liveSpSBM: carry ? spreadSBM(i) : 0, liveSpCorn: carry ? spreadCorn(i) : 0 };
-}
 function sbFmt(v, d){ return (v === null || v === undefined || Number.isNaN(v)) ? '—' : v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); }
-function sbInput(value, live, onSet, money){
-  const inp = document.createElement('input');
-  inp.type = 'text'; inp.inputMode = 'decimal'; inp.autocomplete = 'off'; inp.spellcheck = false;
-  const changed = value !== live;
-  inp.className = 'cell' + (changed ? ' sb-ovr' : '') + (money && value < 0 ? ' sb-neg' : '');
-  inp.value = (value === null || value === undefined) ? '' : (money ? sbFmt(value, 0) : String(Math.round(value * 100) / 100));
-  cteMinusKeyboard(inp);
-  inp.title = 'Live value: ' + ((live === null || live === undefined) ? '—' : Math.round(live * 100) / 100);
-  inp.addEventListener('change', e => {
-    const raw = money ? e.target.value.replace(/,/g, '').trim() : e.target.value.replace(',', '.').trim();
-    const v = raw === '' ? null : parseFloat(raw);
-    onSet(Number.isNaN(v) ? null : v);
-    renderSandbox();
-  });
-  const wrap = document.createElement('span');
-  wrap.appendChild(inp);
-  if (changed){
-    const r = document.createElement('span');
-    r.className = 'sb-reset'; r.textContent = '↺'; r.title = 'Back to the live value';
-    r.addEventListener('click', () => { onSet(null); renderSandbox(); });
-    wrap.appendChild(r);
-  }
-  return wrap;
-}
 function sbSelect(label, options, value, onChange){
   const box = document.createElement('div');
   const l = document.createElement('label'); l.textContent = label; box.appendChild(l);
@@ -4225,171 +4228,384 @@ function sbSelect(label, options, value, onChange){
   box.appendChild(sel);
   return box;
 }
-function renderSandbox(){
+// ============================================================================================
+// SANDBOX 2 (beta, 2026-11-16, Mete): free-form vessel builder. Pick the products and the number
+// of holds for each, freely. Reads the same live Input data as Sandbox 1 (SB_MARKETS / SB_PRODUCTS)
+// and never writes to live data or Firestore; saved scenarios live in this browser only.
+// Agreed rules:
+//  - Default 10,000 MT per hold for corn and wheat (SBM 9,000 MT), editable per leg; max 7 holds.
+//  - Freight = lumpsum basis: basis line $/t x basis tonnage / this vessel's total tonnage. This is the
+//    same rule the desk's derived lines already use (5M2W = 5M2C x 66,000/68,000, 4M1C = 5C ARG x 59,500/53,000).
+//    A template that is still unchanged uses its own Input freight line, so it matches the other tabs exactly.
+//  - Every product shows its own CFR and P&L. Optional "credit top-offs to main" = the old net-CFR view
+//    (first leg is main, later legs' P&L credited back) and compares with the best replacement.
+// ============================================================================================
+const SB2_KEY = 'cteSandbox2.v1';
+// Default MT per hold. Corn / wheat: a full Panamax takes 71,500 MT over 7 holds (real intake). SBM: 9,000 (45,000 / 5 holds, from the 5M templates).
+const SB2_HOLD_MT = { sbm: 9000, corn: 71500 / 7, wheat: 71500 / 7 };
+const sb2DefQty = (product, holds) => Math.round(holds * SB2_HOLD_MT[product]);
+const SB2_MAX_HOLDS = 7;
+const SB2_BASES = {
+  '5M2C':  { label: '5M2C',   total: 66000 },
+  '4M3C':  { label: '4M3C',   total: 67500 },
+  '5CARG': { label: '5C ARG', total: 59500 },
+  '7CARG': { label: '7C ARG', total: 71500 },
+  '7CBRA': { label: '7C BRA', total: 71500 },
+};
+const SB2_MARKET_BASES = { vietnam: ['5M2C', '5CARG', '7CARG', '7CBRA'], malaysia: ['5M2C', '4M3C', '5CARG', '7CARG', '7CBRA'], indonesia: ['5M2C', '5CARG'] };
+const SB2_TPL_HOLDS = { '5M2C': [5, 2], '5M2W': [5, 2], '4M3C': [4, 1, 2], '3M4C': [3, 2, 2], '4M1C': [4, 1], '3M2C': [3, 1, 1], '2M3C': [2, 2, 1], '4M1W': [4, 1], '7C ARG': [7], '5C ARG': [5], '7C BRA': [7], '5C BRA': [5], '7M': [7], '5M': [5] };
+const SB2_TPL_BASIS = { '5M2C': '5M2C', '5M2W': '5M2C', '4M3C': '5M2C', '3M4C': '5M2C', '4M1C': '5CARG', '3M2C': '5CARG', '2M3C': '5CARG', '4M1W': '5CARG', '7C ARG': '7CARG', '5C ARG': '5CARG', '7C BRA': '7CBRA', '5C BRA': '5CARG' };
+function sb2Load(){ try { return JSON.parse(localStorage.getItem(SB2_KEY) || 'null') || {}; } catch (_e){ return {}; } }
+function sb2Store(o){ try { localStorage.setItem(SB2_KEY, JSON.stringify(o)); return true; } catch (_e){ return false; } }
+// A leg is chosen as Product (Corn / SBM / Wheat) + Origin (ARG / BRA) + Load port (Upriver / Top-off / PMX).
+// The three picks map onto the product codes the other tabs already use. Load port decides the pricing:
+// Upriver and PMX are indexed legs (futures spread in carry, previous-month FOB), Top-off is not.
+const SB2_PRODUCTS = ['corn', 'sbm', 'wheat'];
+const SB2_PROD_LABEL = { corn: 'Corn', sbm: 'SBM', wheat: 'Wheat' };
+const SB2_PORT_LABEL = { upriver: 'Upriver', topoff: 'Top-off', pmx: 'PMX' };
+// Every combination can be picked. Only the seven below have a live FOB series in Input; any other combination
+// has no auto price, so its FOB is typed by hand (the leg stays blank / '—' until it is).
+const SB2_ORIGINS = ['ARG', 'BRA'];
+const SB2_PORT_LIST = ['upriver', 'topoff', 'pmx'];
+const SB2_CODE = { 'corn|ARG|upriver': 'UPR', 'corn|ARG|topoff': 'BBNC', 'corn|ARG|pmx': 'ARGCORN', 'corn|BRA|pmx': 'BRACORN', 'sbm|ARG|upriver': 'SBM', 'sbm|BRA|pmx': 'BRZSBM', 'wheat|ARG|topoff': 'WHEAT' };
+const SB2_FROM_CODE = Object.fromEntries(Object.entries(SB2_CODE).map(([k, v]) => [v, k.split('|')]));
+function sb2Code(l){ return SB2_CODE[l.product + '|' + l.origin + '|' + l.port]; }
+function sb2Label(l){ return `${SB2_PROD_LABEL[l.product]} ${l.origin} ${SB2_PORT_LABEL[l.port]}`; }
+function sb2Fix(l){            // only guards against garbage values (e.g. from an old saved scenario)
+  if (!SB2_PROD_LABEL[l.product]) l.product = 'corn';
+  if (!SB2_ORIGINS.includes(l.origin)) l.origin = 'ARG';
+  if (!SB2_PORT_LIST.includes(l.port)) l.port = 'pmx';
+  return l;
+}
+function sb2NewLeg(product, origin, port, holds, qty){
+  const l = sb2Fix({ product, origin, port, holds, qty: 0, fob: null });
+  l.qty = (qty === null || qty === undefined) ? sb2DefQty(l.product, holds) : qty;
+  l.def = l.qty;        // what the MT reset (↺) returns to: a template's real intake, or holds x default MT per hold once holds are edited
+  return l;
+}
+function sb2LegFromCode(code, holds, qty){ const [p, o, port] = SB2_FROM_CODE[code]; return sb2NewLeg(p, o, port, holds, qty); }
+function sb2Default(){
+  return { market: 'vietnam', month: new Date().getMonth(), carry: false, tpl: null, credit: false, basis: 'auto',
+           legs: [sb2NewLeg('corn', 'ARG', 'pmx', 4), sb2NewLeg('wheat', 'ARG', 'topoff', 3)],
+           freight: null, cornSale: null, wheatSale: null, sbmSale: null, spSBM: null, spCorn: null, otherCost: null };
+}
+function sb2Valid(S){
+  const d = sb2Default();
+  S = Object.assign(d, S || {});
+  if (!SB_MARKETS[S.market]) S.market = 'vietnam';
+  if (!(S.month >= 0 && S.month <= 11)) S.month = d.month;
+  S.legs = (Array.isArray(S.legs) ? S.legs : []).map(l => {
+    if (!l) return null;
+    if (!l.product && l.code && SB2_FROM_CODE[l.code]){ const [p, o, port] = SB2_FROM_CODE[l.code]; l = Object.assign({}, l, { product: p, origin: o, port }); }   // older saved scenarios
+    if (!l.product) return null;
+    return sb2Fix({ product: l.product, origin: l.origin, port: l.port, holds: +l.holds || 0, qty: +l.qty || 0, def: +l.def || 0, fob: (l.fob === undefined ? null : l.fob) });
+  }).filter(Boolean).slice(0, 7);
+  S.legs.forEach(l => { if (!(l.def > 0)) l.def = sb2DefQty(l.product, l.holds); });
+  if (!S.legs.length) S.legs = d.legs;
+  if (S.tpl && !SB_MARKETS[S.market].combos[S.tpl]) S.tpl = null;
+  return S;
+}
+let sb2S; try { sb2S = sb2Valid(sb2Load().last); } catch (_e){ sb2S = sb2Valid(null); }   // a bad saved state must never break the rest of the app
+function sb2Remember(){ const st = sb2Load(); st.last = JSON.parse(JSON.stringify(sb2S)); sb2Store(st); }
+function sb2ClearOv(S){ S.freight = S.cornSale = S.wheatSale = S.sbmSale = S.spSBM = S.spCorn = S.otherCost = null; S.legs.forEach(l => { l.fob = null; }); }
+function sb2Basis(S, legs, total){
+  const allowed = SB2_MARKET_BASES[S.market];
+  if (S.basis && S.basis !== 'auto' && allowed.includes(S.basis)) return S.basis;
+  const tb = S.tpl && SB2_TPL_BASIS[S.tpl];
+  if (tb){ const k = (S.market === 'malaysia' && (S.tpl === '4M3C' || S.tpl === '3M4C')) ? '4M3C' : tb; if (allowed.includes(k)) return k; }
+  if (legs.some(l => l.product !== 'corn')) return '5M2C';
+  if (total >= 55000){ const k = legs[0].origin === 'BRA' ? '7CBRA' : '7CARG'; if (allowed.includes(k)) return k; }
+  return '5CARG';
+}
+// Pure calculation. Returns every intermediate number for display.
+function sb2Compute(S){
+  const m = SB_MARKETS[S.market], i = S.month, carry = !!S.carry, prev = (i - 1 + 12) % 12, idxI = carry ? prev : i;
+  const pick = (o, live) => (o === null || o === undefined) ? live : o;
+  const total = S.legs.reduce((a, l) => a + (l.qty || 0), 0);
+  const holds = S.legs.reduce((a, l) => a + (l.holds || 0), 0);
+  const line = k => carry ? (m.freight(k, i) + m.freight(k, prev)) / 2 : m.freight(k, i);
+  const tpl = S.tpl ? m.combos[S.tpl] : null;
+  const tplMatch = !!tpl && tpl.legs.length === S.legs.length && tpl.legs.every(([c, q], k) => sb2Code(S.legs[k]) === c && S.legs[k].qty === q);
+  const basisKey = sb2Basis(S, S.legs, total);
+  const B = SB2_BASES[basisKey];
+  let liveFreight = null, how = null;
+  if (tplMatch && (!S.basis || S.basis === 'auto')){ liveFreight = line(tpl.fk); how = { type: 'line', key: tpl.fk }; }
+  else if (total > 0){ const ref = line(basisKey); liveFreight = ref * B.total / total; how = { type: 'lump', key: B.label, ref, refTotal: B.total, total }; }
+  let freight = pick(S.freight, liveFreight);
+  if (!Number.isFinite(freight)) freight = null;      // missing Input data -> blank, never NaN
+  const spSBM = pick(S.spSBM, carry ? spreadSBM(i) : 0);
+  const spCorn = pick(S.spCorn, carry ? spreadCorn(i) : 0);
+  const cSale = pick(S.cornSale, m.cornSale(i));
+  const wSale = pick(S.wheatSale, m.wheatSale(i));
+  const sSale = pick(S.sbmSale, null);
+  const legs = S.legs.map((lg, k) => {
+    const code = sb2Code(lg), p = code ? SB_PRODUCTS[code] : null, kind = lg.product;
+    const indexed = lg.port !== 'topoff';            // Upriver / PMX = indexed, Top-off = current-month FOB, no spread
+    const liveFob = p ? p.fob(indexed ? idxI : i) : null;
+    const fob = pick(lg.fob, Number.isFinite(liveFob) ? liveFob : null);
+    const hasFob = Number.isFinite(fob) && freight !== null;
+    const sp = (indexed && kind !== 'wheat') ? (kind === 'sbm' ? spSBM : spCorn) : 0;
+    let cfr = null;
+    if (hasFob){
+      if (kind === 'sbm') cfr = freight / 1.1023 + fob + sp;
+      else if (kind === 'corn') cfr = freight / 0.39368 + fob + sp;
+      else cfr = freight + fob;
+    }
+    const sale = kind === 'corn' ? cSale : (kind === 'wheat' ? wSale : sSale);
+    const hasSale = cfr !== null && sale !== null && sale !== undefined;
+    const margin = hasSale ? sale - cfr : null;
+    let pnl = null;
+    if (hasSale) pnl = kind === 'corn' ? (sale - cfr) * lg.qty * 0.3937 : kind === 'sbm' ? (sale - cfr) * lg.qty * 1.1023 : (sale - cfr) * lg.qty;
+    return { k, code, auto: !!p, label: sb2Label(lg), kind, indexed, holds: lg.holds, qty: lg.qty, fob, liveFob, sp, cfr, sale, margin, pnl, unit: SB_UNIT[kind] };
+  });
+  const otherCost = pick(S.otherCost, null);
+  const anyPnl = legs.some(l => l.pnl !== null) || (otherCost !== null && otherCost !== undefined);
+  const totalPnl = anyPnl ? legs.reduce((a, l) => a + (l.pnl || 0), 0) + (otherCost || 0) : null;
+  const main = legs[0];
+  const conv = main.kind === 'sbm' ? 1.1023 : (main.kind === 'corn' ? 0.39368 : 1);
+  const credit = legs.slice(1).reduce((a, l) => a + (l.pnl || 0), 0);
+  const netRaw = main.cfr === null ? null : (main.qty ? main.cfr - credit / conv / main.qty : main.cfr);
+  const net = netRaw === null ? null : mround(netRaw, 0.5);
+  const fam = main.kind === 'corn' ? 'corn' : (main.kind === 'sbm' ? 'sbm' : null);
+  const rf = fam ? m.repl[fam] : null;
+  const repl = (rf && net !== null) ? rf[carry ? 1 : 0](i).replacement : null;
+  return { m, legs, main, total, holds, freight, liveFreight, how, tplMatch, basisKey, spSBM, spCorn, cSale, wSale, sSale, otherCost, totalPnl, credit, netRaw, net, repl,
+           liveCSale: m.cornSale(i), liveWSale: m.wheatSale(i), liveSpSBM: carry ? spreadSBM(i) : 0, liveSpCorn: carry ? spreadCorn(i) : 0 };
+}
+function sb2Input(value, live, onSet, o){
+  o = o || {};
+  const inp = document.createElement('input');
+  inp.type = 'text'; inp.inputMode = o.int ? 'numeric' : 'decimal'; inp.autocomplete = 'off'; inp.spellcheck = false;
+  const changed = live !== undefined && value !== live;
+  inp.className = 'cell' + (changed ? ' sb-ovr' : '') + (o.money && value < 0 ? ' sb-neg' : '');
+  inp.value = (value === null || value === undefined) ? '' : (o.money ? sbFmt(value, 0) : String(Math.round(value * 100) / 100));
+  cteMinusKeyboard(inp);
+  if (o.ph) inp.placeholder = o.ph;
+  if (live !== undefined) inp.title = (o.title ? o.title + ' · ' : '') + 'Live value: ' + ((live === null) ? '—' : Math.round(live * 100) / 100);
+  inp.addEventListener('change', e => {
+    const raw = o.money ? e.target.value.replace(/,/g, '').trim() : e.target.value.replace(',', '.').trim();
+    const v = raw === '' ? null : parseFloat(raw);
+    onSet(Number.isNaN(v) ? null : v);
+    sb2Remember(); renderSandbox2();
+  });
+  const wrap = document.createElement('span');
+  wrap.appendChild(inp);
+  if (changed){
+    const r = document.createElement('span');
+    r.className = 'sb-reset'; r.textContent = '↺'; r.title = 'Back to the live value';
+    r.addEventListener('click', () => { onSet(null); sb2Remember(); renderSandbox2(); });
+    wrap.appendChild(r);
+  }
+  return wrap;
+}
+function sb2Sel(options, value, onChange, cls){
+  const sel = document.createElement('select');
+  sel.className = 'sb-select' + (cls ? ' ' + cls : '');
+  options.forEach(([v, t]) => { const o = document.createElement('option'); o.value = String(v); o.textContent = t; if (String(v) === String(value)) o.selected = true; sel.appendChild(o); });
+  sel.addEventListener('change', () => { onChange(sel.value); sb2Remember(); renderSandbox2(); });
+  return sel;
+}
+function sb2Card(title, note){
+  const c = document.createElement('div'); c.className = 'sb-card sb2-card';
+  const h = document.createElement('div'); h.className = 'sb2-h'; h.innerHTML = `<b>${title}</b>` + (note ? `<span>${note}</span>` : '');
+  c.appendChild(h);
+  return c;
+}
+function renderSandbox2(){
   const el = document.getElementById('sandbox');
   if (!el) return;
-  sbValidSel();
-  const R = sbCompute(sbSel, sbOv);
+  sb2S = sb2Valid(sb2S);
+  const S = sb2S, R = sb2Compute(S), m = R.m;
   el.innerHTML = '';
   el.appendChild(sectionTitle('Sandbox'));
-  // --- dropdowns
-  const bar = document.createElement('div');
-  bar.className = 'sb-bar';
-  const reset = () => { sbOv = {}; };
-  bar.appendChild(sbSelect('Market', Object.entries(SB_MARKETS).map(([k, m]) => [k, m.label]), sbSel.market, v => { sbSel.market = v; reset(); sbValidSel(); sbRemember(); renderSandbox(); }));
-  bar.appendChild(sbSelect('Month', MONTHS_FULL.map((n, k) => [k, n]), sbSel.month, v => { sbSel.month = +v; reset(); sbRemember(); renderSandbox(); }));
-  bar.appendChild(sbSelect('Combination', Object.keys(SB_MARKETS[sbSel.market].combos).map(k => [k, k]), sbSel.combo, v => { sbSel.combo = v; reset(); sbRemember(); renderSandbox(); }));
-  bar.appendChild(sbSelect('Basis', [['0', 'Same month'], ['1', 'Carry']], sbSel.carry ? '1' : '0', v => { sbSel.carry = v === '1'; reset(); sbRemember(); renderSandbox(); }));
+
+  // ---- 1. setup bar
+  const bar = document.createElement('div'); bar.className = 'sb-bar';
+  bar.appendChild(sbSelect('Market', Object.entries(SB_MARKETS).map(([k, mm]) => [k, mm.label]), S.market, v => { S.market = v; sb2ClearOv(S); S.basis = 'auto'; if (!SB_MARKETS[v].combos[S.tpl]) S.tpl = null; sb2Remember(); renderSandbox2(); }));
+  bar.appendChild(sbSelect('Month', MONTHS_FULL.map((n, k) => [k, n]), S.month, v => { S.month = +v; sb2ClearOv(S); sb2Remember(); renderSandbox2(); }));
+  bar.appendChild(sbSelect('Basis', [['0', 'Same month'], ['1', 'Carry']], S.carry ? '1' : '0', v => { S.carry = v === '1'; sb2ClearOv(S); sb2Remember(); renderSandbox2(); }));
+  const tplNames = Object.keys(m.combos);
+  bar.appendChild(sbSelect('Start from template', [['', S.tpl ? 'Custom (keep legs)' : 'Custom']].concat(tplNames.map(k => [k, k])), S.tpl || '', v => {
+    if (!v){ S.tpl = null; }
+    else { S.tpl = v; S.legs = m.combos[v].legs.map(([c, q], k) => sb2LegFromCode(c, (SB2_TPL_HOLDS[v] || [])[k] || Math.max(1, Math.round(q / SB2_HOLD_MT[SB2_FROM_CODE[c][0]])), q)); S.credit = true; S.basis = 'auto'; sb2ClearOv(S); }
+    sb2Remember(); renderSandbox2();
+  }));
   el.appendChild(bar);
 
-  const grid = document.createElement('div');
-  grid.className = 'sb-grid';
-  // --- left: legs + inputs
-  const left = document.createElement('div');
-  left.className = 'sb-card';
-  const tbl = document.createElement('table');
-  tbl.className = 'sb-table sb-legs';
-  tbl.innerHTML = '<tr><th>Leg</th><th>Qty (MT)</th><th>FOB</th><th>CFR</th><th>Sale</th><th>P&amp;L ($)</th></tr>';
-  R.legs.forEach((l, k) => {
+  const grid = document.createElement('div'); grid.className = 'sb-grid';
+  const left = document.createElement('div'); left.className = 'sb2-col';
+  const right = document.createElement('div'); right.className = 'sb2-col';
+
+  // ---- 2. vessel plan (full width: Product · Origin · Load port · Holds · MT · FOB · Freight · CFR)
+  const c2 = sb2Card('Vessel plan', `${R.holds} / ${SB2_MAX_HOLDS} holds · ${sbFmt(R.total, 0)} MT`);
+  if (R.holds > SB2_MAX_HOLDS){ const w = document.createElement('div'); w.className = 'sb2-warn'; w.textContent = `More than ${SB2_MAX_HOLDS} holds — a Panamax carries ${SB2_MAX_HOLDS}.`; c2.appendChild(w); }
+  const tb = document.createElement('table'); tb.className = 'sb-table sb2-legs';
+  tb.innerHTML = '<tr><th>Product</th><th>Origin</th><th>Load port</th><th>Holds</th><th>MT</th><th>FOB</th><th>Freight ($/t)</th><th>CFR</th><th></th></tr>';
+  const cell = (label, cls) => { const t = document.createElement('td'); if (label) t.dataset.l = label; if (cls) t.className = cls; return t; };
+  S.legs.forEach((lg, k) => {
+    const L = R.legs[k];
     const tr = document.createElement('tr');
-    const td0 = document.createElement('td'); td0.className = 'sb-lbl';
-    td0.innerHTML = `${l.label}<span class="sb-role${l.main ? ' main' : ''}">${l.main ? 'MAIN' : 'TOP-OFF'}</span>`;
-    tr.appendChild(td0);
-    const tdQ = document.createElement('td'); tdQ.dataset.l = 'Qty (MT)';
-    tdQ.appendChild(sbInput(l.qty, l.liveQty, v => { sbOv.qty = sbOv.qty || {}; sbOv.qty[k] = v; }));
-    tr.appendChild(tdQ);
-    const tdF = document.createElement('td'); tdF.dataset.l = 'FOB';
-    tdF.appendChild(sbInput(l.fob, l.liveFob, v => { sbOv.fob = sbOv.fob || {}; sbOv.fob[k] = v; }));
-    tr.appendChild(tdF);
-    const tdC = document.createElement('td'); tdC.dataset.l = 'CFR'; tdC.innerHTML = `${sbFmt(l.cfr, 2)}<span class="sb-unit">${SB_UNIT[l.kind]}</span>`; tr.appendChild(tdC);
-    const noSale = l.sale === null || l.sale === undefined;
-    const tdS = document.createElement('td'); tdS.dataset.l = 'Sale'; if (noSale) tdS.classList.add('sb-na'); tdS.textContent = noSale ? '—' : sbFmt(l.sale, 1); tr.appendChild(tdS);
-    const tdP = document.createElement('td'); tdP.dataset.l = 'P&L ($)';
-    if (l.pnl === null){ tdP.textContent = '—'; tdP.classList.add('sb-na'); }
-    else { tdP.textContent = (l.pnl > 0 ? '+' : '') + sbFmt(l.pnl, 0); tdP.className = l.pnl >= 0 ? 'sb-pos' : 'sb-neg'; }
-    tr.appendChild(tdP);
-    tbl.appendChild(tr);
+    const t0 = cell('Product');
+    t0.appendChild(sb2Sel(SB2_PRODUCTS.map(p => [p, SB2_PROD_LABEL[p]]), lg.product, v => { lg.product = v; sb2Fix(lg); lg.def = lg.qty = sb2DefQty(lg.product, lg.holds); lg.fob = null; }, 'sm'));
+    tr.appendChild(t0);
+    const t1 = cell('Origin');
+    t1.appendChild(sb2Sel(SB2_ORIGINS.map(o => [o, o]), lg.origin, v => { lg.origin = v; lg.fob = null; }, 'sm'));
+    tr.appendChild(t1);
+    const t2 = cell('Load port');
+    t2.appendChild(sb2Sel(SB2_PORT_LIST.map(p => [p, SB2_PORT_LABEL[p]]), lg.port, v => { lg.port = v; lg.fob = null; }, 'sm'));
+    tr.appendChild(t2);
+    const t3 = cell('Holds');
+    t3.appendChild(sb2Input(lg.holds, undefined, v => { lg.holds = Math.max(0, Math.round(v || 0)); lg.def = lg.qty = sb2DefQty(lg.product, lg.holds); }, { int: true }));
+    tr.appendChild(t3);
+    const t4 = cell('MT');
+    t4.appendChild(sb2Input(lg.qty, lg.def, v => { lg.qty = (v === null || v < 0) ? lg.def : v; }));   // ↺ = back to holds x default MT per hold, never 0
+    tr.appendChild(t4);
+    const t5 = cell('FOB');
+    t5.appendChild(sb2Input(L.fob, L.liveFob, v => { lg.fob = v; }, { ph: L.auto ? '' : 'manual' }));
+    tr.appendChild(t5);
+    const t6 = cell('Freight ($/t)', 'sb2-calc'); t6.textContent = sbFmt(R.freight, 2); t6.title = 'Total freight on this leg: ' + sbFmt(R.freight * lg.qty, 0) + ' USD'; tr.appendChild(t6);
+    const t7 = cell('CFR', 'sb2-calc sb2-cfr'); t7.innerHTML = L.cfr === null ? '—' : `${sbFmt(L.cfr, 2)}<span class="sb-unit">${L.unit}</span>`; tr.appendChild(t7);
+    const t8 = cell('', 'sb2-x');
+    if (S.legs.length > 1){ const x = document.createElement('span'); x.className = 'sb-reset'; x.textContent = '×'; x.title = 'Remove this leg'; x.addEventListener('click', () => { S.legs.splice(k, 1); sb2Remember(); renderSandbox2(); }); t8.appendChild(x); }
+    tr.appendChild(t8);
+    tb.appendChild(tr);
   });
-  {
-    // Other cost (total USD, signed: a cost is entered as a negative number) and Total P&L
-    const tr = document.createElement('tr'); tr.className = 'sb-other';
-    const a = document.createElement('td'); a.className = 'sb-lbl'; a.textContent = 'Other cost (USD)'; tr.appendChild(a);
-    for (let c = 0; c < 4; c++){ const d = document.createElement('td'); d.className = 'sb-na'; tr.appendChild(d); }
-    const d = document.createElement('td'); d.dataset.l = 'USD';
-    d.appendChild(sbInput(R.otherCost, null, v => { sbOv.otherCost = v; }, true)); tr.appendChild(d);
-    tbl.appendChild(tr);
-    const tt = document.createElement('tr'); tt.className = 'sb-total';
-    const ta = document.createElement('td'); ta.className = 'sb-lbl'; ta.textContent = 'Total P&L'; tt.appendChild(ta);
-    for (let c = 0; c < 4; c++){ const d2 = document.createElement('td'); d2.className = 'sb-na'; tt.appendChild(d2); }
-    const tv = document.createElement('td'); tv.dataset.l = 'Total P&L ($)';
-    if (R.totalPnl === null){ tv.textContent = '—'; }
-    else { tv.textContent = (R.totalPnl > 0 ? '+' : '') + sbFmt(R.totalPnl, 0); tv.className = R.totalPnl >= 0 ? 'sb-pos' : 'sb-neg'; }
-    tt.appendChild(tv); tbl.appendChild(tt);
+  const sc = document.createElement('div'); sc.className = 'sb-scroll'; sc.appendChild(tb); c2.appendChild(sc);
+  if (S.legs.length < 7){
+    const add = document.createElement('button'); add.className = 'sb-btn'; add.style.marginTop = '8px'; add.textContent = '+ Add leg';
+    add.addEventListener('click', () => { S.legs.push(sb2NewLeg('corn', 'ARG', 'pmx', Math.max(1, SB2_MAX_HOLDS - R.holds))); sb2Remember(); renderSandbox2(); });
+    c2.appendChild(add);
   }
-  const sc1 = document.createElement('div'); sc1.className = 'sb-scroll'; sc1.appendChild(tbl); left.appendChild(sc1);
-  // assumptions
-  const tbl2 = document.createElement('table');
-  tbl2.className = 'sb-table';
-  tbl2.style.marginTop = '10px';
-  tbl2.innerHTML = '<tr><th>Assumption</th><th>Value</th><th></th></tr>';
-  const addRow = (label, val, live, setter, unit) => {
+  el.appendChild(c2);
+
+  // ---- 4. sale prices & costs
+  const c4 = sb2Card('Sale prices & costs');
+  const t4 = document.createElement('table'); t4.className = 'sb-table';
+  const row = (label, val, live, setter, unit, o) => {
     const tr = document.createElement('tr');
     const a = document.createElement('td'); a.className = 'sb-lbl'; a.textContent = label; tr.appendChild(a);
-    const b = document.createElement('td'); b.appendChild(sbInput(val, live, setter)); tr.appendChild(b);
+    const b = document.createElement('td'); b.appendChild(sb2Input(val, live, setter, o)); tr.appendChild(b);
     const c = document.createElement('td'); c.innerHTML = `<span class="sb-unit">${unit}</span>`; tr.appendChild(c);
-    tbl2.appendChild(tr);
+    t4.appendChild(tr);
   };
-  addRow(`Freight (${R.t.fk}${sbSel.carry ? ', avg. with prev. month' : ''})`, R.freight, R.liveFreight, v => { sbOv.freight = v; }, '$/t');
   const kinds = new Set(R.legs.map(l => l.kind));
-  const tops = new Set(R.legs.slice(1).map(l => l.kind));
-  if (kinds.has('sbm')) addRow('SBM sale price', R.sSale, null, v => { sbOv.sbmSale = v; }, '$/st basis');
-  if (kinds.has('corn')) addRow('Corn sale price', R.cSale, R.liveCornSale, v => { sbOv.cornSale = v; }, '¢/bu basis');
-  if (kinds.has('wheat')) addRow('Wheat sale price', R.wSale, R.liveWheatSale, v => { sbOv.wheatSale = v; }, '$/t');
-  if (sbSel.carry){
-    if (R.legs.some(l => l.kind === 'sbm' && SB_PRODUCTS[l.code].indexed)) addRow('SBM futures spread (prev. − this month)', R.spSBM, R.liveSpSBM, v => { sbOv.spSBM = v; }, '$/st');
-    if (R.legs.some(l => l.kind === 'corn' && SB_PRODUCTS[l.code].indexed)) addRow('Corn futures spread (prev. − this month)', R.spCorn, R.liveSpCorn, v => { sbOv.spCorn = v; }, '¢/bu');
+  if (kinds.has('corn')) row('Corn sale price', R.cSale, R.liveCSale, v => { S.cornSale = v; }, '¢/bu basis');
+  if (kinds.has('wheat')) row('Wheat sale price', R.wSale, R.liveWSale, v => { S.wheatSale = v; }, '$/t');
+  if (kinds.has('sbm')) row('SBM sale price', R.sSale, null, v => { S.sbmSale = v; }, '$/st basis');
+  if (S.carry){
+    if (R.legs.some(l => l.kind === 'sbm' && l.indexed)) row('SBM futures spread (prev. − this month)', R.spSBM, R.liveSpSBM, v => { S.spSBM = v; }, '$/st');
+    if (R.legs.some(l => l.kind === 'corn' && l.indexed)) row('Corn futures spread (prev. − this month)', R.spCorn, R.liveSpCorn, v => { S.spCorn = v; }, '¢/bu');
   }
-  const sc2 = document.createElement('div'); sc2.className = 'sb-scroll'; sc2.appendChild(tbl2); left.appendChild(sc2);
-  grid.appendChild(left);
+  row('Freight', R.freight, R.liveFreight, v => { S.freight = v; }, '$/t', { title: R.how ? (R.how.type === 'line' ? `Auto: ${R.how.key} freight line from Input` : `Auto: ${R.how.key} ${sbFmt(R.how.ref, 2)} × ${sbFmt(R.how.refTotal, 0)} ÷ ${sbFmt(R.how.total, 0)} MT`) : '' });
+  row('Other cost (USD, negative = cost)', R.otherCost, undefined, v => { S.otherCost = v; }, 'USD', { money: true });
+  c4.appendChild(t4);
+  left.appendChild(c4);
 
-  // --- right: result
-  const right = document.createElement('div');
-  right.className = 'sb-card';
-  const nOv = Object.keys(sbOv).length;
-  right.innerHTML = `<div class="sb-result"><div class="sb-cap">Net ${R.main.label} CFR · ${SB_MARKETS[sbSel.market].label} · ${MONTHS_FULL[sbSel.month]}${sbSel.carry ? ' (carry)' : ''}</div>`
-    + `<div class="sb-big">${sbFmt(R.net, 1)}<span class="sb-unit" style="font-size:14px">${R.unit}</span></div>`
-    + `<div class="sb-cap" style="margin-top:4px">${sbSel.combo}${nOv ? ' · scenario' : ' · live data'}</div></div>`;
-  const kv = (k, v, cls) => { const d = document.createElement('div'); d.className = 'sb-kv'; d.innerHTML = `<span>${k}</span><b class="${cls || ''}">${v}</b>`; right.appendChild(d); };
-  kv('Main leg CFR (before credits)', sbFmt(R.main.cfr, 2) + ' ' + R.unit);
-  if (R.legs.length > 1) kv('Top-off credit', ((R.netRaw - R.main.cfr) <= 0 ? '−' : '+') + sbFmt(Math.abs(R.netRaw - R.main.cfr), 2) + ' ' + R.unit, (R.netRaw - R.main.cfr) <= 0 ? 'sb-pos' : 'sb-neg');
-  if (R.repl !== null && R.repl !== undefined){
-    const d = R.net - R.repl;
-    kv('Best replacement', sbFmt(R.repl, 1));
-    kv('This scenario vs best replacement', (d > 0 ? '+' : '') + sbFmt(d, 1), d <= 0 ? 'sb-pos' : 'sb-neg');
+  // ---- 5. result
+  const c5 = sb2Card('Result', `${m.label} · ${MONTHS_FULL[S.month]}${S.carry ? ' (carry)' : ''}`);
+  const big = document.createElement('div'); big.className = 'sb-result';
+  if (S.credit){
+    big.innerHTML = `<div class="sb-cap">Net ${R.main.label} CFR</div><div class="sb-big">${sbFmt(R.net, 1)}${R.net === null ? '' : `<span class="sb-unit" style="font-size:14px">${R.main.unit}</span>`}</div>`;
+  } else {
+    const tp = R.totalPnl;
+    big.innerHTML = `<div class="sb-cap">Total P&amp;L</div><div class="sb-big ${tp === null ? '' : (tp >= 0 ? 'sb-pos' : 'sb-neg')}">${tp === null ? '—' : (tp > 0 ? '+' : '') + sbFmt(tp, 0)}<span class="sb-unit" style="font-size:14px">USD</span></div>`;
   }
-  // actions
+  c5.appendChild(big);
+  const rt = document.createElement('table'); rt.className = 'sb-table sb2-res';
+  rt.innerHTML = '<tr><th>Product</th><th>CFR</th><th>Margin</th><th>P&amp;L ($)</th></tr>';
+  R.legs.forEach(l => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td class="sb-lbl">${l.holds}× ${l.label}</td>`
+      + `<td data-l="CFR">${l.cfr === null ? '—' : sbFmt(l.cfr, 2) + '<span class="sb-unit">' + l.unit + '</span>'}</td>`
+      + `<td data-l="Margin" class="${l.margin === null ? 'sb-na' : (l.margin >= 0 ? 'sb-pos' : 'sb-neg')}">${l.margin === null ? '—' : (l.margin > 0 ? '+' : '') + sbFmt(l.margin, 2)}</td>`
+      + `<td data-l="P&amp;L ($)" class="${l.pnl === null ? 'sb-na' : (l.pnl >= 0 ? 'sb-pos' : 'sb-neg')}">${l.pnl === null ? '—' : (l.pnl > 0 ? '+' : '') + sbFmt(l.pnl, 0)}</td>`;
+    rt.appendChild(tr);
+  });
+  if (R.otherCost !== null && R.otherCost !== undefined){
+    const tr = document.createElement('tr'); tr.className = 'sb-other';
+    tr.innerHTML = `<td class="sb-lbl">Other cost</td><td class="sb-na"></td><td class="sb-na"></td><td data-l="USD" class="${R.otherCost >= 0 ? 'sb-pos' : 'sb-neg'}">${(R.otherCost > 0 ? '+' : '') + sbFmt(R.otherCost, 0)}</td>`;
+    rt.appendChild(tr);
+  }
+  const tt = document.createElement('tr'); tt.className = 'sb-total';
+  tt.innerHTML = `<td class="sb-lbl">Total P&amp;L</td><td class="sb-na"></td><td class="sb-na"></td><td data-l="Total ($)" class="${R.totalPnl === null ? 'sb-na' : (R.totalPnl >= 0 ? 'sb-pos' : 'sb-neg')}">${R.totalPnl === null ? '—' : (R.totalPnl > 0 ? '+' : '') + sbFmt(R.totalPnl, 0)}</td>`;
+  rt.appendChild(tt);
+  const sc5 = document.createElement('div'); sc5.className = 'sb-scroll'; sc5.appendChild(rt); c5.appendChild(sc5);
+
+  const cr = document.createElement('label'); cr.className = 'sb2-check';
+  const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !!S.credit;
+  cb.addEventListener('change', () => { S.credit = cb.checked; sb2Remember(); renderSandbox2(); });
+  cr.appendChild(cb); cr.appendChild(document.createTextNode(' Credit other legs to the first row (net CFR view)'));
+  c5.appendChild(cr);
+  if (S.credit){
+    const kv = (k, v, cls) => { const d = document.createElement('div'); d.className = 'sb-kv'; d.innerHTML = `<span>${k}</span><b class="${cls || ''}">${v}</b>`; c5.appendChild(d); };
+    kv('Main leg CFR (before credits)', R.main.cfr === null ? '—' : sbFmt(R.main.cfr, 2) + ' ' + R.main.unit);
+    if (R.legs.length > 1 && R.netRaw !== null) kv('Top-off credit', ((R.netRaw - R.main.cfr) <= 0 ? '−' : '+') + sbFmt(Math.abs(R.netRaw - R.main.cfr), 2) + ' ' + R.main.unit, (R.netRaw - R.main.cfr) <= 0 ? 'sb-pos' : 'sb-neg');
+    if (R.repl !== null && R.repl !== undefined){
+      const d = R.net - R.repl;
+      kv('Best replacement', sbFmt(R.repl, 1));
+      kv('This scenario vs best replacement', (d > 0 ? '+' : '') + sbFmt(d, 1), d <= 0 ? 'sb-pos' : 'sb-neg');
+    }
+  }
   const act = document.createElement('div'); act.className = 'sb-actions';
   const bSave = document.createElement('button'); bSave.className = 'sb-btn primary'; bSave.textContent = 'Save scenario';
   bSave.addEventListener('click', () => {
-    const name = (prompt('Scenario name', `${SB_MARKETS[sbSel.market].label} ${MONTHS_FULL[sbSel.month]} ${sbSel.combo}`) || '').trim();
+    // Default name = MARKET-COMBO-ORIGIN-MONTH, e.g. VN-3W4C-ARG-DEC (combo: holds + M/W/C per product, SBM first, corn last)
+    const mk = { vietnam: 'VN', malaysia: 'MSIA', indonesia: 'ID' }[S.market];
+    const hp = { sbm: 0, wheat: 0, corn: 0 }; S.legs.forEach(l => { hp[l.product] += l.holds; });
+    const combo = [['sbm', 'M'], ['wheat', 'W'], ['corn', 'C']].filter(([p]) => hp[p] > 0).map(([p, c]) => hp[p] + c).join('');
+    const origins = []; S.legs.forEach(l => { if (l.holds > 0 && !origins.includes(l.origin)) origins.push(l.origin); });
+    const def = [mk, combo, origins.join('+'), MONTHS_FULL[S.month].toUpperCase()].filter(Boolean).join('-');
+    const name = (prompt('Scenario name', def) || '').trim();
     if (!name) return;
-    const st = sbLoad(); st.saved = st.saved || [];
-    st.saved = st.saved.filter(x => x.name !== name);
-    st.saved.unshift({ name, sel: Object.assign({}, sbSel), ov: JSON.parse(JSON.stringify(sbOv)), at: Date.now() });
-    st.saved = st.saved.slice(0, 40);
-    st.last = Object.assign({}, sbSel);
-    if (!sbStore(st)) alert('This browser does not allow saving (private mode?). The scenario is not stored.');
-    renderSandbox();
+    const st = sb2Load(); st.saved = (st.saved || []).filter(x => x.name !== name);
+    st.saved.unshift({ name, S: JSON.parse(JSON.stringify(S)), at: Date.now() });
+    st.saved = st.saved.slice(0, 40); st.last = JSON.parse(JSON.stringify(S));
+    if (!sb2Store(st)) alert('This browser does not allow saving (private mode?). The scenario is not stored.');
+    renderSandbox2();
   });
   const bReset = document.createElement('button'); bReset.className = 'sb-btn'; bReset.textContent = 'Reset to live data';
-  bReset.addEventListener('click', () => { sbOv = {}; renderSandbox(); });
-  act.appendChild(bSave); act.appendChild(bReset);
-  right.appendChild(act);
-  const saved = (sbLoad().saved || []);
+  bReset.addEventListener('click', () => { sb2ClearOv(S); S.basis = 'auto'; sb2Remember(); renderSandbox2(); });
+  act.appendChild(bSave); act.appendChild(bReset); c5.appendChild(act);
+  const saved = sb2Load().saved || [];
   if (saved.length){
     const sv = document.createElement('div'); sv.className = 'sb-saved';
     saved.forEach(x => {
-      const c = document.createElement('span'); c.className = 'sb-chip'; c.title = 'Open this scenario';
-      c.textContent = x.name;
-      c.addEventListener('click', () => { sbSel = Object.assign({}, x.sel); sbOv = JSON.parse(JSON.stringify(x.ov || {})); sbValidSel(); sbRemember(); renderSandbox(); });
+      const c = document.createElement('span'); c.className = 'sb-chip'; c.title = 'Open this scenario'; c.textContent = x.name;
+      c.addEventListener('click', () => { sb2S = sb2Valid(JSON.parse(JSON.stringify(x.S))); sb2Remember(); renderSandbox2(); });
       const del = document.createElement('span'); del.className = 'x'; del.textContent = '×'; del.title = 'Delete';
-      del.addEventListener('click', e => { e.stopPropagation(); const st = sbLoad(); st.saved = (st.saved || []).filter(y => y.name !== x.name); sbStore(st); renderSandbox(); });
+      del.addEventListener('click', e => { e.stopPropagation(); const st = sb2Load(); st.saved = (st.saved || []).filter(y => y.name !== x.name); sb2Store(st); renderSandbox2(); });
       c.appendChild(del); sv.appendChild(c);
     });
-    right.appendChild(sv);
+    c5.appendChild(sv);
   }
-  grid.appendChild(right);
-  el.appendChild(grid);
-
+  right.appendChild(c5);
+  grid.appendChild(left); grid.appendChild(right); el.appendChild(grid);
   if (typeof liquidAll === 'function') liquidAll(el);
 }
-function sbRemember(){ const st = sbLoad(); st.last = Object.assign({}, sbSel); sbStore(st); }
-// Self-check used by the test harness: with no overrides the sandbox must reproduce every combo value
-// shown on the Vietnam / Malaysia / Indonesia tabs, for every month, same-month and carry.
-window.cteSandboxCheck = function(){
+// Self-check: every template (credit view, no overrides) must reproduce the value shown on the market tabs.
+window.cteSandbox2Check = function(){
   const bad = []; let n = 0;
   for (const [mk, m] of Object.entries(SB_MARKETS)){
     for (const combo of Object.keys(m.combos)){
       const fam = m.combos[combo].legs[0][0].includes('CORN') ? 'corn' : 'sbm';
-      for (let i = 0; i < 12; i++){
-        for (const carry of [false, true]){
-          const r = sbCompute({ market: mk, month: i, combo, carry }, {});
-          const ref = m.repl[fam][carry ? 1 : 0](i).vals[combo];
-          n++;
-          if (Math.abs(r.net - ref) > 1e-9) bad.push([mk, combo, i, carry, r.net, ref]);
-        }
+      for (let i = 0; i < 12; i++) for (const carry of [false, true]){
+        const S = sb2Valid({ market: mk, month: i, carry, tpl: combo, credit: true, basis: 'auto',
+          legs: m.combos[combo].legs.map(([c, q], k) => sb2LegFromCode(c, (SB2_TPL_HOLDS[combo] || [])[k] || 1, q)) });
+        const r = sb2Compute(S), ref = m.repl[fam][carry ? 1 : 0](i).vals[combo];
+        n++; if (Math.abs(r.net - ref) > 1e-9) bad.push([mk, combo, i, carry, r.net, ref]);
       }
     }
   }
   return { checked: n, mismatches: bad };
 };
+window.cteSandbox2State = function(){ const R = sb2Compute(sb2Valid(sb2S)); return { freight: R.freight, how: R.how, total: R.total, holds: R.holds, basis: R.basisKey, cfr: R.legs.map(l => l.cfr), pnl: R.legs.map(l => l.pnl), totalPnl: R.totalPnl, net: R.net, repl: R.repl }; };
 
 function renderAll(){
   renderResults();
   renderMYResults();
   renderIDResults();
   renderGlobalInputs();
-  if (document.body.dataset.tab === 'sandbox') renderSandbox();
+  if (document.body.dataset.tab === 'sandbox') renderSandbox2();
 }
 
 document.querySelectorAll('.tab').forEach(tab => {
@@ -4404,7 +4620,7 @@ document.querySelectorAll('.tab').forEach(tab => {
     if (tab.dataset.tab === 'historytab') renderHistoryTab();
     if (tab.dataset.tab === 'newstab') renderNewsTab();
     if (tab.dataset.tab === 'vnsupply') renderVnSupplyTab();
-    if (tab.dataset.tab === 'sandbox') renderSandbox();
+    if (tab.dataset.tab === 'sandbox') renderSandbox2();
     liquidAll(document.getElementById(tab.dataset.tab));
   });
 });
@@ -5077,6 +5293,56 @@ function newsCumSeries(product, xMin, xMax){
 }
 function newsCumAt(ev, t){ let v = 0; for (let i = 0; i < ev.length && ev[i].ms <= t; i++) v = ev[i].cum; return v; }
 
+// 2026-11-16 (Mete): the news index is drawn as CANDLES instead of a step line. Each candle is one time
+// bucket: open = cumulative index at the start of the bucket, close = after the headlines inside it,
+// wicks = highest / lowest level reached inside it. Green = the index rose (net bullish), red = it fell.
+// A bucket with no qualifying headline is a flat tick at the previous close, so every candle opens where
+// the last one closed. Same data and same filter as the old line (newsCumSeries); no decay in the chart.
+// Bucket length follows the visible span (Daily 2h, Weekly 6h, Monthly 1d, 1Y 1 week, 5Y 1 month) —
+// headlines are sparse, so finer buckets would be mostly empty. Buckets are aligned to Vietnam time
+// (NEWS_TZ, UTC+7, no DST). Tune the ladder in newsCandleBucket().
+const NEWS_CANDLE_OFF = 7 * 3600 * 1000;
+function newsCandleBucket(spanMs){
+  const H = 3600e3, D = 24 * H;
+  if (spanMs <= 12 * H) return 30 * 60e3;
+  if (spanMs <= 2 * D) return 2 * H;
+  if (spanMs <= 10 * D) return 6 * H;
+  if (spanMs <= 60 * D) return D;
+  if (spanMs <= 400 * D) return 7 * D;
+  return 'month';
+}
+function newsBucketEdges(xMin, xMax, B){
+  const edges = [], off = NEWS_CANDLE_OFF;
+  if (B === 'month'){
+    const d = new Date(xMin + off);
+    let y = d.getUTCFullYear(), m = d.getUTCMonth(), t = Date.UTC(y, m, 1) - off;
+    while (t < xMax){ edges.push(t); m++; t = Date.UTC(y, m, 1) - off; }
+    edges.push(t);
+    return edges;
+  }
+  const shift = B === 7 * 864e5 ? 4 * 864e5 : 0;      // weeks start on Monday (the epoch was a Thursday)
+  let t = Math.floor((xMin + off - shift) / B) * B + shift - off;
+  for (; t < xMax; t += B) edges.push(t);
+  edges.push(t);
+  return edges;
+}
+function newsBuildCandles(ev, xMin, xMax){
+  const edges = newsBucketEdges(xMin, xMax, newsCandleBucket(xMax - xMin)), out = [];
+  let i = 0, cum = 0;
+  for (let b = 0; b < edges.length - 1; b++){
+    const a = edges[b], z = edges[b + 1], o = cum;
+    let hi = o, lo = o;
+    const items = [];
+    while (i < ev.length && ev[i].ms < z){
+      const e = ev[i];
+      items.push({ ms: e.ms, d: e.cum - cum, headline: e.headline, direction: e.direction, impact: e.impact, breaking: e.breaking });
+      cum = e.cum; hi = Math.max(hi, cum); lo = Math.min(lo, cum); i++;
+    }
+    out.push({ a, z, o, c: cum, h: hi, l: lo, items });
+  }
+  return out;
+}
+
 // ── Price-anomaly alert ("flash haber" safety net, README item 14B) ─────────────────────────────
 // 2026-09-15, Mete: "%1 artar veya azalırsa sistem alarm versin." No matter how far the collector's
 // source list grows (items 12/13/14A), some flash headline will always slip through uncollected —
@@ -5117,6 +5383,16 @@ function medianClose(bars){
 // bars and leave the chart/tile pointing at the last good tick (107.38) instead of the glitch.
 const INTRADAY_DESPIKE_N = 5;
 const INTRADAY_SANITY_PCT = 3.0;
+// 2026-11-27 (Mete): grains run on a fixed contract (ZWH27 / ZCH27 / ZMH27, auto-rolling — see
+// collector.py active_contract). `intraday` is that contract; its own daily closes are `barsContract`.
+// Anything compared with the live price (prev. close %, intraday sanity check, Daily/Weekly/Monthly
+// chart) must use the contract's dailies, not the continuous `bars` (other month → spread). The
+// continuous `bars` remain for the 1Y/5Y chart only. Brent has no barsContract and keeps `bars`.
+function priceDailyRef(rec){
+  if (!rec) return [];
+  if (Array.isArray(rec.barsContract) && rec.barsContract.length) return rec.barsContract;
+  return Array.isArray(rec.bars) ? rec.bars : [];
+}
 function cleanIntraday(bars, dailyBars){
   if (!Array.isArray(bars) || bars.length < 3) return Array.isArray(bars) ? bars.slice() : [];
   const half = Math.floor(INTRADAY_DESPIKE_N / 2);
@@ -5145,7 +5421,7 @@ function computePriceAnomalies(){
   const now = Date.now();
   for (const product of PRICE_PRODUCTS){
     const rec = newsPrices[product];
-    const intraday = rec && Array.isArray(rec.intraday) ? cleanIntraday(rec.intraday, rec.bars) : [];
+    const intraday = rec && Array.isArray(rec.intraday) ? cleanIntraday(rec.intraday, priceDailyRef(rec)) : [];
     if (intraday.length < 2) continue;
     const last = intraday[intraday.length - 1];
     if (now - last.t > NEWS_ANOMALY_STALE_MS) continue;
@@ -5590,7 +5866,7 @@ function renderNewsBody(){
 function newsLatestPrice(product){
   const rec = newsPrices[product];
   if (!rec) return null;
-  const daily = Array.isArray(rec.bars) ? rec.bars : [];
+  const daily = priceDailyRef(rec);
   const intraday = Array.isArray(rec.intraday) ? cleanIntraday(rec.intraday, daily) : [];
   const live = intraday.length ? intraday[intraday.length - 1] : (daily.length ? daily[daily.length - 1] : null);
   if (!live) return null;
@@ -5642,7 +5918,7 @@ function newsDaySeries(product){
   const rec = newsPrices[product];
   if (!rec || !Array.isArray(rec.intraday)) return [];
   const since = Date.now() - 24 * 3600 * 1000;
-  return cleanIntraday(rec.intraday, Array.isArray(rec.bars) ? rec.bars : []).filter(b => b.t >= since).sort((a, b) => a.t - b.t);
+  return cleanIntraday(rec.intraday, priceDailyRef(rec)).filter(b => b.t >= since).sort((a, b) => a.t - b.t);
 }
 
 function renderNewsSummary(){
@@ -5670,7 +5946,7 @@ function renderNewsSummary(){
       spark = `<svg class="spark" viewBox="0 0 120 32" preserveAspectRatio="none"><path d="${newsSmoothPath(P)}" fill="none" stroke-width="1.8" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
     }
     const pxCls = 'px' + (q && q.unreliable ? ' unreliable' : '');
-    const pxTitle = `${PRICE_LABELS[p] || ''}${q && q.unreliable ? ' — intraday feed looks off right now, showing last daily close instead' : ''}`;
+    const pxTitle = `${PRICE_LABELS[p] || ''}${newsPrices[p] && newsPrices[p].contract ? ' ' + newsPrices[p].contract : ''}${q && q.unreliable ? ' — intraday feed looks off right now, showing last daily close instead' : ''}`;
     const head = `<div class="name">${p}<span class="mini-dot"></span></div>`;
     tile.innerHTML = isFreight
       ? head + `<div class="net">${q ? newsFmtPrice(q.price) : '—'}<small>Brent</small></div><div class="px" title="${pxTitle}">${chg}</div>${hl}${spark}`
@@ -5738,8 +6014,12 @@ function renderNewsChart(){
   const ev = priceOnly ? [] : newsCumSeries(product, xMin, xMax);
   const priceRec = newsPrices[product];
   const useIntraday = rangeDef.key === '1D';
-  const rawBars = priceRec && Array.isArray(useIntraday ? priceRec.intraday : priceRec.bars)
-    ? (useIntraday ? cleanIntraday(priceRec.intraday, priceRec.bars) : priceRec.bars) : [];
+  // Daily = contract intraday; Weekly/Monthly = contract dailies; 1Y/5Y = continuous series (more history)
+  const useContractDaily = !useIntraday && rangeDef.days <= 31 && priceRec && Array.isArray(priceRec.barsContract) && priceRec.barsContract.length > 1;
+  const rawBars = !priceRec ? [] : useIntraday
+    ? (Array.isArray(priceRec.intraday) ? cleanIntraday(priceRec.intraday, priceDailyRef(priceRec)) : [])
+    : (useContractDaily ? priceRec.barsContract : (Array.isArray(priceRec.bars) ? priceRec.bars : []));
+  const shownSymbol = priceRec && priceRec.contract && (useIntraday || useContractDaily) ? priceRec.contract : '';
   const bars = rawBars.filter(b => b.t >= xMin && b.t <= xMax).sort((a, b) => a.t - b.t);
   const hasPrice = bars.length >= 2, hasNet = ev.length >= 1;
 
@@ -5770,13 +6050,13 @@ function renderNewsChart(){
   }
   const cumNow = ev.length ? ev[ev.length - 1].cum : 0;
   const sinceFmt = (xMax - xMin) <= 1.05 * 86400000 ? { hour: '2-digit', minute: '2-digit', hour12: false } : { day: '2-digit', month: 'short' };
-  left.innerHTML = `<div class="news-chart-title">${product} · ${PRICE_LABELS[product] || 'price'}${priceOnly ? '' : ' and news index'}</div>` +
+  left.innerHTML = `<div class="news-chart-title">${product} · ${PRICE_LABELS[product] || 'price'}${shownSymbol ? ' (' + shownSymbol + ')' : (priceRec && priceRec.contract ? ' (continuous)' : '')}${priceOnly ? '' : ' and news index'}</div>` +
     `<div class="news-chart-big">${big}</div>` +
     (priceOnly ? '' : `<div class="news-chart-sub">news index <b class="${cumNow > 0 ? 'up' : cumNow < 0 ? 'down' : ''}">${ev.length ? newsFmtSigned(cumNow) : '0'}</b> since ${newsFmt(xMin, sinceFmt)} · net 24h <b class="${now.net > 0 ? 'up' : now.net < 0 ? 'down' : ''}">${now.n ? newsFmtSigned(now.net) : '—'}</b> · ${now.bull} bullish / ${now.bear} bearish · ${count} in ${NEWS_HISTORY_DAYS}d</div>`);
   head.appendChild(left);
   const legend = document.createElement('div');
   legend.className = 'news-legend';
-  legend.innerHTML = `<span><i style="background:var(--orange)"></i>Price</span>` + (priceOnly ? '' : `<span><i style="background:#2a2420"></i>News index</span>`);
+  legend.innerHTML = `<span><i style="background:var(--orange)"></i>Price</span>` + (priceOnly ? '' : `<span><i style="background:#1f9d61;width:7px;margin-right:2px"></i><i style="background:#e0463c;width:7px">&#8203;</i>News index</span>`);
   legend.appendChild(zoomBar());          // + / − (and reset while zoomed) sit with the legend, clear of the lines
   head.appendChild(legend);
   head.appendChild(renderNewsRangeBar());
@@ -5799,19 +6079,36 @@ function renderNewsChart(){
   const full = (host && host.clientWidth) || 1000;
   const W = Math.max(340, (window.innerWidth > 1100 ? full - 330 - 12 : full) - 38);
   const showNet = !priceOnly && hasNet;
+  const candles = showNet ? newsBuildCandles(ev, xMin, xMax) : [];
   const padL = showNet ? 46 : 6, padR = hasPrice ? 58 : 14, top = 24;
-  const hP = 236;
-  const Ht = top + hP + 24, bot = top + hP;
+  // 2026-11-16 (Mete): two panes — price on top, news index (one candle per headline) underneath, one shared time axis + crosshair.
+  const pT = top, pH = hasPrice ? (showNet ? 190 : 236) : 0;
+  const nT = hasPrice ? top + pH + 30 : top, nH = showNet ? (hasPrice ? 120 : 236) : 0;
+  const bot = showNet ? nT + nH : pT + pH;
+  const Ht = bot + 24;
   const X = t => padL + (t - xMin) / ((xMax - xMin) || 1) * (W - padL - padR);
+  const plotW = W - padL - padR;
+  // per-headline mode while every headline fits as its own candle (≥ 3.8 viewBox units each); otherwise time-bucket candles
+  const perHead = showNet && ev.length > 0 && plotW / ev.length >= 3.8;
+  const hBw = perHead ? Math.max(2.6, Math.min(14, plotW / ev.length - 1.6)) : 0;
+  let hc = [];
+  if (perHead){
+    hc = ev.map((e, i) => ({ e, o: i ? ev[i - 1].cum : 0, c: e.cum, x: X(e.ms) }));
+    const gp = hBw + 1.5, lo2 = padL + hBw / 2 + 1, hi2 = W - padR - hBw / 2 - 1;
+    hc.forEach(h => { h.x = Math.min(hi2, Math.max(lo2, h.x)); });
+    for (let k = 1; k < hc.length; k++) hc[k].x = Math.max(hc[k].x, hc[k - 1].x + gp);
+    hc[hc.length - 1].x = Math.min(hc[hc.length - 1].x, hi2);
+    for (let k = hc.length - 2; k >= 0; k--) hc[k].x = Math.min(hc[k].x, hc[k + 1].x - gp);
+  }
   let svg = '<defs><linearGradient id="newsPriceFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2600c" stop-opacity=".12"/><stop offset="1" stop-color="#f2600c" stop-opacity="0"/></linearGradient>';
   let P = [], Yp = null, YN = null, zero = 0;
   if (showNet){
     let lo = Math.min(0, ...ev.map(e => e.cum)), hi = Math.max(0, ...ev.map(e => e.cum));
     if (hi - lo < 20){ const c = (hi + lo) / 2; lo = Math.min(0, c - 10); hi = Math.max(0, c + 10); }
     const pad = (hi - lo) * 0.12; lo -= pad; hi += pad;
-    YN = v => top + (hi - v) / (hi - lo) * hP;
+    YN = v => nT + (hi - v) / (hi - lo) * nH;
     zero = YN(0);
-    svg += `<clipPath id="newsNetUp"><rect x="0" y="0" width="${W}" height="${zero.toFixed(1)}"/></clipPath><clipPath id="newsNetDown"><rect x="0" y="${zero.toFixed(1)}" width="${W}" height="${(bot - zero + 2).toFixed(1)}"/></clipPath>`;
+    svg += ``;
     svg += '</defs>';
     // left axis: 0 plus the top / bottom of the range
     const ticks = [0];
@@ -5820,37 +6117,67 @@ function renderNewsChart(){
     if (tHi > 0 && YN(tHi) < zero - 14) ticks.push(tHi);
     if (tLo < 0 && YN(tLo) > zero + 14) ticks.push(tLo);
     ticks.forEach(v => { svg += `<text class="news-axis" x="${padL - 7}" y="${(YN(v) + 3.5).toFixed(1)}" text-anchor="end">${v === 0 ? '0' : newsFmtSigned(v)}</text>`; });
-    svg += `<text class="news-pane-label" x="${padL - 7}" y="12" text-anchor="end" style="fill:#2a2420">INDEX</text>`;
+    svg += `<rect x="${padL}" y="${nT}" width="${plotW}" height="${nH}" rx="8" fill="rgba(42,36,32,.025)"/>`;
+    if (tHi > 0 && YN(tHi) < zero - 14) svg += `<line x1="${padL}" x2="${W - padR}" y1="${YN(tHi).toFixed(1)}" y2="${YN(tHi).toFixed(1)}" stroke="rgba(42,36,32,.06)"/>`;
+    if (tLo < 0 && YN(tLo) > zero + 14) svg += `<line x1="${padL}" x2="${W - padR}" y1="${YN(tLo).toFixed(1)}" y2="${YN(tLo).toFixed(1)}" stroke="rgba(42,36,32,.06)"/>`;
+    svg += `<text class="news-pane-label" x="${padL}" y="${nT - 9}" style="fill:#2a2420">NEWS INDEX</text>`;
   } else svg += '</defs>';
   if (hasPrice){
     let lo = Math.min(...bars.map(b => b.c)), hi = Math.max(...bars.map(b => b.c));
     const pad = (hi - lo) * 0.12 || 1; lo -= pad; hi += pad;
-    Yp = v => top + (hi - v) / (hi - lo) * hP;
+    Yp = v => pT + (hi - v) / (hi - lo) * pH;
     P = bars.map(b => [X(b.t), Yp(b.c)]);
     for (let i = 0; i <= 3; i++){
       const v = lo + (hi - lo) * i / 3, y = Yp(v);
       svg += `<line x1="${padL}" x2="${W - padR}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(42,36,32,.07)"/><text class="news-axis" x="${W - padR + 8}" y="${(y + 3.5).toFixed(1)}">${newsFmtPrice(v)}</text>`;
     }
     if (showNet) svg += `<text class="news-pane-label" x="${W - padR + 8}" y="12" style="fill:#f2600c">PRICE</text>`;
-    svg += `<path d="${newsSmoothPath(P)}L${P[P.length - 1][0].toFixed(1)} ${bot}L${P[0][0].toFixed(1)} ${bot}Z" fill="url(#newsPriceFill)"/>`;
+    svg += `<path d="${newsSmoothPath(P)}L${P[P.length - 1][0].toFixed(1)} ${pT + pH}L${P[0][0].toFixed(1)} ${pT + pH}Z" fill="url(#newsPriceFill)"/>`;
   }
-  let stepD = '';
   if (showNet){
-    stepD = `M${X(xMin).toFixed(1)} ${zero.toFixed(1)}`;
-    ev.forEach(e => { stepD += `H${X(e.ms).toFixed(1)}V${YN(e.cum).toFixed(1)}`; });
-    stepD += `H${X(xMax).toFixed(1)}`;
-    const area = `${stepD}V${zero.toFixed(1)}Z`;
-    svg += `<g clip-path="url(#newsNetUp)"><path d="${area}" fill="#1f9d61" fill-opacity=".13"/></g><g clip-path="url(#newsNetDown)"><path d="${area}" fill="#e0463c" fill-opacity=".13"/></g>` +
-      `<line x1="${padL}" x2="${W - padR}" y1="${zero.toFixed(1)}" y2="${zero.toFixed(1)}" stroke="rgba(42,36,32,.28)" stroke-dasharray="3 4"/>`;
+    svg += `<line x1="${padL}" x2="${W - padR}" y1="${zero.toFixed(1)}" y2="${zero.toFixed(1)}" stroke="rgba(42,36,32,.28)" stroke-dasharray="3 4"/>`;
   }
   if (hasPrice){
     const lastP = P[P.length - 1];
-    svg += `<path d="${newsSmoothPath(P)}" fill="none" stroke="#f2600c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>` +
+    svg += `<path d="${newsSmoothPath(P)}" fill="none" stroke="#f2600c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/>` +
       `<circle cx="${lastP[0].toFixed(1)}" cy="${lastP[1].toFixed(1)}" r="9" fill="#f2600c" opacity=".18"/><circle cx="${lastP[0].toFixed(1)}" cy="${lastP[1].toFixed(1)}" r="4.5" fill="#f2600c" stroke="#fff" stroke-width="2"/>`;
   }
-  if (showNet){
-    // 2026-11-12 (Mete): the index line itself is neutral black — green/red only in the fill and the dots.
-    svg += `<path d="${stepD}" fill="none" stroke="#2a2420" stroke-width="2" stroke-linejoin="round"/>`;
+  // candle geometry: centre of the bucket (clamped to the visible window), width from the bucket's slot
+  const candleBox = (c) => {
+    const a = Math.max(c.a, xMin), z = Math.min(c.z, xMax);
+    const slot = X(c.z) - X(c.a);
+    const bw = Math.max(3, Math.min(16, slot * 0.62));
+    const cx = Math.min(W - padR - bw / 2, Math.max(padL + bw / 2, (X(a) + X(z)) / 2));
+    return { cx, bw };
+  };
+  if (showNet && perHead){
+    const gl = 'stroke="#8d867d" stroke-width="1" opacity=".55"';
+    svg += `<line x1="${padL}" x2="${(hc[0].x - hBw / 2).toFixed(1)}" y1="${zero.toFixed(1)}" y2="${zero.toFixed(1)}" ${gl}/>`;
+    hc.forEach((h, k) => {
+      const y = YN(h.c).toFixed(1);
+      if (k < hc.length - 1) svg += `<line x1="${(h.x + hBw / 2).toFixed(1)}" x2="${(hc[k + 1].x - hBw / 2).toFixed(1)}" y1="${y}" y2="${y}" ${gl}/>`;
+      else svg += `<line x1="${(h.x + hBw / 2).toFixed(1)}" x2="${W - padR}" y1="${y}" y2="${y}" ${gl} stroke-dasharray="2 3"/>`;
+    });
+    hc.forEach(h => {
+      const col = h.c > h.o ? '#1f9d61' : h.c < h.o ? '#e0463c' : '#6b645c';
+      const yo = YN(h.o), yc = YN(h.c);
+      const rect = `<rect x="${(h.x - hBw / 2).toFixed(1)}" y="${Math.min(yo, yc).toFixed(1)}" width="${hBw.toFixed(1)}" height="${Math.max(2, Math.abs(yo - yc)).toFixed(1)}" rx="${hBw > 8 ? 1.5 : .8}" fill="${col}"${h.e.breaking ? ' stroke="#2a2420" stroke-width="1"' : ''}/>`;
+      const u = String(h.e.url || '');
+      svg += /^https?:/.test(u) ? `<a href="${escapeHtml(u)}" target="_blank" rel="noopener" style="cursor:pointer">${rect}<rect x="${(h.x - hBw / 2 - .7).toFixed(1)}" y="${nT}" width="${(hBw + 1.4).toFixed(1)}" height="${nH}" fill="transparent"/></a>` : rect;
+    });
+  } else if (showNet){
+    candles.forEach(c => {
+      const { cx, bw } = candleBox(c);
+      if (!c.items.length){            // no headline in this bucket: flat tick at the previous close
+        const y = YN(c.c).toFixed(1);
+        svg += `<line x1="${(cx - bw / 2).toFixed(1)}" x2="${(cx + bw / 2).toFixed(1)}" y1="${y}" y2="${y}" stroke="#6b645c" stroke-width="2" stroke-linecap="round"/>`;
+        return;
+      }
+      const col = c.c > c.o ? '#1f9d61' : c.c < c.o ? '#e0463c' : '#6b645c';
+      const yo = YN(c.o), yc = YN(c.c);
+      svg += `<line x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="${YN(c.h).toFixed(1)}" y2="${YN(c.l).toFixed(1)}" stroke="${col}" stroke-width="1.6"/>` +
+        `<rect x="${(cx - bw / 2).toFixed(1)}" y="${Math.min(yo, yc).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(2, Math.abs(yo - yc)).toFixed(1)}" rx="1.5" fill="${col}"/>`;
+    });
   }
   const spanDays = (xMax - xMin) / 86400000;
   const tf = spanDays <= 1.05 ? { hour: '2-digit', minute: '2-digit', hour12: false } : spanDays <= 3 ? { day: '2-digit', month: 'short', hour: '2-digit', hour12: false } : spanDays <= 120 ? { day: '2-digit', month: 'short' } : { month: 'short', year: '2-digit' };
@@ -5859,18 +6186,7 @@ function renderNewsChart(){
     svg += `<text class="news-axis" x="${X(t).toFixed(1)}" y="${Ht - 6}" text-anchor="${i === 0 ? 'start' : i === 4 ? 'end' : 'middle'}">${newsFmt(t, tf)}</text>`;
   }
   svg += `<g class="news-cross" opacity="0"><line y1="${top}" y2="${bot}" stroke="rgba(42,36,32,.35)" stroke-dasharray="3 4"/>` +
-    (hasPrice ? '<circle class="c1" r="5" fill="#f2600c" stroke="#fff" stroke-width="2"/>' : '') + (showNet ? '<circle class="c2" r="4.5" stroke="#fff" stroke-width="2"/>' : '') + '</g>';
-  if (showNet){
-    // headline dots on the step, sized by impact; breaking ones get a soft halo. Click opens the article.
-    svg += ev.map(m => {
-      const col = m.direction === 'BULLISH' ? '#1f9d61' : '#e0463c';
-      const cx = X(m.ms).toFixed(1), cy = YN(m.cum).toFixed(1), r = Math.min(9, 3 + (Number(m.impact) || 0) / 18);
-      const halo = m.breaking ? `<circle cx="${cx}" cy="${cy}" r="${(r + 6).toFixed(1)}" fill="${col}" opacity=".22" pointer-events="none"/>` : '';
-      const dot = `${halo}<circle class="news-marker" cx="${cx}" cy="${cy}" r="${r.toFixed(1)}" fill="${col}" stroke="#fff" stroke-width="1.6">` +
-        `<title>${escapeHtml(`${newsFmtTime(m.ms)} · ${m.breaking ? 'BREAKING · ' : ''}${m.direction === 'BULLISH' ? '▲' : '▼'} ${newsFmtImpact(m.impact)} · ${m.headline || ''}`)}</title></circle>`;
-      return m.url ? `<a href="${escapeAttr(m.url)}" target="_blank" rel="noopener">${dot}</a>` : dot;
-    }).join('');
-  }
+    (hasPrice ? '<circle class="c1" r="5" fill="#f2600c" stroke="#fff" stroke-width="2"/>' : '') + '</g>' + (showNet ? `<rect class="news-hl" y="${top}" height="${bot - top}" fill="rgba(42,36,32,.07)" opacity="0" pointer-events="none"/>` : '');
   plot.innerHTML = `<svg viewBox="0 0 ${W} ${Ht}" role="img" aria-label="${product} price${showNet ? ' and news index' : ''}">${svg}</svg><div class="news-tip"></div>`;
   Object.assign(box._zoom, { W, padL, padR });
 
@@ -5880,22 +6196,48 @@ function renderNewsChart(){
   svgEl.addEventListener('pointermove', (e) => {
     const r = svgEl.getBoundingClientRect();
     if (!r.width) return;
-    const x = (e.clientX - r.left) / r.width * W;
+    const x = (e.clientX - r.left) / r.width * W, yv = (e.clientY - r.top) / r.height * Ht;
     if (x < padL - 4 || x > W - padR + 4){ cross.setAttribute('opacity', 0); tip.style.opacity = 0; return; }
-    const pi = hasPrice ? nearest(P, x) : -1;
-    const cx = pi >= 0 ? P[pi][0] : Math.min(W - padR, Math.max(padL, x));
-    const t = pi >= 0 ? bars[pi].t : xMin + (cx - padL) / ((W - padL - padR) || 1) * (xMax - xMin);
+    const inNews = showNet && (!hasPrice || yv >= nT - 14);
+    let cd = null, hh = null;
+    if (showNet && perHead && inNews){ let bd = Infinity; hc.forEach(h => { const d = Math.abs(h.x - x); if (d < bd){ bd = d; hh = h; } }); }
+    else if (showNet && !perHead){ const tx = xMin + (x - padL) / ((W - padL - padR) || 1) * (xMax - xMin); cd = candles.find(c => tx >= c.a && tx < c.z) || null; }
+    const px = hh ? X(hh.e.ms) : cd ? candleBox(cd).cx : x;
+    const pi = hasPrice ? nearest(P, px) : -1;
+    const cx = hh ? hh.x : cd ? px : (pi >= 0 ? P[pi][0] : Math.min(W - padR, Math.max(padL, x)));
+    const t = hh ? hh.e.ms : cd ? cd.a : (pi >= 0 ? bars[pi].t : xMin + (cx - padL) / ((W - padL - padR) || 1) * (xMax - xMin));
     cross.setAttribute('opacity', 1);
     const ln = cross.querySelector('line'); ln.setAttribute('x1', cx); ln.setAttribute('x2', cx);
-    const lines = [`<div class="t">${newsFmtTime(t)}</div>`];
+    const hl = svgEl.querySelector('.news-hl');
+    if (hl){
+      if (hh){ hl.setAttribute('x', hh.x - (hBw + 1.5) / 2); hl.setAttribute('width', hBw + 1.5); hl.setAttribute('opacity', 1); }
+      else if (cd){ const xa = Math.max(padL, X(Math.max(cd.a, xMin))), xz = Math.min(W - padR, X(Math.min(cd.z, xMax))); hl.setAttribute('x', xa); hl.setAttribute('width', Math.max(2, xz - xa)); hl.setAttribute('opacity', 1); }
+      else hl.setAttribute('opacity', 0);
+    }
+    const lines = [`<div class="t">${cd ? `${newsFmtTime(cd.a)} → ${newsFmtTime(Math.min(cd.z, Date.now()))}` : newsFmtTime(t)}</div>`];
     if (pi >= 0){
       const c1 = cross.querySelector('.c1'); c1.setAttribute('cx', P[pi][0]); c1.setAttribute('cy', P[pi][1]);
       lines.push(`<div class="k"><i style="background:var(--orange)"></i>Price <b>${newsFmtPrice(bars[pi].c)}</b></div>`);
     }
-    if (showNet){
+    if (hh){
+      const d = hh.c - hh.o, c2 = d > 0 ? '#1f9d61' : '#e0463c', h = String(hh.e.headline || '');
+      lines.push(`<div class="k hl"><i style="background:${c2}"></i><span>${hh.e.breaking ? '<b>BREAKING</b> ' : ''}<b>${d > 0 ? '▲ BULLISH' : '▼ BEARISH'} ${newsFmtSigned(d)}</b> ${escapeHtml(h.length > 110 ? h.slice(0, 108) + '…' : h)}</span></div>`);
+      lines.push(`<div class="k"><i style="background:#6b645c"></i>News index <b>${newsFmtSigned(hh.o)} → ${newsFmtSigned(hh.c)}</b>${/^https?:/.test(String(hh.e.url || '')) ? ' · <span style="color:var(--orange)">click opens the article</span>' : ''}</div>`);
+    } else if (showNet && perHead){
       const v = newsCumAt(ev, t);
-      const c2 = cross.querySelector('.c2'); c2.setAttribute('cx', cx); c2.setAttribute('cy', YN(v)); c2.setAttribute('fill', '#2a2420');
-      lines.push(`<div class="k"><i style="background:#2a2420"></i>News index <b>${v ? newsFmtSigned(v) : '0'}</b></div>`);
+      lines.push(`<div class="k"><i style="background:#6b645c"></i>News index <b>${newsFmtSigned(v)}</b></div>`);
+    }
+    if (cd){
+      const d = cd.c - cd.o, col = d > 0 ? '#1f9d61' : d < 0 ? '#e0463c' : '#6b645c';
+      lines.push(cd.items.length
+        ? `<div class="k"><i style="background:${col}"></i>News index <b>${newsFmtSigned(cd.o)} → ${newsFmtSigned(cd.c)}</b> (${newsFmtSigned(d)})</div>`
+        : `<div class="k"><i style="background:#6b645c"></i>News index <b>${newsFmtSigned(cd.c)}</b> · no headlines</div>`);
+      cd.items.slice(0, 6).forEach(m => {
+        const c2 = m.direction === 'BULLISH' ? '#1f9d61' : '#e0463c';
+        const h = String(m.headline || ''); 
+        lines.push(`<div class="k hl"><i style="background:${c2}"></i><span>${newsFmt(m.ms, { hour: '2-digit', minute: '2-digit', hour12: false })} ${m.breaking ? '<b>BREAKING</b> ' : ''}<b>${newsFmtSigned(m.d)}</b> ${escapeHtml(h.length > 90 ? h.slice(0, 88) + '…' : h)}</span></div>`);
+      });
+      if (cd.items.length > 6) lines.push(`<div class="t">+${cd.items.length - 6} more</div>`);
     }
     tip.innerHTML = lines.join('');
     tip.style.left = Math.min(Math.max(cx / W * 100, 9), 88) + '%';

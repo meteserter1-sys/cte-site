@@ -1396,6 +1396,33 @@ PRICE_SYMBOLS = {
     # sync_prices() below loops over this dict directly, not over PRODUCTS, so it keeps refreshing.
     'FREIGHT': 'BZ=F',   # ICE Brent Crude
 }
+# 2026-11-27 (Mete): grains follow a FIXED contract (not Yahoo's continuous front month) that rolls
+# by itself: each contract is used until the LAST DAY of the month BEFORE its delivery month, and on
+# that day the feed switches to the next one (Z26 -> H27 on 30-Nov, H27 -> K27 on 28/29-Feb,
+# K27 -> N27 on 30-Apr, N27 -> U27 on 30-Jun, U27 -> Z27 on 31-Aug). Same March/May/July/Sept/Dec
+# cycle for wheat, corn and meal (Mete: ZWH27, ZCH27, ZMH27). The contract feeds the live/intraday
+# series, the header price and %, the tiles, the price alarm and the Daily/Weekly/Monthly chart;
+# the 1Y/5Y chart keeps the continuous series (`bars`, ZW=F …) because a single contract has too
+# little history. Brent (FREIGHT) has no contract here and stays on BZ=F front month.
+CONTRACT_ROOTS = {'WHEAT': 'ZW', 'CORN': 'ZC', 'SBM': 'ZM'}
+CONTRACT_CYCLE = [(3, 'H'), (5, 'K'), (7, 'N'), (9, 'U'), (12, 'Z')]
+CONTRACT_EXCHANGE_SUFFIX = '.CBT'          # Yahoo spelling of a CBOT contract, e.g. ZWH27.CBT
+CONTRACT_RANGE = '1y'                      # daily history kept for the contract itself
+
+
+def active_contract(root: str, today=None) -> str:
+    """Contract code (e.g. 'ZWH27') in use on `today` (UTC date): the first contract in the cycle
+    whose roll day — the last day of the month before its delivery month — is still ahead."""
+    from datetime import date, timedelta
+    d = today or datetime.now(timezone.utc).date()
+    for y in (d.year, d.year + 1):
+        for m, code in CONTRACT_CYCLE:
+            roll_day = date(y, m, 1) - timedelta(days=1)      # last day of the previous month
+            if d < roll_day:
+                return f'{root}{code}{y % 100:02d}'
+    raise ValueError('no contract found')
+
+
 PRICE_REFRESH_HOURS = 4    # don't re-fetch the 5y DAILY series more often than this — daily bars
                            # barely move intraday anyway, keeps us a polite, low-volume caller for that
                            # part. Does NOT gate the intraday series below — that one is meant to look
@@ -1457,6 +1484,7 @@ def sync_prices(db):
             existing = snap.to_dict() if snap.exists else {}
             payload = {}
 
+            # continuous series (ZW=F …) — 5y daily, used only for the 1Y/5Y chart ranges
             if existing.get('updatedMs', 0) <= stale_before:
                 bars = fetch_price_series(symbol)
                 if bars:
@@ -1464,10 +1492,25 @@ def sync_prices(db):
                     payload['updatedMs'] = now_ms
                     daily_updated += 1
 
-            intraday = fetch_intraday_series(symbol)
+            # fixed contract (grains): live series + its own daily closes; Brent stays on BZ=F
+            root = CONTRACT_ROOTS.get(product)
+            contract = active_contract(root) if root else None
+            live_symbol = (contract + CONTRACT_EXCHANGE_SUFFIX) if contract else symbol
+            if contract:
+                rolled = existing.get('contract') != contract
+                if rolled or existing.get('contractUpdatedMs', 0) <= stale_before:
+                    cbars = _fetch_yahoo_chart(live_symbol, range_=CONTRACT_RANGE, interval='1d')
+                    if cbars:
+                        payload['barsContract'] = cbars
+                        payload['contract'] = contract
+                        payload['contractUpdatedMs'] = now_ms
+                        if rolled: print(f'  prices: {product} now on {contract}')
+
+            intraday = fetch_intraday_series(live_symbol)
             if intraday:
                 payload['intraday'] = intraday
                 payload['intradayUpdatedMs'] = now_ms
+                payload['intradaySymbol'] = live_symbol
                 intraday_updated += 1
 
             if payload:
@@ -1506,7 +1549,7 @@ def _price_pct_change(rec: dict | None, window_ms: int, now_ms: int) -> float | 
     intraday (5-min) series — freshest — and falls back to the daily series. None if neither works."""
     if not rec:
         return None
-    for key in ('intraday', 'bars'):
+    for key in ('intraday', 'barsContract', 'bars'):
         series = rec.get(key)
         if not isinstance(series, list) or len(series) < 2:
             continue
