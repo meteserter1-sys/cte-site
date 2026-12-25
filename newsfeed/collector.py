@@ -1767,6 +1767,77 @@ def maybe_auto_log(db):
     print(f'  auto log written for {key}')
 
 
+
+# ── Trends history (2026-12-25, Mete) ───────────────────────────────────────
+# index.html's Trends tab charts the daily values that reached Input. Reading whole logs/ documents for
+# that would mean megabytes (each holds the full app state + a news snapshot), so every logs/{date}
+# gets a small sibling trends/{date} with just the arrays Trends needs (~3-4 KB). Written right after
+# the end-of-day auto log, and also for manual "Log today" snapshots (rewritten when the log changes).
+# First run with an empty trends/ backfills every existing log once; after that only the last 10 days
+# are checked, at most once an hour.
+TRENDS_FOB_KEYS = ['ASBM', 'BRZSBMP', 'UPRCORN', 'BBNCCORN', 'ARGCORN', 'BRACORN', 'WHEAT']
+TRENDS_FRT_KEYS = {'VN': ['5M2C', '7CARG', '5CARG', '7CBRA', '5CBRA'],
+                   'MY': ['5M2C', '4M3C', '7CARG', '5CARG', '7CBRA', '5CBRA'],
+                   'ID': ['5M2C', '5CARG', '7M', '5M']}
+
+
+def build_trends_doc(date_key: str, state_json: str, logged_at: str) -> dict | None:
+    try:
+        st = json.loads(state_json)
+    except Exception:  # noqa: BLE001
+        return None
+    arr = lambda v: list(v) if isinstance(v, list) else None
+    fob = st.get('fob') or {}
+    frt_src = {'VN': st.get('freight') or {}, 'MY': (st.get('malaysia') or {}).get('freight') or {},
+               'ID': (st.get('indonesia') or {}).get('freight') or {}}
+    return {
+        'date': date_key,
+        'loggedAt': logged_at or '',
+        'fob': {k: arr(fob.get(k)) for k in TRENDS_FOB_KEYS},
+        'frt': {c: {k: arr(frt_src[c].get(k)) for k in keys} for c, keys in TRENDS_FRT_KEYS.items()},
+        'cfrMarket': arr(st.get('cfrMarket')), 'cornCfrMarket': arr(st.get('cornCfrMarket')),
+        'indication': arr(st.get('indication')), 'cornIndication': arr(st.get('cornIndication')),
+        'wheatSale': arr(st.get('wheatSale')),
+        'wheatPmx': arr(st.get('wheatPmx')), 'wheatPmxAsOf': arr(st.get('wheatPmxAsOf')),
+    }
+
+
+def sync_trends(db, full: bool = False):
+    from datetime import timedelta
+    try:
+        tr = db.collection('trends')
+        if not full and not list(tr.limit(1).stream()):
+            full = True
+        if not full and _vn_now().minute >= 15:
+            return                                            # incremental check: once an hour is plenty
+        logs = db.collection('logs')
+        if full:
+            log_snaps = list(logs.select(['loggedAt']).stream())
+        else:
+            since_iso = (datetime.now(timezone.utc) - timedelta(days=10)).isoformat()
+            log_snaps = list(logs.where('loggedAt', '>=', since_iso).select(['loggedAt']).stream())
+        have = {s.id: (s.to_dict() or {}).get('loggedAt', '') for s in tr.select(['loggedAt']).stream()} if full else {}
+        written = 0
+        for ls in log_snaps:
+            key = ls.id
+            logged = (ls.to_dict() or {}).get('loggedAt', '')
+            if full:
+                if have.get(key) == logged:
+                    continue
+            else:
+                cur = tr.document(key).get()
+                if cur.exists and (cur.to_dict() or {}).get('loggedAt', '') == logged:
+                    continue
+            full_log = logs.document(key).get().to_dict() or {}
+            doc = build_trends_doc(key, full_log.get('json') or '', logged)
+            if doc:
+                tr.document(key).set(doc)
+                written += 1
+        if written:
+            print(f'  trends: wrote {written} day record(s){" (backfill)" if full else ""}')
+    except Exception as e:  # noqa: BLE001
+        print(f'  ! trends sync failed ({e})', file=sys.stderr)
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--dry-run', action='store_true', help='do not write to Firestore')
@@ -1813,6 +1884,7 @@ def main():
             sync_prices(db)
             maybe_send_morning_report(db)
             maybe_auto_log(db)
+            sync_trends(db)
             print(f'  pruned {pruned} events older than {RETENTION_DAYS} days')
         print('nothing new. done.')
         return
@@ -1852,6 +1924,7 @@ def main():
     sync_prices(db)
     maybe_send_morning_report(db)
     maybe_auto_log(db)
+    sync_trends(db)
     # Everything the model actually answered for — kept, folded or skipped — is "seen": never pay
     # for it twice. Stories from a failed batch are left out so they come back next run.
     for s in new_stories:
