@@ -644,6 +644,126 @@
   /* desktop only: combination tables use the full width of their box, columns sharing it evenly */
   @media (min-width:901px){ .results-table{ width:100%; } .results-table th:not(.rowlabel){ white-space:normal; line-height:1.2; vertical-align:bottom; } }
   @media (prefers-reduced-motion:reduce){ *{ transition:none !important; animation:none !important; } }
+
+  /* ===== Feed panel (2026-12-21) ===== */
+  .feed-open-btn{ position:absolute; top:20px; right:22px; z-index:2; border:0; cursor:pointer; font:inherit; font-weight:700; font-size:13.5px; color:#fff; background:var(--orange); padding:10px 20px; min-height:40px; border-radius:999px; box-shadow:0 6px 16px -6px rgba(242,96,12,.6); }
+  .feed-open-btn:hover{ background:var(--orange-2); }
+  #inputtab{ position:relative; }
+  @media (max-width:760px){ .feed-open-btn{ position:static; display:block; margin:0 0 12px auto; } }
+  body.feed-open{ overflow:hidden; }
+  #feedPanel{ position:fixed; inset:0; z-index:9000; overflow:auto; background:#f4efe8; color:var(--ink); font-family:var(--sans); font-size:15px; line-height:1.5; -webkit-overflow-scrolling:touch; }
+  #feedPanel[hidden], #feedPanel [hidden]{ display:none !important; }
+  #feedPanel *{ box-sizing:border-box; min-width:0; }
+  #feedPanel .fd-wrap{ max-width:1320px; margin:0 auto; padding:18px max(3vw,14px) 40px; padding-top:calc(18px + env(safe-area-inset-top,0px)); }
+  #feedPanel .fd-top{ display:flex; flex-wrap:wrap; align-items:end; gap:12px 18px; margin-bottom:14px; }
+  #feedPanel h1{ font-size:28px; margin:0; font-weight:800; }
+  #feedPanel h2{ font-size:17px; margin:0 0 12px; font-weight:800; }
+  #feedPanel .fd-h3{ margin:14px 0 6px; font-size:15px; }
+  #feedPanel .fd-card{ background:#fffdf9; border:1px solid #e6ddd1; border-radius:22px; padding:16px; margin-bottom:14px; }
+  #feedPanel .fd-grid2{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:14px; }
+  #feedPanel .fd-grid2 > .fd-card{ margin-bottom:14px; }
+  @media (max-width:900px){ #feedPanel .fd-grid2{ grid-template-columns:minmax(0,1fr); gap:0; } }
+  #feedPanel label{ font-size:12px; color:var(--ink-2); font-weight:600; display:block; margin-bottom:4px; }
+  #feedPanel input, #feedPanel select, #feedPanel textarea{ font:inherit; font-size:16px; color:var(--ink); background:#f6f2ec; border:1px solid #e6ddd1; border-radius:12px; padding:9px 11px; width:100%; }
+  #feedPanel input[type=checkbox]{ width:20px; height:20px; padding:0; }
+  #feedPanel textarea{ min-height:150px; resize:vertical; font-size:14px; line-height:1.45; }
+  #feedPanel input:focus, #feedPanel select:focus, #feedPanel textarea:focus, #feedPanel button:focus-visible{ outline:2px solid var(--orange); outline-offset:1px; }
+  #feedPanel .fd-mini{ width:64px; padding:4px 6px; font-size:14px; border-radius:8px; }
+  #feedPanel .fd-parsed select{ font-size:14px; padding:5px 7px; border-radius:8px; min-width:90px; }
+  #feedPanel .fd-row{ display:flex; flex-wrap:wrap; gap:10px; align-items:end; }
+  #feedPanel .fd-row > div{ flex:1 1 140px; }
+  #feedPanel .fd-gap{ height:14px; }
+  #feedPanel .fd-btn{ font:inherit; font-weight:700; border:0; border-radius:999px; padding:10px 18px; min-height:44px; cursor:pointer; background:#efe8de; color:var(--ink); }
+  #feedPanel .fd-btn.pri, #feedPanel .fd-btn.on{ background:var(--orange); color:#fff; }
+  #feedPanel .fd-btn.half{ background:var(--orange-soft); color:var(--orange); }
+  #feedPanel .fd-btn.sm{ min-height:34px; padding:6px 12px; font-size:13px; }
+  #feedPanel .fd-btn:disabled{ opacity:.5; cursor:default; }
+  #feedPanel .fd-pill{ display:inline-flex; gap:4px; flex-wrap:wrap; }
+  #feedPanel .fd-mute{ color:var(--ink-2); } #feedPanel .fd-small{ font-size:12.5px; }
+  #feedPanel .fd-scroll{ overflow-x:auto; }
+  #feedPanel table{ border-collapse:collapse; width:100%; }
+  #feedPanel th, #feedPanel td{ padding:7px 8px; text-align:center; border-bottom:1px solid #e6ddd1; white-space:nowrap; }
+  #feedPanel th{ font-size:11.5px; color:var(--ink-2); font-weight:700; }
+  #feedPanel td.l, #feedPanel th.l{ text-align:left; }
+  #feedPanel .fd-body td.cell{ cursor:pointer; min-width:66px; }
+  #feedPanel .fd-body td.cell:hover{ background:#f3ece2; }
+  #feedPanel .fd-body td.sel{ outline:2px solid var(--orange); outline-offset:-2px; border-radius:8px; }
+  #feedPanel .v{ font-weight:800; font-size:16px; } #feedPanel .d{ font-size:11px; font-weight:700; }
+  #feedPanel .up{ color:var(--bear); } #feedPanel .dn{ color:var(--bull); } #feedPanel .eq{ color:var(--ink-3); }
+  #feedPanel .fd-dot{ display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:3px; vertical-align:middle; }
+  #feedPanel .s-teklif{ background:var(--orange); } #feedPanel .s-ikincil{ background:#c49a2c; } #feedPanel .s-tasindi{ background:#b9ad9e; } #feedPanel .s-hesap{ background:#4f86c6; } #feedPanel .s-manuel{ background:#8b5cf6; } #feedPanel .s-kopya{ background:#e8a26b; }
+  #feedPanel .fd-legend{ display:flex; flex-wrap:wrap; gap:6px 14px; font-size:12px; color:var(--ink-2); margin-top:10px; }
+  #feedPanel .fd-flag{ background:#fff3cf; color:#8a6000; border-radius:8px; padding:6px 10px; font-size:13px; margin:4px 0; }
+  #feedPanel .fd-why{ font-size:13.5px; background:#f3ece2; border-radius:12px; padding:10px 12px; margin-top:8px; white-space:normal; }
+  #feedPanel .fd-badge{ display:inline-block; font-size:11px; font-weight:700; border-radius:999px; padding:2px 8px; background:#efe8de; }
+  #feedPanel .fd-badge.p{ background:var(--orange-soft); color:var(--orange); } #feedPanel .fd-badge.x{ text-decoration:line-through; opacity:.7; }
+  #feedPanel .fd-detail{ margin-top:14px; border-top:1px dashed #e6ddd1; padding-top:14px; }
+  #feedPanel .fd-kv{ display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:8px; margin:10px 0; }
+  #feedPanel .fd-kv div{ background:#f3ece2; border-radius:12px; padding:8px 10px; font-size:12.5px; color:var(--ink-2); }
+  #feedPanel .fd-kv b{ display:block; font-size:18px; color:var(--ink); }
+  #feedPanel .fd-thumbs{ display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+  #feedPanel .fd-thumbs img{ width:72px; height:72px; object-fit:cover; border-radius:10px; border:1px solid #e6ddd1; }
+  #feedPanel .fd-status{ font-size:13px; margin-top:8px; min-height:20px; }
+  #feedPanel .fd-note{ font-size:12px; color:var(--ink-2); margin-top:8px; }
+  #feedPanel details summary{ cursor:pointer; font-weight:700; padding:6px 0; }
+  #feedPanel details.fd-sec > summary{ list-style:none; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:0; min-height:40px; }
+  #feedPanel details.fd-sec > summary::-webkit-details-marker{ display:none; }
+  #feedPanel details.fd-sec > summary h2{ margin:0; }
+  #feedPanel details.fd-sec > summary::after{ content:''; width:9px; height:9px; border-right:2.5px solid var(--orange); border-bottom:2.5px solid var(--orange); transform:rotate(45deg); margin:0 6px 4px 0; transition:transform .15s; }
+  #feedPanel details.fd-sec[open] > summary::after{ transform:rotate(-135deg); margin-bottom:-4px; }
+
+  /* ===== Trends tab (2026-12-25) ===== */
+  body[data-tab="trendstab"]{ background:#0b0908; }
+  body[data-tab="trendstab"] .bg, body[data-tab="trendstab"] .bg-veil{ background:#0b0908 !important; opacity:1; }
+  body[data-tab="trendstab"] main > section#trendstab{ background:#15120f; border-color:#2e2620; color:#f1ebe3; }
+  #trendstab{ --ink:#f1ebe3; --ink-2:rgba(241,235,227,.66); --hair:#3a3129; --bull:#55d49a; --bear:#ff7a70; --tr-card:#201b17; --tr-chip:#2b241e; --tr-line:#3a3129; --orange-soft:rgba(242,96,12,.25); color:var(--ink); }
+  #trendstab [hidden]{ display:none !important; }
+  #trendstab *{ box-sizing:border-box; min-width:0; }
+  #trendstab .tr-card{ background:var(--tr-card); border:1px solid var(--tr-line); border-radius:22px; padding:16px 18px; margin-bottom:14px; }
+  #trendstab .tr-ctl{ display:flex; flex-wrap:wrap; gap:10px 16px; align-items:end; }
+  #trendstab .tr-ctl > div{ display:flex; flex-direction:column; gap:4px; }
+  #trendstab .tr-lab{ font-size:12px; color:var(--ink-2); font-weight:600; }
+  #trendstab .tr-seg{ display:inline-flex; flex-wrap:wrap; gap:3px; padding:4px; border-radius:999px; background:var(--tr-chip); }
+  #trendstab .tr-seg button{ font:inherit; font-size:13px; font-weight:700; border:0; border-radius:999px; padding:8px 13px; min-height:36px; background:transparent; color:var(--ink-2); cursor:pointer; }
+  #trendstab .tr-seg button.on{ background:var(--orange); color:#fff; }
+  #trendstab input[type=date]{ color-scheme:dark; }
+  #trendstab select, #trendstab input[type=date]{ font:inherit; font-size:16px; color:var(--ink); background:var(--tr-chip); border:1px solid var(--tr-line); border-radius:12px; padding:7px 10px; min-height:40px; }
+  #trendstab .tr-btn{ font:inherit; font-size:13px; font-weight:700; border:0; border-radius:999px; padding:8px 14px; min-height:36px; background:var(--tr-chip); color:var(--ink); cursor:pointer; }
+  #trendstab .tr-btn[aria-expanded=true], #trendstab .tr-btn.has{ background:var(--orange-soft); color:var(--orange); }
+  #trendstab .tr-status{ font-size:12.5px; color:var(--ink-2); margin-top:6px; min-height:0; }
+  #trendstab .tr-top{ display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:14px; }
+  @media (max-width:900px){ #trendstab .tr-top{ grid-template-columns:minmax(0,1fr); gap:0; } }
+  #trendstab .tr-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+  #trendstab .tr-kpi{ display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 18px; margin:4px 0 6px; }
+  #trendstab .tr-kpi b{ font-size:32px; font-weight:800; line-height:1; }
+  #trendstab .tr-kpi .n{ font-size:14px; color:var(--ink-2); }
+  #trendstab .up{ color:var(--bull); } #trendstab .dn{ color:var(--bear); } #trendstab .eq{ color:var(--ink-2); }
+  #trendstab svg{ display:block; width:100%; touch-action:pan-y; }
+  #trendstab .tr-legend{ display:flex; flex-wrap:wrap; gap:6px 16px; font-size:12.5px; color:var(--ink-2); margin-top:6px; }
+  #trendstab .tr-legend i{ display:inline-block; width:14px; height:3px; border-radius:2px; vertical-align:middle; margin-right:5px; }
+  #trendstab .tr-addw{ position:relative; flex:none; }
+  #trendstab .tr-pop{ position:absolute; right:0; top:42px; z-index:5; width:280px; max-height:380px; overflow:auto; background:var(--tr-card); border:1px solid var(--tr-line); border-radius:16px; box-shadow:0 18px 40px -18px rgba(0,0,0,.8); padding:10px 12px; }
+  #trendstab .tr-pop h4{ font-size:12px; color:var(--ink-2); margin:8px 0 4px; }
+  #trendstab .tr-pop label{ display:flex; align-items:center; gap:8px; font-size:13.5px; font-weight:600; padding:5px 0; cursor:pointer; }
+  #trendstab .tr-pop input{ width:18px; height:18px; accent-color:var(--orange); }
+  #trendstab .tr-pop .sw{ width:12px; height:3px; border-radius:2px; flex:none; }
+  #trendstab .tr-day h2{ font-size:15px; margin:0 0 2px; }
+  #trendstab .tr-day .d{ font-size:22px; font-weight:800; margin-bottom:8px; }
+  #trendstab .tr-day table{ width:100%; border-collapse:collapse; font-size:13.5px; }
+  #trendstab .tr-day td{ padding:6px 2px; border-bottom:1px solid var(--tr-line); }
+  #trendstab .tr-day td:last-child{ text-align:right; font-weight:700; white-space:nowrap; }
+  #trendstab .tr-carry{ font-weight:600; color:var(--ink-2); font-size:12px; }
+  #trendstab .tr-h3{ font-size:16px; margin:0 0 10px; }
+  #trendstab .tr-scroll{ overflow-x:auto; }
+  #trendstab table.tr-chg{ border-collapse:collapse; width:100%; font-size:14px; }
+  #trendstab .tr-chg th, #trendstab .tr-chg td{ padding:8px 8px; border-bottom:1px solid var(--tr-line); text-align:right; white-space:nowrap; }
+  #trendstab .tr-chg th{ font-size:11.5px; color:var(--ink-2); font-weight:700; }
+  #trendstab .tr-chg .name{ text-align:left; font-weight:700; }
+  #trendstab .tr-chg tr.sel td{ background:var(--orange-soft); }
+  #trendstab .tr-chg tbody tr{ cursor:pointer; }
+  #trendstab .tr-chg tbody tr:hover td{ background:var(--tr-chip); }
+  #trendstab .tr-note{ font-size:12.5px; color:var(--ink-2); margin-top:8px; }
+  @media (max-width:600px){ #trendstab .tr-scroll .name{ position:sticky; left:0; background:var(--tr-card); } }
 </style>
 </head>
 <body>
@@ -670,6 +790,7 @@
       <div class="tab" data-tab="vietnam">Vietnam</div>
       <div class="tab" data-tab="malaysia">Malaysia</div>
       <div class="tab" data-tab="indonesia">Indonesia</div>
+      <div class="tab" data-tab="trendstab">Trends</div>
       <div class="tab" data-tab="inputtab">Input</div>
       <div class="tab" data-tab="historytab">History</div>
     </div>
@@ -688,6 +809,7 @@
     <section id="vietnam"></section>
     <section id="malaysia"></section>
     <section id="indonesia"></section>
+    <section id="trendstab"></section>
     <section id="inputtab"></section>
     <section id="historytab"></section>
   </main>
@@ -2011,6 +2133,13 @@ function renderGlobalInputs(){
   el.innerHTML = '';
 
   renderMonthFilter(el);
+  // 2026-12-21, Mete: Feed — read broker FOB messages / the freight desk table and apply them to Input
+  if (cteIsEditor()){
+    const fb = document.createElement('button');
+    fb.type = 'button'; fb.className = 'feed-open-btn'; fb.textContent = 'Feed';
+    fb.addEventListener('click', fdOpen);
+    el.appendChild(fb);
+  }
 
   // 1. FOB
   el.appendChild(sectionTitle('FOB'));
@@ -2263,7 +2392,7 @@ function setTabBackground(tabId){
   const layers = [document.getElementById('bgA'), document.getElementById('bgB')];
   bgFlip ^= 1;
   const next = layers[bgFlip], prev = layers[bgFlip ^ 1];
-  next.style.backgroundImage = `url("${TAB_BG[tabId] || TAB_BG.newstab}")`;
+  next.style.backgroundImage = tabId === 'trendstab' ? 'none' : `url("${TAB_BG[tabId] || TAB_BG.newstab}")`;   // Trends: plain black
   next.classList.add('show'); prev.classList.remove('show');
 }
 setTabBackground('newstab');
@@ -4621,6 +4750,7 @@ document.querySelectorAll('.tab').forEach(tab => {
     if (tab.dataset.tab === 'newstab') renderNewsTab();
     if (tab.dataset.tab === 'vnsupply') renderVnSupplyTab();
     if (tab.dataset.tab === 'sandbox') renderSandbox2();
+    if (tab.dataset.tab === 'trendstab') renderTrendsTab();
     liquidAll(document.getElementById(tab.dataset.tab));
   });
 });
@@ -7199,6 +7329,701 @@ document.getElementById('forgotBtn').addEventListener('click', () => {
       errEl.textContent = 'If that email has an account, a reset link was sent.';
     });
 });
+
+// ===================== FEED (2026-12-21, Mete) =====================
+// Input → "Feed" button opens a full-screen panel. Broker FOB messages / screenshots and the freight
+// desk table are read by the feedRead Cloud Function (functions/index.js, Claude, key server-side).
+// FOB: every quote is kept (state.feed.quotes); the suggestion per product × month is the trusted
+// (primary) brokers' inside market — best bid / best ask → mid; Ask / Bid / manual and a protection
+// premium per cell; secondary broker only when no primary (yesterday→today change); no quote → the
+// current Input value is carried. Corn triangle PMX = (45×UPR + 26×top-off)/71. Wheat quotes are
+// converted to 10.5 pro top-off. Freight: one source (own desk), mapped by the desk table's NO column;
+// months before the desk's first month copy the first following month. Nothing touches Input until
+// "Apply to Input" is pressed (two-press confirm); then the normal save writes it.
+const FD_PROD=[
+ {k:'ASBM',l:'ASBM',ck:'ASBM',w:4,out:15},
+ {k:'BRZ',l:'BRZ SBM',ck:'BRZSBMP',w:4,out:15},
+ {k:'UPR',l:'UPR CORN',ck:'UPRCORN',w:8,out:25},
+ {k:'BB',l:'BB/NC CORN',ck:'BBNCCORN',w:8,out:25},
+ {k:'PMX',l:'PMX ARG CORN (full)',ck:'ARGCORN',w:8,out:25},
+ {k:'PMXC',l:'PMX (calc)',derived:true},
+ {k:'STS',l:'PMX BRA CORN',ck:'BRACORN',w:8,out:25},
+ {k:'WHEAT',l:'WHEAT (10.5 top-off)',ck:'WHEAT',w:8,out:30}];
+const FD_PK=FD_PROD.filter(p=>!p.derived).map(p=>p.k);
+const FD_BROKERS=['MS','Cosur','Grainplus','America','Gustavo'];
+const FD_TRUST0={ASBM:{MS:'p',Cosur:'p',Grainplus:'s'},BRZ:{America:'p',Cosur:'p'},UPR:{MS:'p',Cosur:'p',Grainplus:'s'},BB:{MS:'p',Cosur:'p',Grainplus:'s'},PMX:{MS:'p',Cosur:'p',Grainplus:'s'},STS:{Gustavo:'p',Cosur:'s'},WHEAT:{MS:'p',Grainplus:'p',Cosur:'p'}};
+const FD_WADJ0={pro:{'10.5':0,'11.0':5,'11.5':10,'12.0':20},load:{TOPOFF:0,PMX:10,UPR:10}};
+const FD_FR={VN:{l:'Vietnam',rows:[['5M2C','12'],['7CARG','1'],['5CARG','2'],['7CBRA','3'],['5CBRA','4']]},
+ MY:{l:'Malaysia',rows:[['5M2C','29'],['4M3C','30'],['7CARG','25'],['5CARG','26'],['7CBRA','27'],['5CBRA','28']]},
+ ID:{l:'Indonesia',rows:[['5M2C','43'],['5CARG','42'],['7M','50'],['5M','49']]}};
+const FD_FL={'5M2C':'5M2C','4M3C':'4M3C','7CARG':'7C ARG','5CARG':'5C ARG','7CBRA':'7C BRA','5CBRA':'5C BRA','7M':'7M (BRA)','5M':'5M (ARG)'};
+const FD_W_UPR=45,FD_W_BB=26,FD_W_T=71;
+const fdEsc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fdNum=v=>{if(v===null||v===undefined||v==='')return null;const n=Number(String(v).replace(',','.').replace(/[^\d.\-+]/g,''));return Number.isFinite(n)?n:null};
+const fdFmt=v=>v==null||Number.isNaN(v)?'—':(Math.round(v*10)/10).toString();
+const fdLocalDate=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const fdUid=()=>Math.random().toString(36).slice(2,10);
+const fdDD=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
+const fdR1=v=>v==null?null:Math.round(v*10)/10;
+const fdMul=(v,a,b)=>v==null?null:v*a/b;
+const fdFrRef=c=>c==='VN'?state.freight:c==='MY'?state.malaysia.freight:state.indonesia.freight;
+const FD_DER={VN:[['5M2W','5M2C',g=>fdR1(fdMul(g('5M2C'),66000,68000))],['4M3C','5M2C',g=>fdMul(g('5M2C'),66000,67500)],['3M4C','4M3C',g=>fdMul(fdMul(g('5M2C'),66000,67500),67500,69000)],['4M1C','5C ARG',g=>fdR1(fdMul(g('5CARG'),59500,53000))],['3M2C','5C ARG',g=>fdR1(fdMul(g('5CARG'),59500,55500))],['2M3C','5C ARG',g=>fdR1(fdMul(g('5CARG'),59500,55500))]],
+ MY:[['3M4C','4M3C',g=>fdMul(g('4M3C'),67500,69000)],['4M1C','5C ARG',g=>fdR1(fdMul(g('5CARG'),59500,53000))],['3M2C','5C ARG',g=>fdR1(fdMul(g('5CARG'),59500,55500))],['2M3C','5C ARG',g=>fdR1(fdMul(g('5CARG'),59500,55500))]],
+ ID:[['5M2W','5M2C',g=>fdR1(fdMul(g('5M2C'),66000,68000))],['4M1W','5C ARG',g=>fdR1(fdMul(g('5CARG'),59500,53000))],['4M1C','5C ARG',g=>fdR1(fdMul(g('5CARG'),59500,53000))],['3M2C','5C ARG',g=>fdR1(fdMul(g('5CARG'),59500,55500))],['2M3C','5C ARG',g=>fdR1(fdMul(g('5CARG'),59500,55500))]]};
+
+let fdToday=fdLocalDate();
+let fdCfrParsed=null,fdCfrOff=new Set();
+let fdParsed=[],fdFrParsed=null,fdImgs=[],fdSel=null,fdBusy=false,fdLastBr='MS';
+
+function fdS(){
+  if(!state.feed||typeof state.feed!=='object')state.feed={};
+  const f=state.feed;
+  if(!Array.isArray(f.quotes))f.quotes=[];
+  if(!f.trust)f.trust=JSON.parse(JSON.stringify(FD_TRUST0));
+  if(!Array.isArray(f.brokers))f.brokers=[...FD_BROKERS];
+  if(!f.wAdj)f.wAdj=JSON.parse(JSON.stringify(FD_WADJ0));
+  if(!(f.look>=0))f.look=3;
+  if(!f.choice)f.choice={};
+  if(!f.frMap)f.frMap=Object.fromEntries(Object.keys(FD_FR).map(c=>[c,Object.fromEntries(FD_FR[c].rows)]));
+  if(!f.type)f.type='FOB';
+  if(!f.v2){if(f.trust.WHEAT&&!f.trust.WHEAT.Cosur)f.trust.WHEAT.Cosur='p';f.v2=1}   // 25-Dec: Cosur is a trusted wheat broker
+  return f;
+}
+// 8 months from the "Today" month (e.g. Dec → Dec..Jul); values are calendar indices into the 12-slot Input arrays
+function fdMonths(){const m0=Number(fdToday.slice(5,7))-1;return Array.from({length:8},(_,k)=>(m0+k)%12)}
+const fdMN=i=>MONTHS_FULL[i];
+const fdWnorm=(q,v)=>{const S=fdS();return v==null?null:v-(S.wAdj.pro[q.protein||'10.5']??0)+(S.wAdj.load[q.load||'TOPOFF']??0)};
+function fdQuotesFor(p,m,dateCmp){
+  const qs=fdS().quotes.filter(q=>q.product===p&&q.month===m&&dateCmp(q.date));
+  return p!=='WHEAT'?qs:qs.map(q=>Object.assign({},q,{ask:fdWnorm(q,q.ask),bid:fdWnorm(q,q.bid),rawAsk:q.ask,rawBid:q.bid,wn:true}));
+}
+function fdInside(qs){
+  const bids=qs.map(q=>q.bid).filter(v=>v!=null),asks=qs.map(q=>q.ask).filter(v=>v!=null);
+  return{bid:bids.length?Math.max(...bids):null,ask:asks.length?Math.min(...asks):null};
+}
+function fdCalc(){
+  const S=fdS(),R={},tday=fdToday,MI=fdMonths();
+  for(const p of FD_PK){
+    const P=FD_PROD.find(x=>x.k===p);R[p]={};
+    MI.forEach((idx,mi)=>{
+      const m=fdMN(idx);const bv=state.fob[P.ck]?state.fob[P.ck][idx]:null;const base=bv==null||bv===''?null:Number(bv);
+      const tr=S.trust[p]||{};
+      const pool=fdQuotesFor(p,m,d=>d<=tday&&fdDD(d,tday)<=S.look);const lastD={};pool.forEach(q=>{if(!lastD[q.broker]||q.date>lastD[q.broker])lastD[q.broker]=q.date});
+      const todays=pool.filter(q=>q.date===lastD[q.broker]);
+      const outl=todays.filter(q=>{const v=q.ask??q.bid;return v!=null&&base!=null&&Math.abs(v-base)>P.out});
+      const prim=todays.filter(q=>tr[q.broker]==='p'&&!outl.includes(q)&&!q.excluded);
+      const sec=todays.filter(q=>tr[q.broker]==='s'&&!outl.includes(q)&&!q.excluded);
+      const c={p,m,idx,mi,base,todays,outl,prim,sec,flags:[],why:''};
+      const old=[...new Set(todays.filter(q=>q.date<tday&&(tr[q.broker]==='p'||tr[q.broker]==='s')).map(q=>`${q.broker} ${q.date.slice(5)} (${fdDD(q.date,tday)}d)`))];if(old.length)c.flags.push('Older quotes used: '+old.join(', '));
+      const ch=S.choice[p+'|'+m]||{};
+      if(prim.length){
+        const ins=fdInside(prim);c.bid=ins.bid;c.ask=ins.ask;
+        if(ins.bid!=null&&ins.ask!=null){c.mid=(ins.bid+ins.ask)/2;c.width=ins.ask-ins.bid}
+        const brs=[...new Set(prim.map(q=>q.broker))];
+        if(ins.bid!=null&&ins.ask!=null&&ins.bid>ins.ask)c.flags.push('Crossed market: best bid is above best ask — check the quotes');
+        if(brs.length===1)c.flags.push('Single primary broker ('+brs[0]+')');
+        if(c.width!=null&&c.width>P.w)c.flags.push(`Wide bid/ask spread (${fdFmt(c.width)})`);
+        if(mi>=3)c.flags.push('Forward month');
+        if(ins.ask==null)c.flags.push('No ask (bid only) — be cautious');
+        const mode=ch.mode||(c.mid!=null?'mid':(c.ask!=null?'ask':'bid'));c.mode=mode;
+        let v=mode==='ask'?c.ask:mode==='bid'?c.bid:mode==='manual'?ch.manual:c.mid;if(v==null)v=c.mid??c.ask??c.bid;
+        c.val=v;c.st=mode==='manual'?'manuel':(ch.mode?'manuel':'teklif');
+        c.why=`${brs.join(' + ')} → inside market ${fdFmt(c.ask)} / ${fdFmt(c.bid)} (ask/bid)`+(c.mid!=null?`, mid ${fdFmt(c.mid)}`:'')+`. Choice: ${({mid:'mid',ask:'ask',bid:'bid',manual:'manual'})[mode]} → ${fdFmt(v)}.`;
+      }else if(sec.length){
+        const ins=fdInside(sec);const sm=ins.bid!=null&&ins.ask!=null?(ins.bid+ins.ask)/2:(ins.ask??ins.bid);
+        const secD=sec.map(q=>q.date).sort().pop();
+        const prevD=S.quotes.filter(q=>q.product===p&&q.month===m&&q.date<secD&&sec.some(s=>s.broker===q.broker)).map(q=>q.date).sort().pop();
+        if(prevD){
+          const pv=fdInside(fdQuotesFor(p,m,d=>d===prevD).filter(q=>sec.some(s=>s.broker===q.broker)));
+          const pm=pv.bid!=null&&pv.ask!=null?(pv.bid+pv.ask)/2:(pv.ask??pv.bid);
+          c.secChg=sm-pm;c.val=base==null?null:base+c.secChg;c.st='ikincil';
+          c.why=`No primary quote. ${[...new Set(sec.map(q=>q.broker))].join(', ')} moved ${c.secChg>=0?'+':''}${fdFmt(c.secChg)} since ${prevD} → Input ${fdFmt(base)} ${c.secChg>=0?'+':''}${fdFmt(c.secChg)} = ${fdFmt(c.val)}.`;
+          c.flags.push('Secondary broker change — check it is consistent with the futures spread');
+        }else{c.val=base;c.st='tasindi';c.why=`No primary quote. Secondary (${[...new Set(sec.map(q=>q.broker))].join(', ')}) shows ${fdFmt(sm)} but has no earlier quote, so the change cannot be calculated → current Input value kept.`}
+        if(ch.mode==='manual'&&ch.manual!=null){c.val=ch.manual;c.st='manuel'}
+      }else{
+        c.val=base;c.st='tasindi';c.why=base==null?'No quote and no Input value.':'No quote → current Input value kept.';
+        if(ch.mode==='manual'&&ch.manual!=null){c.val=ch.manual;c.st='manuel'}
+      }
+      if(outl.length)c.flags.push(`${outl.length} quote(s) far from the Input value (>${P.out}) — unit/basis may differ, excluded`);
+      // protection premium: added on fresh quote values only (a kept Input value already carries it)
+      c.prem=fdNum(ch.prem)||0;const addP=c.st==='teklif'||c.st==='ikincil';
+      c.final=c.val!=null?c.val+(addP?c.prem:0):null;
+      R[p][m]=c;
+    });
+  }
+  R.PMXC={};
+  MI.forEach(idx=>{const m=fdMN(idx);
+    const U=R.UPR[m],B=R.BB[m],P=R.PMX[m];const live=c=>c.st==='teklif'||c.st==='manuel';
+    if(live(U)&&!live(B)&&live(P)&&U.final!=null&&P.final!=null){B.final=(FD_W_T*P.final-FD_W_UPR*U.final)/FD_W_BB;B.st='hesap';B.why=`No top-off quote; back-calculated from UPR ${fdFmt(U.final)} and full PMX ${fdFmt(P.final)}: (71×PMX − 45×UPR)/26 = ${fdFmt(B.final)}. Approximate — 1 point of error in PMX becomes ~2.7 points here.`;B.flags.push('Back-calculated (approximate)')}
+    const pc=U.final==null||B.final==null?null:(FD_W_UPR*U.final+FD_W_BB*B.final)/FD_W_T;
+    R.PMXC[m]={p:'PMXC',m,final:pc,st:'hesap',flags:[],why:`(45×UPR ${fdFmt(U.final)} + 26×BB ${fdFmt(B.final)}) / 71 = ${fdFmt(pc)}`};
+    if(!live(P)&&live(U)&&live(B)&&pc!=null){P.final=pc;P.st='hesap';P.why=`No full PMX quote; calculated from the UPR and top-off quotes: ${fdFmt(pc)}.`}
+    if(P.final!=null&&pc!=null&&Math.abs(P.final-pc)>3)P.flags.push(`Full PMX differs from calculated PMX by ${fdFmt(P.final-pc)}`);
+  });
+  return R;
+}
+function fdFrCalc(){
+  const S=fdS(),F={},rows=(S.frImp&&S.frImp.rows)||[],MI=fdMonths();
+  Object.keys(FD_FR).forEach(c=>{F[c]={};FD_FR[c].rows.forEach(([k])=>{
+    const no=String(S.frMap[c][k]||'').trim().toUpperCase();const dr=rows.find(r=>r.country===c&&String(r.no).trim().toUpperCase()===no);
+    const desk=MI.map(idx=>dr&&dr.months?fdNum(dr.months[fdMN(idx)]):null);
+    const firstK=desk.findIndex(v=>v!=null);
+    F[c][k]=MI.map((idx,i)=>{const b=fdFrRef(c)[k]?fdFrRef(c)[k][idx]:null;const base=b==null||b===''?null:Number(b);
+      if(desk[i]!=null)return{v:desk[i],st:'teklif',base,src:dr};
+      // Mete 21-Dec: a month before the desk's first month (e.g. Dec when the desk starts at Jan) copies the first following month
+      if(firstK>i)return{v:desk[firstK],st:'kopya',base,src:dr,from:fdMN(MI[firstK])};
+      return{v:base,st:'tasindi',base,src:dr}})})});
+  return F;
+}
+
+// ---------- UI ----------
+function fdOpen(){
+  if(!cteIsEditor())return;
+  let el=document.getElementById('feedPanel');
+  if(!el){el=document.createElement('div');el.id='feedPanel';document.body.appendChild(el)}
+  el.innerHTML=fdSkeleton();el.hidden=false;document.body.classList.add('feed-open');
+  fdWire();fdRenderAll();
+}
+function fdClose(){const el=document.getElementById('feedPanel');if(el){el.hidden=true;el.innerHTML=''}document.body.classList.remove('feed-open');fdParsed=[];fdFrParsed=null;fdImgs=[];fdSel=null}
+function fdSkeleton(){return `
+<div class="fd-wrap">
+  <div class="fd-top"><button type="button" class="fd-btn" id="fd_back">← Back to Input</button><h1>Feed</h1><div class="fd-row" style="flex:0 1 auto;margin-left:auto"><div style="flex:0 1 170px"><label for="fd_today">Today</label><input type="date" id="fd_today"></div></div></div>
+  <div class="fd-grid2">
+    <div class="fd-card">
+      <div class="fd-row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">1 · Feed</h2><div class="fd-pill" id="fd_typeP"><button type="button" class="fd-btn sm" data-t="FOB">FOB</button><button type="button" class="fd-btn sm" data-t="FRT">Freight</button><button type="button" class="fd-btn sm" data-t="CFR">CFR market</button></div></div>
+      <div class="fd-gap"></div>
+      <div class="fd-row">
+        <div id="fd_brokerBox"><label for="fd_broker">Broker</label><select id="fd_broker"></select></div>
+        <div id="fd_srcBox" hidden><label>Source</label><div style="padding:9px 0;font-weight:700" id="fd_srcTxt">Freight desk</div></div>
+        <div><label for="fd_qdate">Quote date</label><input type="date" id="fd_qdate"></div>
+      </div>
+      <div class="fd-row" id="fd_addBr" hidden style="margin-top:10px"><div><label for="fd_newBr">New broker name</label><input id="fd_newBr" placeholder="e.g. Agrocorp"></div><button class="fd-btn pri sm" id="fd_saveBr" type="button">Save</button><button class="fd-btn sm" id="fd_cancelBr" type="button">Cancel</button></div>
+      <div class="fd-gap"></div>
+      <label for="fd_msg">Message text</label>
+      <textarea id="fd_msg"></textarea>
+      <div class="fd-gap"></div>
+      <label for="fd_imgs">Image (screenshot, optional — up to 4)</label>
+      <input type="file" id="fd_imgs" accept="image/png,image/jpeg,image/webp,image/gif" multiple>
+      <div class="fd-thumbs" id="fd_thumbs"></div>
+      <div class="fd-gap"></div>
+      <div class="fd-row"><button class="fd-btn pri" id="fd_read" type="button">Read</button><button id="fd_clr" type="button" class="fd-btn sm">Clear</button></div>
+      <div class="fd-status" id="fd_status"></div>
+    </div>
+    <div class="fd-card">
+      <div id="fd_fobParsedBox">
+        <h2>2 · Parsed quotes</h2>
+        <div id="fd_parsedEmpty" class="fd-mute fd-small">No message read yet. Read one on the left; check and correct the rows here, then add them to the quote list.</div>
+        <div class="fd-scroll"><table class="fd-parsed" id="fd_parsedT" hidden><thead><tr><th></th><th class="l">Product</th><th>Month</th><th>Ask</th><th>Bid</th><th>Basis</th><th>Type</th><th class="l">Seller / note</th><th class="l">From message</th></tr></thead><tbody></tbody></table></div>
+        <div class="fd-row" style="margin-top:12px" id="fd_parsedBtns" hidden><button class="fd-btn pri" id="fd_addParsed" type="button">Add selected to quote list</button><button class="fd-btn sm" id="fd_dropParsed" type="button">Discard</button></div>
+      </div>
+      <div id="fd_frParsedBox" hidden>
+        <h2>2 · Parsed freight table</h2>
+        <div id="fd_frEmpty" class="fd-mute fd-small">No freight table read yet. Upload the desk's table screenshot on the left and press Read.</div>
+        <div id="fd_frPrev"></div>
+        <div class="fd-row" style="margin-top:12px" id="fd_frBtns" hidden><button class="fd-btn pri" id="fd_frUse" type="button">Use for freight</button><button class="fd-btn sm" id="fd_frDrop" type="button">Discard</button></div>
+      </div>
+      <div id="fd_cfrParsedBox" hidden>
+        <h2>2 · CFR market (Vietnam)</h2>
+        <div id="fd_cfrEmpty" class="fd-mute fd-small">No CFR table read yet. Upload the day's CFR market table on the left and press Read.</div>
+        <div id="fd_cfrPrev"></div>
+        <div class="fd-row" style="margin-top:12px" id="fd_cfrBtns" hidden><button class="fd-btn pri" id="fd_cfrApply" type="button">Apply CFR to Input</button><button class="fd-btn sm" id="fd_cfrDrop" type="button">Discard</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="fd-card"><details class="fd-sec"><summary><h2>3 · Suggested FOB</h2></summary>
+    <div class="fd-row" style="justify-content:space-between;align-items:center;margin-top:8px"><span class="fd-small fd-mute" id="fd_bodyNote" style="flex:1 1 220px"></span><button class="fd-btn sm" id="fd_copy" type="button">Copy (Excel)</button><button class="fd-btn pri sm" id="fd_applyFob" type="button">Apply FOB to Input</button></div>
+    <div class="fd-scroll" style="margin-top:10px"><table class="fd-body" id="fd_bodyT"></table></div>
+    <div class="fd-legend"><span><i class="fd-dot s-teklif"></i>primary broker quote</span><span><i class="fd-dot s-ikincil"></i>secondary broker (change)</span><span><i class="fd-dot s-hesap"></i>calculated (PMX triangle)</span><span><i class="fd-dot s-manuel"></i>your choice / manual</span><span><i class="fd-dot s-tasindi"></i>current Input value kept</span><span>Small number: change vs Input</span></div>
+    <div id="fd_detail" class="fd-detail" hidden></div>
+  </details></div>
+  <div class="fd-card"><details class="fd-sec"><summary><h2>3b · Freight</h2></summary>
+    <div class="fd-row" style="justify-content:space-between;align-items:center;margin-top:8px"><span class="fd-small fd-mute" id="fd_frNote" style="flex:1 1 220px"></span><button class="fd-btn pri sm" id="fd_applyFr" type="button">Apply freight to Input</button></div>
+    <div id="fd_frBody"></div>
+    <div class="fd-legend"><span><i class="fd-dot s-teklif"></i>from desk table</span><span><i class="fd-dot s-kopya"></i>copied from the first following month</span><span><i class="fd-dot s-hesap"></i>derived (CTE formula)</span><span><i class="fd-dot s-tasindi"></i>current Input value kept</span><span>Small number: change vs Input · ● move over 2 $/t</span></div>
+  </details></div>
+  <div class="fd-grid2">
+    <div class="fd-card"><details class="fd-sec"><summary><h2>4 · Quote list</h2></summary>
+      <div class="fd-row" style="justify-content:space-between;align-items:end;margin-top:8px"><div style="flex:0 1 200px"><label for="fd_qFilter">Date</label><select id="fd_qFilter"></select></div><button class="fd-btn sm" id="fd_clearQ" type="button">Delete shown</button></div>
+      <div class="fd-scroll" style="margin-top:10px"><table id="fd_qT"></table></div>
+      <div id="fd_qEmpty" class="fd-mute fd-small" hidden>List is empty.</div>
+    </details></div>
+    <div class="fd-card"><details class="fd-sec"><summary><h2>5 · Settings</h2></summary>
+      <details><summary>Broker trust (click: primary → secondary → off)</summary><div class="fd-scroll"><table class="fd-trust" id="fd_trustT"></table></div><div class="fd-note">Off = the broker's rows for that product come unticked.</div></details>
+      <details><summary>Wheat conversion (to 10.5 pro top-off)</summary>
+        <div class="fd-note" style="margin-top:0">Price − protein premium + loading premium. Example: 11.5 pro PMX 223 → 223 − 10 + 10 = 223.</div>
+        <div class="fd-scroll"><table><thead><tr><th class="l">Protein premium vs 10.5</th><th>10.5</th><th>11.0</th><th>11.5</th><th>12.0</th></tr></thead><tbody><tr id="fd_wProR"></tr></tbody></table></div>
+        <div class="fd-scroll"><table><thead><tr><th class="l">Add to reach top-off</th><th>Top-off</th><th>PMX</th><th>Upriver</th></tr></thead><tbody><tr id="fd_wLoadR"></tr></tbody></table></div>
+      </details>
+      <details><summary>Freight: desk row mapping</summary><div class="fd-note" style="margin-top:0">Which desk table row (NO column) feeds each Input freight row.</div><div class="fd-scroll"><table id="fd_frMapT"></table></div></details>
+      <div class="fd-row" style="margin-top:12px"><div style="flex:0 1 220px"><label for="fd_look">Use quotes up to N days old</label><input id="fd_look" type="number" min="0" max="14" inputmode="numeric"></div></div>
+    </details></div>
+  </div>
+</div>`}
+const fd$=id=>document.getElementById(id);
+function fdSet(t){const S=fdS();S.type=t;scheduleSave();
+  fd$('fd_typeP').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  const fr=t!=='FOB';fd$('fd_brokerBox').hidden=fr;fd$('fd_srcBox').hidden=!fr;fd$('fd_srcTxt').textContent=t==='CFR'?'CFR market table (Vietnam)':'Freight desk';fd$('fd_addBr').hidden=true;
+  fd$('fd_fobParsedBox').hidden=t!=='FOB';fd$('fd_frParsedBox').hidden=t!=='FRT';fd$('fd_cfrParsedBox').hidden=t!=='CFR';
+  fd$('fd_msg').placeholder=fr?'Optional: paste the table as text, or just upload the screenshot below…':'Paste the WhatsApp or email message here…'}
+function fdFillBrokers(v){const S=fdS();fd$('fd_broker').innerHTML=S.brokers.map(b=>`<option value="${fdEsc(b)}">${fdEsc(b)}</option>`).join('')+'<option value="__add">+ Add broker…</option>';if(v&&S.brokers.includes(v))fd$('fd_broker').value=v}
+function fdWire(){
+  const S=fdS();
+  fd$('fd_back').onclick=fdClose;
+  fd$('fd_today').value=fdToday;fd$('fd_qdate').value=fdToday;
+  fd$('fd_today').onchange=e=>{fdToday=e.target.value||fdLocalDate();fd$('fd_qdate').value=fdToday;fdSel=null;fdRenderAll()};
+  fd$('fd_typeP').querySelectorAll('button').forEach(b=>b.onclick=()=>fdSet(b.dataset.t));fdSet(S.type);
+  fdFillBrokers(fdLastBr);
+  fd$('fd_broker').onchange=e=>{if(e.target.value==='__add'){fd$('fd_addBr').hidden=false;fd$('fd_newBr').value='';fd$('fd_newBr').focus();fd$('fd_broker').value=fdLastBr}else fdLastBr=e.target.value};
+  fd$('fd_cancelBr').onclick=()=>{fd$('fd_addBr').hidden=true};
+  fd$('fd_saveBr').onclick=()=>{const S=fdS();const n=fd$('fd_newBr').value.trim().replace(/\s+/g,' ').slice(0,40);if(!n)return;if(!S.brokers.some(b=>b.toLowerCase()===n.toLowerCase()))S.brokers.push(n);scheduleSave();fdLastBr=S.brokers.find(b=>b.toLowerCase()===n.toLowerCase());fdFillBrokers(fdLastBr);fdRenderTrust();fd$('fd_addBr').hidden=true;fd$('fd_status').textContent=`Broker added: ${fdLastBr}. Set its trust under Settings (off by default).`};
+  fd$('fd_newBr').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();fd$('fd_saveBr').click()}};
+  fd$('fd_imgs').onchange=e=>{fdImgs=[...e.target.files].slice(0,4);fd$('fd_thumbs').innerHTML='';fdImgs.forEach(f=>{const im=document.createElement('img');im.alt='uploaded image';im.src=URL.createObjectURL(f);fd$('fd_thumbs').append(im)})};
+  fd$('fd_clr').onclick=()=>{fd$('fd_msg').value='';fdImgs=[];fd$('fd_imgs').value='';fd$('fd_thumbs').innerHTML='';fd$('fd_status').textContent=''};
+  fd$('fd_read').onclick=fdRead;
+  fd$('fd_addParsed').onclick=()=>{const S=fdS();const d=fd$('fd_qdate').value||fdToday;const br=fd$('fd_broker').value;let n=0;
+    fdParsed.filter(r=>r.on&&r.product!=='OTHER').forEach(r=>{S.quotes.push(Object.assign({id:fdUid(),date:d,broker:br},r));n++});
+    const cut=fdLocalDate(new Date(Date.now()-21*864e5));S.quotes=S.quotes.filter(q=>q.date>=cut);   // keep three weeks
+    fdParsed=[];fdRenderParsed();scheduleSave();fdRenderAll();fd$('fd_status').textContent=`${n} quotes added to the list (${br}, ${d}).`};
+  fd$('fd_dropParsed').onclick=()=>{fdParsed=[];fdRenderParsed()};
+  fd$('fd_frUse').onclick=()=>{if(!fdFrParsed)return;const S=fdS();S.frImp={date:fd$('fd_qdate').value||fdToday,title:fdFrParsed.title,rows:fdFrParsed.rows};fdFrParsed=null;fdRenderFrParsed();scheduleSave();fdRenderFr();fd$('fd_status').textContent='Freight updated from the desk table (not in Input yet — open 3b and apply).'};
+  fd$('fd_frDrop').onclick=()=>{fdFrParsed=null;fdRenderFrParsed()};
+  fd$('fd_cfrDrop').onclick=()=>{fdCfrParsed=null;fdRenderCfrParsed()};
+  fd$('fd_cfrApply').onclick=()=>{const b=fd$('fd_cfrApply');if(!fdCfrParsed)return;if(!b.dataset.armed){b.dataset.armed='1';b.textContent='Overwrite Vietnam CFR Mkt.? Press again';setTimeout(()=>{delete b.dataset.armed;b.textContent='Apply CFR to Input'},3000);return}
+    const B=fdCfrBest();let n=0;
+    ['SBM','CORN'].forEach(p=>{const arr=p==='SBM'?state.cfrMarket:state.cornCfrMarket;if(!arr)return;Object.entries(B[p]).forEach(([m,x])=>{const idx=MONTHS_FULL.indexOf(m);if(idx<0)return;arr[idx]=x.v;n++})});
+    fdS().cfrImp={date:fd$('fd_qdate').value||fdToday,best:B};
+    scheduleSave();renderAll();delete b.dataset.armed;b.textContent=`Applied ${n} cells ✓`;setTimeout(()=>b.textContent='Apply CFR to Input',2500);fd$('fd_status').textContent='Vietnam CFR Mkt. and Corn CFR Mkt. updated.'};
+  fd$('fd_look').value=S.look;fd$('fd_look').onchange=e=>{const v=Math.max(0,Math.min(14,Math.round(fdNum(e.target.value)??3)));fdS().look=v;e.target.value=v;scheduleSave();fdRenderAll()};
+  fd$('fd_qFilter').onchange=e=>{fdS().qFilter=e.target.value;scheduleSave();fdRenderQuotes()};
+  fd$('fd_clearQ').onclick=()=>{const S=fdS();const b=fd$('fd_clearQ');const shown=S.quotes.filter(q=>S.qFilter==='all'||q.date===S.qFilter);if(!shown.length)return;if(!b.dataset.armed){b.dataset.armed='1';b.textContent=`Delete ${shown.length}? Press again`;setTimeout(()=>{delete b.dataset.armed;b.textContent='Delete shown'},3000);return}
+    S.quotes=S.quotes.filter(q=>!shown.includes(q));delete b.dataset.armed;b.textContent='Delete shown';scheduleSave();fdRenderAll()};
+  fd$('fd_bodyT').onclick=e=>{const td=e.target.closest('td.cell');if(!td)return;fdSel={p:td.dataset.p,m:td.dataset.m};fdRenderBody();fd$('fd_detail').scrollIntoView({behavior:'smooth',block:'nearest'})};
+  fd$('fd_copy').onclick=async()=>{const R=fdCalc();const MI=fdMonths();const lines=['MONTH\t'+FD_PROD.map(p=>p.l).join('\t')].concat(MI.map(i=>{const m=fdMN(i);return m+'\t'+FD_PROD.map(p=>{const v=R[p.k][m].final;return v==null?'':Math.round(v*100)/100}).join('\t')}));
+    try{await navigator.clipboard.writeText(lines.join('\n'));fd$('fd_copy').textContent='Copied ✓'}catch(e){fd$('fd_copy').textContent='Copy failed'}setTimeout(()=>fd$('fd_copy').textContent='Copy (Excel)',2000)};
+  fd$('fd_applyFob').onclick=()=>{const b=fd$('fd_applyFob');if(!b.dataset.armed){b.dataset.armed='1';b.textContent='Overwrite Input FOB? Press again';setTimeout(()=>{delete b.dataset.armed;b.textContent='Apply FOB to Input'},3000);return}
+    const S=fdS(),R=fdCalc();let n=0;
+    FD_PROD.filter(p=>!p.derived).forEach(P=>fdMonths().forEach(idx=>{const c=R[P.k][fdMN(idx)];if(c.final==null||c.st==='tasindi')return;state.fob[P.ck][idx]=Math.round(c.final*100)/100;n++}));
+    Object.keys(S.choice).forEach(k=>{const o=S.choice[k];delete o.mode;delete o.manual;if(o.prem==null)delete S.choice[k]});
+    fdSaveWheatPmx();
+    scheduleSave();renderAll();fdRenderAll();delete b.dataset.armed;b.textContent=`Applied ${n} cells ✓`;setTimeout(()=>b.textContent='Apply FOB to Input',2500)};
+  fd$('fd_applyFr').onclick=()=>{const b=fd$('fd_applyFr');if(!b.dataset.armed){b.dataset.armed='1';b.textContent='Overwrite Input freight? Press again';setTimeout(()=>{delete b.dataset.armed;b.textContent='Apply freight to Input'},3000);return}
+    const F=fdFrCalc();const MI=fdMonths();let n=0;
+    Object.keys(FD_FR).forEach(c=>FD_FR[c].rows.forEach(([k])=>F[c][k].forEach((x,i)=>{if(x.st==='tasindi'||x.v==null)return;const ref=fdFrRef(c);if(!ref[k])return;ref[k][MI[i]]=Math.round(x.v*100)/100;n++})));
+    scheduleSave();renderAll();fdRenderAll();delete b.dataset.armed;b.textContent=`Applied ${n} cells ✓`;setTimeout(()=>b.textContent='Apply freight to Input',2500)};
+}
+function fdRenderAll(){if(!fd$('fd_bodyT'))return;fdRenderBody();fdRenderQuotes();fdRenderFr();fdRenderTrust();fdRenderWheat();fdRenderFrMap();fdRenderParsed();fdRenderFrParsed();fdRenderCfrParsed()}
+function fdRenderBody(){
+  const R=fdCalc(),MI=fdMonths(),S=fdS();
+  let h='<thead><tr><th class="l">FOB</th>'+MI.map(i=>`<th>${fdMN(i).toUpperCase()}</th>`).join('')+'</tr></thead><tbody>';
+  for(const P of FD_PROD){
+    h+=`<tr><td class="l"><b>${fdEsc(P.l)}</b></td>`;
+    MI.forEach(idx=>{const m=fdMN(idx);const c=R[P.k][m];
+      const base=P.derived?null:c.base;const d=c.final!=null&&base!=null?Math.round((c.final-base)*10)/10:0;
+      const isSel=fdSel&&fdSel.p===P.k&&fdSel.m===m;
+      h+=`<td class="cell${isSel?' sel':''}" data-p="${P.k}" data-m="${m}"><div class="v">${c.flags&&c.flags.length?'<span title="warning" style="color:#b07a00">●</span> ':''}${fdFmt(c.final)}</div><div class="d ${d>0?'up':d<0?'dn':'eq'}"><i class="fd-dot s-${c.st}"></i>${d>0?'+':''}${d||'·'}${c.prem&&(c.st==='teklif'||c.st==='ikincil')?` <span class="fd-mute">(+${fdFmt(c.prem)} prem.)</span>`:''}</div></td>`});
+    h+='</tr>';
+  }
+  fd$('fd_bodyT').innerHTML=h+'</tbody>';
+  const nq=S.quotes.filter(q=>q.date<=fdToday&&fdDD(q.date,fdToday)<=S.look).length;
+  fd$('fd_bodyNote').textContent=`${fdToday} · each broker's latest quote from the last ${S.look} days (${nq} quotes). Click a cell → reasoning and choice.`;
+  if(fdSel)fdRenderDetail(R);else fd$('fd_detail').hidden=true;
+}
+function fdRenderDetail(R){
+  const c=R[fdSel.p][fdSel.m];const P=FD_PROD.find(x=>x.k===fdSel.p);const D=fd$('fd_detail');D.hidden=false;const S=fdS();
+  const ch=S.choice[fdSel.p+'|'+fdSel.m]||{};
+  let h=`<div class="fd-row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">${fdEsc(P.l)} · ${fdSel.m}</h2><button class="fd-btn sm" id="fd_closeD" type="button">Close</button></div>`;
+  h+=`<div class="fd-why">${fdEsc(c.why||'')}</div>`;
+  (c.flags||[]).forEach(f=>h+=`<div class="fd-flag">${fdEsc(f)}</div>`);
+  if(!P.derived){
+    h+=`<div class="fd-kv"><div>Input now<b>${fdFmt(c.base)}</b></div><div>Best ask<b>${fdFmt(c.ask)}</b></div><div>Best bid<b>${fdFmt(c.bid)}</b></div><div>Mid<b>${fdFmt(c.mid)}</b></div><div>Suggested<b>${fdFmt(c.final)}</b></div></div>`;
+    h+=`<label>Choice</label><div class="fd-pill">${['mid','ask','bid'].map(k=>`<button type="button" class="fd-btn sm${(ch.mode||'')===k?' on':''}" data-mode="${k}"${(k==='mid'&&c.mid==null)||(k==='ask'&&c.ask==null)||(k==='bid'&&c.bid==null)?' disabled':''}>${({mid:'Mid',ask:'Ask (cautious)',bid:'Bid'})[k]}</button>`).join('')}<button type="button" class="fd-btn sm" data-mode="">Auto</button></div>`;
+    h+=`<div class="fd-row" style="margin-top:10px"><div><label for="fd_manV">Manual value</label><input id="fd_manV" inputmode="decimal" value="${ch.mode==='manual'&&ch.manual!=null?fdEsc(ch.manual):''}" placeholder="empty = off"></div><div><label for="fd_premV">Protection premium</label><input id="fd_premV" inputmode="decimal" value="${ch.prem!=null?fdEsc(ch.prem):''}" placeholder="0"></div></div>`;
+    const tr=S.trust[fdSel.p]||{};const list=c.todays||[];
+    h+=`<div style="margin-top:12px" class="fd-small fd-mute">Quotes used (${list.length})</div><div class="fd-scroll"><table><thead><tr><th class="l">Broker</th><th>Ask</th><th>Bid</th><th>Basis</th><th class="l">Note</th><th></th></tr></thead><tbody>`;
+    list.forEach(q=>{const t=tr[q.broker];const out=c.outl.includes(q);
+      h+=`<tr><td class="l"><span class="fd-badge${t==='p'?' p':''}${q.excluded||out?' x':''}">${fdEsc(q.broker)}</span> <span class="fd-small fd-mute">${t==='p'?'primary':t==='s'?'secondary':'not trusted'}</span></td><td>${fdFmt(q.ask)}</td><td>${fdFmt(q.bid)}</td><td>${fdEsc(q.basis||'')}</td><td class="l fd-small">${fdEsc([q.date<fdToday?`from ${q.date.slice(5)}`:'',q.wn?`${q.protein||'10.5?'} ${q.load||'top-off?'} ${fdFmt(q.rawAsk)}/${fdFmt(q.rawBid)} → 10.5 top-off eq.`:'',q.seller,q.firm,q.note,out?'outlier':''].filter(Boolean).join(' · '))}</td><td><button type="button" class="fd-btn sm" data-tog="${q.id}">${q.excluded?'Include':'Exclude'}</button></td></tr>`});
+    h+='</tbody></table></div>';
+  }
+  D.innerHTML=h;
+  fd$('fd_closeD').onclick=()=>{fdSel=null;fdRenderBody()};
+  if(!P.derived){
+    const key=fdSel.p+'|'+fdSel.m;
+    D.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{const S=fdS();const o=S.choice[key]||{};o.mode=b.dataset.mode||undefined;if(o.mode!=='manual')delete o.manual;S.choice[key]=o;scheduleSave();fdRenderBody()});
+    fd$('fd_manV').onchange=e=>{const S=fdS();const o=S.choice[key]||{};const v=fdNum(e.target.value);if(v==null){delete o.manual;if(o.mode==='manual')delete o.mode}else{o.mode='manual';o.manual=v}S.choice[key]=o;scheduleSave();fdRenderBody()};
+    fd$('fd_premV').onchange=e=>{const S=fdS();const o=S.choice[key]||{};const v=fdNum(e.target.value);if(v==null)delete o.prem;else o.prem=v;S.choice[key]=o;scheduleSave();fdRenderBody()};
+    D.querySelectorAll('[data-tog]').forEach(b=>b.onclick=()=>{const q=fdS().quotes.find(x=>x.id===b.dataset.tog);if(q){q.excluded=!q.excluded;scheduleSave();fdRenderBody()}});
+  }
+}
+function fdRenderQuotes(){
+  const S=fdS();const dates=[...new Set(S.quotes.map(q=>q.date))].sort().reverse();
+  if(!S.qFilter||(S.qFilter!=='all'&&!dates.includes(S.qFilter)))S.qFilter=dates[0]||'all';
+  fd$('fd_qFilter').innerHTML=dates.map(d=>`<option value="${fdEsc(d)}">${fdEsc(d)} (${S.quotes.filter(q=>q.date===d).length})</option>`).join('')+'<option value="all">All dates</option>';fd$('fd_qFilter').value=S.qFilter;
+  const ord=MONTHS_FULL;
+  const qs=S.quotes.filter(q=>S.qFilter==='all'||q.date===S.qFilter).sort((a,b)=>(b.date.localeCompare(a.date))||FD_PK.indexOf(a.product)-FD_PK.indexOf(b.product)||ord.indexOf(a.month)-ord.indexOf(b.month));
+  fd$('fd_qEmpty').hidden=qs.length>0;
+  fd$('fd_qT').innerHTML=qs.length?'<thead><tr><th class="l">Date</th><th class="l">Broker</th><th class="l">Product</th><th>Month</th><th>Ask</th><th>Bid</th><th class="l">Note</th><th></th></tr></thead><tbody>'+qs.map(q=>`<tr><td class="l fd-small">${fdEsc(q.date.slice(5))}</td><td class="l">${fdEsc(q.broker)}</td><td class="l">${fdEsc((FD_PROD.find(p=>p.k===q.product)||{l:q.product}).l)}${q.protein?` <span class="fd-small fd-mute">${fdEsc(q.protein)} ${fdEsc(q.load||'')}</span>`:''}</td><td>${fdEsc(q.month)}${q.half?` <span class="fd-small fd-mute">${fdEsc(q.half)}</span>`:''}</td><td>${fdFmt(q.ask)}</td><td>${fdFmt(q.bid)}</td><td class="l fd-small fd-mute">${fdEsc([q.seller,q.firm,q.basis].filter(Boolean).join(' · '))}</td><td><button type="button" class="fd-btn sm" data-del="${q.id}">Delete</button></td></tr>`).join('')+'</tbody>':'';
+  fd$('fd_qT').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const S=fdS();S.quotes=S.quotes.filter(q=>q.id!==b.dataset.del);scheduleSave();fdRenderAll()});
+}
+function fdRenderTrust(){
+  const S=fdS();const brs=S.brokers;
+  let h='<thead><tr><th class="l">Product</th>'+brs.map(b=>`<th>${fdEsc(b)}</th>`).join('')+'</tr></thead><tbody>';
+  FD_PK.forEach(p=>{h+=`<tr><td class="l fd-small"><b>${fdEsc(FD_PROD.find(x=>x.k===p).l)}</b></td>`+brs.map(b=>{const t=(S.trust[p]||{})[b];return `<td><button type="button" class="fd-btn sm${t==='p'?' on':t==='s'?' half':''}" data-tp="${p}" data-tb="${fdEsc(b)}">${t==='p'?'primary':t==='s'?'secondary':'—'}</button></td>`}).join('')+'</tr>'});
+  fd$('fd_trustT').innerHTML=h+'</tbody>';
+  fd$('fd_trustT').querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{const S=fdS();const p=b.dataset.tp,k=b.dataset.tb;S.trust[p]=S.trust[p]||{};const t=S.trust[p][k];if(t==='p')S.trust[p][k]='s';else if(t==='s')delete S.trust[p][k];else S.trust[p][k]='p';scheduleSave();fdRenderTrust();fdRenderBody()});
+}
+function fdRenderWheat(){
+  const S=fdS();
+  const mk=(grp,keys)=>'<td class="l fd-small">USD/t</td>'+keys.map(k=>`<td><input id="fd_wa_${grp}_${k.replace('.','_')}" data-g="${grp}" data-k="${k}" value="${S.wAdj[grp][k]}" inputmode="decimal" class="fd-mini"></td>`).join('');
+  fd$('fd_wProR').innerHTML=mk('pro',['10.5','11.0','11.5','12.0']);fd$('fd_wLoadR').innerHTML=mk('load',['TOPOFF','PMX','UPR']);
+  document.querySelectorAll('#feedPanel [data-g]').forEach(i=>i.onchange=()=>{const v=fdNum(i.value);if(v!=null){fdS().wAdj[i.dataset.g][i.dataset.k]=v;scheduleSave();fdRenderBody()}});
+}
+function fdRenderFrMap(){
+  const S=fdS();let h='<thead><tr><th class="l">Country</th><th class="l">Input row</th><th>Desk NO</th></tr></thead><tbody>';
+  Object.keys(FD_FR).forEach(c=>FD_FR[c].rows.forEach(([k])=>{h+=`<tr><td class="l fd-small">${FD_FR[c].l}</td><td class="l fd-small"><b>${fdEsc(FD_FL[k])}</b></td><td><input id="fd_fm_${c}_${k}" data-c="${c}" data-k="${k}" value="${fdEsc(S.frMap[c][k]||'')}" class="fd-mini"></td></tr>`}));
+  fd$('fd_frMapT').innerHTML=h+'</tbody>';
+  fd$('fd_frMapT').querySelectorAll('input').forEach(i=>i.onchange=()=>{fdS().frMap[i.dataset.c][i.dataset.k]=i.value.trim();scheduleSave();fdRenderFr()});
+}
+function fdRenderFr(){
+  const S=fdS(),F=fdFrCalc(),MI=fdMonths();let h='';
+  fd$('fd_frNote').textContent=S.frImp?`Desk table of ${S.frImp.date}${S.frImp.title?' · '+S.frImp.title:''}`:'No desk table yet — values are the current Input freight.';
+  Object.keys(FD_FR).forEach(c=>{
+    h+=`<h3 class="fd-h3">${FD_FR[c].l}</h3><div class="fd-scroll"><table class="fd-body"><thead><tr><th class="l">Freight</th>${MI.map(i=>`<th>${fdMN(i).toUpperCase()}</th>`).join('')}</tr></thead><tbody>`;
+    FD_FR[c].rows.forEach(([k])=>{h+=`<tr><td class="l"><b>${fdEsc(FD_FL[k])}</b></td>`+F[c][k].map(x=>{const d=x.v!=null&&x.base!=null?Math.round((x.v-x.base)*10)/10:0;const jump=Math.abs(d)>2;
+      const t=(x.src?`Desk row ${x.src.no}: ${x.src.name} · ${x.src.load} → ${x.src.disport} · ${x.src.cargo}`:'No mapped desk row')+(x.from?` · copied from ${x.from}`:'');
+      return `<td title="${fdEsc(t)}"><div class="v">${jump?'<span style="color:#b07a00">●</span> ':''}${x.v==null?'—':x.v.toFixed(2)}</div><div class="d ${d>0?'up':d<0?'dn':'eq'}"><i class="fd-dot s-${x.st}"></i>${d>0?'+':''}${d||'·'}</div></td>`}).join('')+'</tr>'});
+    const g=i=>k=>{const x=F[c][k];return x?x[i].v:null};
+    FD_DER[c].forEach(([k,from,fn])=>{h+=`<tr><td class="l fd-small fd-mute">→ ${k} (from ${from})</td>`+MI.map((idx,i)=>{const v=fn(g(i));return `<td class="fd-mute"><i class="fd-dot s-hesap"></i>${v==null?'—':v.toFixed(2)}</td>`}).join('')+'</tr>'});
+    h+='</tbody></table></div>';
+  });
+  fd$('fd_frBody').innerHTML=h;
+}
+function fdRenderParsed(){
+  const has=fdParsed.length>0;fd$('fd_parsedT').hidden=!has;fd$('fd_parsedBtns').hidden=!has;fd$('fd_parsedEmpty').hidden=has;
+  if(!has)return;
+  const opt=(arr,v)=>arr.map(a=>`<option value="${fdEsc(a[0])}"${a[0]===v?' selected':''}>${fdEsc(a[1])}</option>`).join('');
+  const prods=[...FD_PK.map(k=>[k,FD_PROD.find(p=>p.k===k).l]),['OTHER','Other (not added)']];
+  fd$('fd_parsedT').querySelector('tbody').innerHTML=fdParsed.map((r,i)=>`<tr${r.product==='OTHER'?' style="opacity:.6"':''}>
+   <td><input type="checkbox" id="fd_pc_${i}" data-i="${i}" data-f="on" ${r.on?'checked':''} style="width:20px;height:20px"></td>
+   <td class="l"><select id="fd_pp_${i}" data-i="${i}" data-f="product">${opt(prods,r.product)}</select>${r.product==='WHEAT'?`<div class="fd-small fd-mute">${fdEsc(r.protein||'10.5?')} ${fdEsc(r.load||'top-off?')} → ${fdFmt(fdWnorm(r,r.ask))} eq.</div>`:''}</td>
+   <td><select id="fd_pm_${i}" data-i="${i}" data-f="month">${opt(MONTHS_FULL.map(m=>[m,m]),r.month)}</select>${r.half?`<div class="fd-small fd-mute">${fdEsc(r.half)}</div>`:''}</td>
+   <td><input id="fd_pa_${i}" data-i="${i}" data-f="ask" value="${r.ask??''}" inputmode="decimal" class="fd-mini"></td>
+   <td><input id="fd_pb_${i}" data-i="${i}" data-f="bid" value="${r.bid??''}" inputmode="decimal" class="fd-mini"></td>
+   <td class="fd-small">${fdEsc(r.basis||'')}</td><td class="fd-small">${fdEsc(r.firm||'')}${r.approx?' ~':''}</td>
+   <td class="l fd-small">${fdEsc([r.seller,r.note].filter(Boolean).join(' · '))}</td>
+   <td class="l fd-small fd-mute" style="white-space:normal;min-width:160px">${fdEsc(r.raw||'')}</td></tr>`).join('');
+  fd$('fd_parsedT').querySelectorAll('[data-f]').forEach(el=>el.onchange=()=>{const r=fdParsed[+el.dataset.i];const f=el.dataset.f;if(f==='on')r.on=el.checked;else if(f==='ask'||f==='bid')r[f]=fdNum(el.value);else r[f]=el.value;if(f==='product'||f==='month'){r.on=r.product!=='OTHER';fdRenderParsed()}});
+}
+function fdRenderFrParsed(){
+  const has=!!(fdFrParsed&&fdFrParsed.rows.length);fd$('fd_frEmpty').hidden=has;fd$('fd_frBtns').hidden=!has;
+  if(!has){fd$('fd_frPrev').innerHTML='';return}
+  const S=fdS();const mapped={};Object.keys(FD_FR).forEach(c=>FD_FR[c].rows.forEach(([k])=>{mapped[c+'|'+String(S.frMap[c][k]).toUpperCase()]=FD_FL[k]}));
+  const MI=fdMonths();
+  fd$('fd_frPrev').innerHTML=`<div class="fd-scroll"><table class="fd-parsed"><thead><tr><th class="l">C</th><th>NO</th><th class="l">Name / route</th><th class="l">→ Input</th>${MI.map(i=>`<th>${fdMN(i)}</th>`).join('')}</tr></thead><tbody>`+
+   fdFrParsed.rows.map(r=>{const mk=mapped[r.country+'|'+String(r.no).toUpperCase()];return `<tr style="${mk?'':'opacity:.55'}"><td class="l fd-small">${fdEsc(r.country)}</td><td>${fdEsc(r.no)}</td><td class="l fd-small" style="white-space:normal;min-width:170px"><b>${fdEsc(r.name)}</b> ${fdEsc(r.load)} → ${fdEsc(r.disport)} · ${fdEsc(r.cargo)}</td><td class="l fd-small"><b>${fdEsc(mk||'')}</b></td>`+MI.map(i=>`<td class="fd-small">${r.months&&r.months[fdMN(i)]!=null?fdEsc(r.months[fdMN(i)]):''}</td>`).join('')+'</tr>'}).join('')+'</tbody></table></div><div class="fd-note">Bold rows feed Input. Faded rows are read but not used (mapping in Settings).</div>';
+}
+// CFR market (Vietnam): best = lowest offer per product × month among the sellers not switched off
+function fdCfrBest(){
+  const B={SBM:{},CORN:{}};if(!fdCfrParsed)return B;
+  fdCfrParsed.rows.forEach(r=>{if(fdCfrOff.has(r.product+'|'+r.seller))return;r.months.forEach(m=>{const cur=B[r.product][m];if(!cur||r.price<cur.v)B[r.product][m]={v:r.price,seller:r.seller}})});
+  return B;
+}
+function fdRenderCfrParsed(){
+  const has=!!(fdCfrParsed&&fdCfrParsed.rows.length);fd$('fd_cfrEmpty').hidden=has;fd$('fd_cfrBtns').hidden=!has;
+  if(!has){fd$('fd_cfrPrev').innerHTML='';return}
+  const B=fdCfrBest();const MI=fdMonths().map(fdMN);let h='';
+  ['SBM','CORN'].forEach(p=>{
+    const rows=fdCfrParsed.rows.filter(r=>r.product===p);if(!rows.length)return;
+    const sellers=[...new Set(rows.map(r=>r.seller))];const months=MI.filter(m=>rows.some(r=>r.months.includes(m)));
+    const cur=p==='SBM'?state.cfrMarket:state.cornCfrMarket;
+    h+=`<h3 class="fd-h3">${p==='SBM'?'SBM':'SA/SAF Corn'}</h3><div class="fd-scroll"><table><thead><tr><th class="l">Month</th>${sellers.map(sl=>{const off=fdCfrOff.has(p+'|'+sl);return `<th><label style="display:inline-flex;gap:5px;align-items:center;font-size:11.5px;margin:0;cursor:pointer"><input type="checkbox" data-cfroff="${fdEsc(p+'|'+sl)}"${off?'':' checked'} style="width:16px;height:16px">${fdEsc(sl)}</label></th>`}).join('')}<th>Best</th><th>Input now</th></tr></thead><tbody>`+
+      months.map(m=>{const b=B[p][m];const idx=MONTHS_FULL.indexOf(m);const now=cur?cur[idx]:null;const d=b&&now!=null?Math.round((b.v-now)*10)/10:null;
+        return `<tr><td class="l"><b>${m}</b></td>${sellers.map(sl=>{const r=rows.find(x=>x.seller===sl&&x.months.includes(m));const best=b&&r&&r.price===b.v&&b.seller===sl;const off=fdCfrOff.has(p+'|'+sl);return `<td style="${best?'background:var(--orange-soft);font-weight:800;color:var(--orange)':''}${off?';opacity:.4':''}">${r?fdFmt(r.price):''}</td>`}).join('')}<td><b>${b?fdFmt(b.v):'—'}</b><div class="fd-small fd-mute">${b?fdEsc(b.seller):''}</div></td><td>${now==null||now===''?'—':fdFmt(Number(now))}${d?`<div class="fd-small ${d>0?'up':'dn'}">${d>0?'+':''}${d}</div>`:''}</td></tr>`}).join('')+'</tbody></table></div>';
+  });
+  h+='<div class="fd-note">Best = lowest offer of the ticked sellers. A merged cell counts for every month it covers. Apply writes Best into Vietnam "CFR Mkt." (SBM) and "Corn CFR Mkt.".</div>';
+  fd$('fd_cfrPrev').innerHTML=h;
+  fd$('fd_cfrPrev').querySelectorAll('[data-cfroff]').forEach(i=>i.onchange=()=>{const k=i.dataset.cfroff;if(i.checked)fdCfrOff.delete(k);else fdCfrOff.add(k);fdRenderCfrParsed()});
+}
+// Trends' "WHEAT (10.5 PMX)": lowest PMX offer of the trusted wheat brokers on the Feed's Today, converted
+// to 10.5 protein (no loading premium). No PMX offer that day → the earlier value stays (Trends marks it carried).
+function fdSaveWheatPmx(){
+  const S=fdS();const tr=S.trust.WHEAT||{};
+  if(!Array.isArray(state.wheatPmx))state.wheatPmx=Array(12).fill(null);
+  if(!Array.isArray(state.wheatPmxAsOf))state.wheatPmxAsOf=Array(12).fill(null);
+  fdMonths().forEach(idx=>{const m=fdMN(idx);
+    const c=S.quotes.filter(q=>q.product==='WHEAT'&&q.month===m&&q.date===fdToday&&tr[q.broker]==='p'&&q.load==='PMX'&&q.ask!=null&&!q.excluded).map(q=>q.ask-(S.wAdj.pro[q.protein||'10.5']??0));
+    if(c.length){state.wheatPmx[idx]=Math.round(Math.min(...c)*100)/100;state.wheatPmxAsOf[idx]=fdToday}});
+}
+async function fdFilesB64(files){
+  const out=[];let total=0;
+  for(const f of files){if(f.size>TRADER_MAX_FILE_BYTES)throw{code:'big'};const b=await fileToBase64(f);total+=b.length;out.push({data:b,mediaType:f.type||'image/png'})}
+  if(total>8*1024*1024)throw{code:'big'};
+  return out;
+}
+async function fdRead(){
+  if(fdBusy)return;const S=fdS();const fr=S.type!=='FOB';
+  const text=fd$('fd_msg').value.trim();
+  if(!text&&!fdImgs.length){fd$('fd_status').textContent=fr?'Upload the table screenshot (or paste the table) first.':'Paste a message or upload an image first.';return}
+  fdBusy=true;fd$('fd_read').disabled=true;fd$('fd_status').textContent=fr?'Reading the table… (20–90 s)':'Reading… (10–60 s)';
+  try{
+    const images=await fdFilesB64(fdImgs);
+    const fn=httpsCallable(fbFunctions,'feedRead',{timeout:150000});
+    const kind=S.type==='CFR'?'CFR':fr?'FRT':'FOB';
+    const res=(await fn({kind,broker:fd$('fd_broker').value,text:text.slice(0,20000),images})).data||{};
+    if(kind==='CFR'){
+      const rows=(Array.isArray(res.rows)?res.rows:[]).map(r=>({product:String(r.product||'').toUpperCase()==='CORN'?'CORN':'SBM',seller:String(r.seller||'').trim(),months:(Array.isArray(r.months)?r.months:[]).map(m=>MONTHS_FULL.find(x=>x.toLowerCase()===String(m).slice(0,3).toLowerCase())).filter(Boolean),price:fdNum(r.price)})).filter(r=>r.seller&&r.months.length&&r.price!=null);
+      fdCfrParsed={rows};fdCfrOff=new Set();fd$('fd_status').textContent=rows.length?`${rows.length} CFR offers read. Check the table, then apply.`:'No CFR offers found.';fdRenderCfrParsed();
+    }else if(fr){
+      const rows=(Array.isArray(res.rows)?res.rows:[]).map(r=>({country:['VN','MY','ID'].includes(r.country)?r.country:String(r.country||''),no:String(r.no??''),name:String(r.name||''),load:String(r.load||''),disport:String(r.disport||''),cargo:String(r.cargo||''),months:Object.fromEntries(Object.entries(r.months||{}).map(([k,v])=>[MONTHS_FULL.find(m=>m.toLowerCase()===String(k).slice(0,3).toLowerCase())||k,fdNum(v)]))}));
+      fdFrParsed={title:String(res.title||''),rows};fd$('fd_status').textContent=rows.length?`${rows.length} freight rows read. Check the mapped rows, then use them for freight.`:'No freight rows found.';fdRenderFrParsed();
+    }else{
+      const br=fd$('fd_broker').value;
+      fdParsed=(Array.isArray(res.rows)?res.rows:[]).map(r=>{const month=MONTHS_FULL.find(m=>m.toLowerCase()===String(r.month||'').slice(0,3).toLowerCase())||'Jan';const product=FD_PK.includes(r.product)?r.product:'OTHER';
+        const tracked=product!=='OTHER'&&!!(S.trust[product]||{})[br];
+        return{product,month,half:String(r.half||''),ask:fdNum(r.ask),bid:fdNum(r.bid),basis:String(r.basis||''),firm:String(r.firm||''),seller:String(r.seller||''),protein:r.protein?String(Number(r.protein).toFixed(1)):'',load:['UPR','TOPOFF','PMX'].includes(r.load)?r.load:'',approx:!!r.approx,note:[String(r.note||''),product!=='OTHER'&&!tracked?'not tracked for this broker':''].filter(Boolean).join(' · '),raw:String(r.raw||''),on:tracked}});
+      fd$('fd_status').textContent=fdParsed.length?`${fdParsed.length} rows read. Check, correct, add.`:'No quotes found in the message.';fdRenderParsed();
+    }
+  }catch(e){
+    fd$('fd_status').textContent=e&&e.code==='big'?'Images too large (max 5 MB each, 8 MB total).':('Reading failed: '+((e&&e.message)||'try again')+'.');
+  }finally{fdBusy=false;fd$('fd_read').disabled=false}
+}
+
+
+// ===================== TRENDS (2026-12-25, Mete) =====================
+// Editor-only tab. Daily history of what reached Input: FOB (after Feed apply), freight, CFR market
+// (Feed best offer), our indication, Vietnam Replacement (same formulas as the Vietnam tab, recomputed
+// from that day's saved values) and the Trends-only WHEAT 10.5 PMX (lowest trusted PMX offer). Data:
+// Firestore trends/{YYYY-MM-DD}, written by collector.py with the end-of-day log (plus a backfill from
+// logs/), and today's live Input on top. Futures = daily settlement series in prices/{product}.
+const TR_RANGES={'1D':1,'7D':7,'15D':15,'30D':30,'90D':90,'180D':180,'360D':360};
+const TR_CATS=[['FOB','FOB'],['FRT','Freight'],['FUT','Futures'],['CFR','CFR market']];
+const TR_COL=['#7fb0ff','#b39cff','#3fc1c3','#e0a36b','#ff6fb3','#a7d36b'];
+const TR_FOB={ASBM:['ASBM','ASBM'],BRZ:['BRZSBMP','BRA SBM'],ARGC:['ARGCORN','ARG CORN (PMX)'],BRAC:['BRACORN','BRA CORN (PMX)'],WHEAT:[null,'WHEAT (10.5 PMX)']};
+const TR_FUT={SBM:'Soymeal (ZM)',CORN:'Corn (ZC)',WHEAT:'Wheat (ZW)'};
+const TR={cat:'FOB',ser:'ASBM',ctry:'VN',frow:'5M2C',mon:null,rng:'90D',sel:null,add:[]};
+let trDocs=null,trLoading=null,trErr=null;
+const trRepl={};
+const trDateObj=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const trFd=s=>{const d=trDateObj(s);return `${String(d.getDate()).padStart(2,'0')}-${MONTHS_FULL[d.getMonth()]}-${String(d.getFullYear()).slice(2)}`};
+const trMk=(y,m)=>y*12+m,trMkName=k=>`${MONTHS_FULL[k%12]}-${String(Math.floor(k/12)).slice(2)}`;
+const trR2=v=>Math.round(v*100)/100;
+const trNumOrNull=v=>{const n=v==null||v===''?NaN:Number(v);return Number.isFinite(n)?n:null};
+
+function trLiveDoc(){   // today's values straight from the live Input (newer than the last end-of-day record)
+  const frt=c=>Object.fromEntries(FD_FR[c].rows.map(([k])=>[k,(fdFrRef(c)[k]||[]).slice()]));
+  return {date:fdLocalDate(),live:true,fob:JSON.parse(JSON.stringify(state.fob||{})),frt:{VN:frt('VN'),MY:frt('MY'),ID:frt('ID')},
+    cfrMarket:(state.cfrMarket||[]).slice(),cornCfrMarket:(state.cornCfrMarket||[]).slice(),indication:(state.indication||[]).slice(),
+    cornIndication:(state.cornIndication||[]).slice(),wheatSale:(state.wheatSale||[]).slice(),wheatPmx:(state.wheatPmx||[]).slice(),wheatPmxAsOf:(state.wheatPmxAsOf||[]).slice()};
+}
+async function trLoad(force){
+  if(force){trDocs=null;trLoading=null;Object.keys(trRepl).forEach(k=>delete trRepl[k])}
+  if(trDocs)return trDocs;if(trLoading)return trLoading;
+  trLoading=(async()=>{
+    const start=fdLocalDate(new Date(Date.now()-400*864e5));
+    const snap=await getDocs(query(collection(db,'trends'),where('date','>=',start),orderBy('date')));
+    trDocs=snap.docs.map(d=>d.data()).filter(d=>d&&typeof d.date==='string').sort((a,b)=>a.date.localeCompare(b.date));
+    return trDocs;
+  })().catch(e=>{trErr=e;trLoading=null;throw e});
+  return trLoading;
+}
+function trAllDocs(){const L=trLiveDoc();const d=(trDocs||[]).filter(x=>x.date<L.date);d.push(L);return d}
+// calendar slot → absolute month for a record dated `date` (Input arrays roll: earlier slots are next year)
+const trAbs=(date,idx)=>{const d=trDateObj(date);return idx>=d.getMonth()?trMk(d.getFullYear(),idx):trMk(d.getFullYear()+1,idx)};
+function trDocAt(docs,date){let lo=0,hi=docs.length-1,r=null;while(lo<=hi){const m=(lo+hi)>>1;if(docs[m].date<=date){r=docs[m];lo=m+1}else hi=m-1}return r}
+function trReplFor(doc){   // Vietnam Replacement (same-month) recomputed from that day's saved values
+  if(trRepl[doc.date]&&!doc.live)return trRepl[doc.date];
+  const out={SBM:Array(12).fill(null),CORN:Array(12).fill(null)};
+  const saved=state;
+  try{
+    state=Object.assign({},saved,{fob:doc.fob||saved.fob,freight:(doc.frt&&doc.frt.VN)||saved.freight,cornIndication:doc.cornIndication||saved.cornIndication,wheatSale:doc.wheatSale||saved.wheatSale});
+    for(let i=0;i<12;i++){
+      try{const v=computeMonth(i).replacement;out.SBM[i]=Number.isFinite(v)?v:null}catch(e){}
+      try{const v=computeCorn(i).replacement;out.CORN[i]=Number.isFinite(v)?v:null}catch(e){}
+    }
+  }finally{state=saved}
+  if(!doc.live)trRepl[doc.date]=out;
+  return out;
+}
+function trFutMap(p){
+  const P=newsPrices[p];const bars=(P&&Array.isArray(P.bars))?P.bars:[];
+  const m=new Map();bars.forEach(b=>{if(b&&b.t&&b.c!=null){const d=new Date(b.t);m.set(`${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}-${String(d.getUTCDate()).padStart(2,'0')}`,b.c)}});
+  const dates=[...m.keys()].sort();return {m,dates};
+}
+function trFutAt(p,date){const F=trFutMap(p);if(F.m.has(date))return F.m.get(date);let r=null;for(const d of F.dates){if(d<=date)r=F.m.get(d);else break}return r}
+// series catalogue: key → {l, cat, val(date) , carry(date)}
+function trSeries(key){
+  const [cat,a,b]=key.split(':');
+  const docs=trAllDocs();
+  const one=(d,arrOf)=>{const idx=TR.mon%12;if(trAbs(d.date,idx)!==TR.mon)return null;const arr=arrOf(d);return arr?trNumOrNull(arr[idx]):null};
+  const monthly=(arrOf,carryOf)=>({val:date=>{const d=trDocAt(docs,date);if(!d||TR.mon==null)return null;let v=one(d,arrOf);
+      if(v==null&&d.live&&docs.length>1)v=one(docs[docs.length-2],arrOf);   // today's live Input has no value yet → last record
+      return v},
+    carry:date=>{if(!carryOf)return false;const d=trDocAt(docs,date);if(!d)return false;const idx=TR.mon%12;return carryOf(d,idx)}});
+  if(cat==='FOB'){const [ik,l]=TR_FOB[a];return Object.assign({l,cat},a==='WHEAT'?monthly(d=>d.wheatPmx,(d,idx)=>!!(d.wheatPmxAsOf&&d.wheatPmxAsOf[idx]&&d.wheatPmxAsOf[idx]<d.date)):monthly(d=>d.fob&&d.fob[ik]))}
+  if(cat==='FRT')return Object.assign({l:`${a} ${FD_FL[b]||b}`,cat},monthly(d=>d.frt&&d.frt[a]&&d.frt[a][b]));
+  if(cat==='FUT')return {l:TR_FUT[a],cat,val:date=>trFutAt(a,date),carry:()=>false};
+  if(cat==='CFR')return Object.assign({l:a==='SBM'?'SBM CFR VN · market':'Corn CFR VN · market',cat},monthly(d=>a==='SBM'?d.cfrMarket:d.cornCfrMarket));
+  if(cat==='IND')return Object.assign({l:a==='SBM'?'SBM CFR VN · our indication':'Corn CFR VN · our indication',cat},monthly(d=>a==='SBM'?d.indication:d.cornIndication));
+  if(cat==='REPL')return Object.assign({l:a==='SBM'?'SBM CFR VN · replacement':'Corn CFR VN · replacement',cat},monthly(d=>trReplFor(d)[a]));
+  return {l:key,cat,val:()=>null,carry:()=>false};
+}
+const trMainKey=()=>TR.cat==='FOB'?'FOB:'+TR.ser:TR.cat==='CFR'?'CFR:'+TR.ser:TR.cat==='FUT'?'FUT:'+TR.ser:`FRT:${TR.ctry}:${TR.frow}`;
+function trTimeline(){
+  if(TR.cat==='FUT'){const F=trFutMap(TR.ser);const cut=fdLocalDate(new Date(Date.now()-400*864e5));return F.dates.filter(d=>d>=cut)}
+  return trAllDocs().map(d=>d.date);
+}
+function trAddOptions(){
+  const o=[];
+  const fob=()=>Object.keys(TR_FOB).map(k=>['FOB:'+k,TR_FOB[k][1]]);
+  const fut=()=>Object.keys(TR_FUT).map(k=>['FUT:'+k,TR_FUT[k]]);
+  const cfr=()=>[['CFR:SBM','SBM CFR VN · market'],['CFR:CORN','Corn CFR VN · market']];
+  const frt=()=>Object.keys(FD_FR).flatMap(c=>FD_FR[c].rows.map(([k])=>[`FRT:${c}:${k}`,`${c} ${FD_FL[k]}`]));
+  if(TR.cat==='CFR'){o.push(['Ours',[[`IND:${TR.ser}`,trSeries(`IND:${TR.ser}`).l],[`REPL:${TR.ser}`,trSeries(`REPL:${TR.ser}`).l]]],['FOB',fob()],['Futures',fut()])}
+  else if(TR.cat==='FOB')o.push(['Futures',fut()],['CFR market',cfr()]);
+  else if(TR.cat==='FUT')o.push(['FOB',fob()],['CFR market',cfr()]);
+  else o.push(['FOB',fob()],['Futures',fut()],['CFR market',cfr()]);
+  return o;
+}
+
+function trSeg(items,cur,attr){return items.map(([k,l])=>`<button type="button" class="${String(k)===String(cur)?'on':''}" data-${attr}="${fdEsc(k)}">${fdEsc(l)}</button>`).join('')}
+async function renderTrendsTab(force){
+  const el=document.getElementById('trendstab');if(!el)return;
+  if(!cteIsEditor()){el.innerHTML='';return}
+  if(!el.dataset.built){el.innerHTML=trSkeleton();el.dataset.built='1';trWire()}
+  if(!trDocs||force){fd$('tr_status').textContent='Loading history…';try{await trLoad(force);fd$('tr_status').textContent=''}catch(e){console.error('trends load',e);fd$('tr_status').textContent='Could not load the history (trends/). Showing today only.';trDocs=trDocs||[]}}
+  trRender();
+}
+function trSkeleton(){return `
+<div class="tr-wrap">
+  <div class="tr-card"><div class="tr-ctl">
+    <div><span class="tr-lab">Category</span><div class="tr-seg" id="tr_cat"></div></div>
+    <div id="tr_ctryBox"><span class="tr-lab">Country</span><div class="tr-seg" id="tr_ctry"></div></div>
+    <div><span class="tr-lab">Series</span><div class="tr-seg" id="tr_ser"></div></div>
+  </div><div class="tr-ctl" style="margin-top:12px">
+    <div id="tr_monBox"><label class="tr-lab" for="tr_mon">Shipment month</label><select id="tr_mon"></select></div>
+    <div><span class="tr-lab">Range</span><div class="tr-seg" id="tr_rng"></div></div>
+    <div><label class="tr-lab" for="tr_go">Go to date</label><input type="date" id="tr_go"></div>
+    <div style="margin-left:auto"><button type="button" class="tr-btn" id="tr_reload" title="Reload history">↻</button></div>
+  </div><div class="tr-status" id="tr_status"></div></div>
+  <div class="tr-top">
+    <div class="tr-card" style="position:relative">
+      <div class="tr-head"><div class="tr-kpi" id="tr_kpi"></div><div class="tr-addw"><button type="button" class="tr-btn" id="tr_addB" aria-expanded="false">+ Add</button><div class="tr-pop" id="tr_pop" hidden></div></div></div>
+      <svg id="tr_chart" height="320" role="img" aria-label="Trend chart"></svg>
+      <div class="tr-legend" id="tr_legend"></div>
+    </div>
+    <div class="tr-card tr-day" id="tr_day"></div>
+  </div>
+  <div class="tr-card"><h3 id="tr_chgT" class="tr-h3">Changes</h3><div class="tr-scroll"><table class="tr-chg" id="tr_chg"></table></div><div class="tr-note" id="tr_chgNote"></div></div>
+</div>`}
+function trWire(){
+  fd$('tr_reload').onclick=()=>renderTrendsTab(true);
+  fd$('tr_mon').onchange=e=>{TR.mon=+e.target.value;trRender()};
+  fd$('tr_go').onchange=e=>{const t=e.target.value;const T=trTimeline();let i=-1;T.forEach((d,j)=>{if(d<=t)i=j});if(i<0)i=0;TR.sel=T[i];
+    const back=(Date.parse(T.at(-1))-Date.parse(TR.sel))/864e5;if(back>=TR_RANGES[TR.rng]){const fit=Object.entries(TR_RANGES).find(([,v])=>v>back);TR.rng=fit?fit[0]:'360D'}trRender()};
+  fd$('tr_addB').onclick=e=>{const p=fd$('tr_pop');p.hidden=!p.hidden;fd$('tr_addB').setAttribute('aria-expanded',String(!p.hidden));if(!p.hidden)trRenderPop();e.stopPropagation()};
+  document.addEventListener('click',e=>{const p=fd$('tr_pop');if(p&&!p.hidden&&!e.target.closest('.tr-addw')){p.hidden=true;fd$('tr_addB').setAttribute('aria-expanded','false')}});
+  const ro=new ResizeObserver(()=>{if(document.body.dataset.tab==='trendstab')trDraw()});ro.observe(fd$('tr_chart'));
+}
+function trRenderCtl(){
+  const now=new Date();const K0=trMk(now.getFullYear(),now.getMonth());if(TR.mon==null||TR.mon<K0)TR.mon=K0;
+  fd$('tr_cat').innerHTML=trSeg(TR_CATS,TR.cat,'k');
+  fd$('tr_cat').querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;TR.cat=k;TR.ser=k==='FOB'?'ASBM':(k==='FUT'||k==='CFR')?'SBM':TR.ser;
+    TR.add=TR.add.filter(a=>!a.startsWith(k+':')&&!((k==='FOB'||k==='FUT'||k==='CFR')&&a.startsWith('FRT:'))&&!(k!=='CFR'&&/^(IND|REPL):/.test(a)));TR.sel=null;trRender()});
+  const ser=TR.cat==='FOB'?Object.entries(TR_FOB).map(([k,v])=>[k,v[1]]):TR.cat==='FUT'?Object.entries(TR_FUT):TR.cat==='CFR'?[['SBM','SBM'],['CORN','Corn']]:FD_FR[TR.ctry].rows.map(([k])=>[k,FD_FL[k]]);
+  if(TR.cat==='FRT'&&!FD_FR[TR.ctry].rows.some(([k])=>k===TR.frow))TR.frow='5M2C';
+  fd$('tr_ser').innerHTML=trSeg(ser,TR.cat==='FRT'?TR.frow:TR.ser,'k');
+  fd$('tr_ser').querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(TR.cat==='FRT')TR.frow=k;else{if(TR.cat==='CFR')TR.add=TR.add.map(a=>a.replace(/^(IND|REPL):.*/,`$1:${k}`)).filter((a,i,arr)=>arr.indexOf(a)===i);TR.ser=k}trRender()});
+  fd$('tr_ctryBox').hidden=TR.cat!=='FRT';
+  fd$('tr_ctry').innerHTML=trSeg([['VN','Vietnam'],['MY','Malaysia'],['ID','Indonesia']],TR.ctry,'k');
+  fd$('tr_ctry').querySelectorAll('button').forEach(b=>b.onclick=()=>{TR.ctry=b.dataset.k;trRender()});
+  fd$('tr_monBox').hidden=TR.cat==='FUT';
+  fd$('tr_mon').innerHTML=Array.from({length:12},(_,i)=>K0+i).map(k=>`<option value="${k}"${k===TR.mon?' selected':''}>${MONTHS_FULL[k%12]}</option>`).join('');
+  fd$('tr_rng').innerHTML=trSeg(Object.keys(TR_RANGES).map(k=>[k,k]),TR.rng,'k');
+  fd$('tr_rng').querySelectorAll('button').forEach(b=>b.onclick=()=>{TR.rng=b.dataset.k;trRender()});
+  const T=trTimeline();if(T.length){if(!TR.sel||!T.includes(TR.sel))TR.sel=T.at(-1);fd$('tr_go').min=T[0];fd$('tr_go').max=T.at(-1);fd$('tr_go').value=TR.sel}
+  fd$('tr_addB').classList.toggle('has',TR.add.length>0);fd$('tr_addB').textContent=TR.add.length?`+ Add (${TR.add.length})`:'+ Add';
+}
+function trRenderPop(){
+  const p=fd$('tr_pop');
+  p.innerHTML=trAddOptions().map(([h,items])=>`<h4>${fdEsc(h)}</h4>`+items.map(([k,l])=>{const on=TR.add.includes(k),ci=TR.add.indexOf(k);return `<label><input type="checkbox" data-k="${fdEsc(k)}"${on?' checked':''}>${on?`<span class="sw" style="background:${TR_COL[ci%TR_COL.length]}"></span>`:''}${fdEsc(l)}</label>`}).join('')).join('')+'<div class="tr-note">Lines in another unit get their own scale (right axis); hover shows every value.</div>';
+  p.querySelectorAll('input').forEach(i=>i.onchange=()=>{const k=i.dataset.k;if(i.checked){if(!TR.add.includes(k))TR.add.push(k)}else TR.add=TR.add.filter(x=>x!==k);trRenderCtl();trDraw();trRenderDay();trRenderPop()});
+}
+function trDraw(){
+  const svg=fd$('tr_chart');if(!svg)return;
+  const W=svg.clientWidth||700,H0=+svg.getAttribute('height');
+  const key=trMainKey(),S0=trSeries(key);
+  const intraday=TR.rng==='1D'&&TR.cat==='FUT';
+  const same=k=>TR.cat==='CFR'&&/^(IND|REPL):/.test(k);
+  const ov=intraday?[]:TR.add;
+  const pad={l:52,r:ov.some(k=>!same(k))?58:18,t:14,b:28};
+  const T=trTimeline();let pts=[],xl,xs;
+  if(intraday){const P=newsPrices[TR.ser];const bars=(P&&Array.isArray(P.intraday))?P.intraday.slice(-120):[];pts=bars.map(b=>({x:b.t,y:b.c}));xs=[pts[0]?.x||0,pts.at(-1)?.x||1];xl=t=>{const d=new Date(t);return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}}
+  else{const last=T.at(-1);const cut=last?fdLocalDate(new Date(trDateObj(last).getTime()-TR_RANGES[TR.rng]*864e5)):'';const D=T.filter(d=>d>=cut);
+    pts=D.map((d,i)=>({x:i,d,y:S0.val(d)})).filter(p=>p.y!=null);xs=[0,Math.max(1,D.length-1)];xl=i=>D[i]?trFd(D[i]):'';
+    svg._D=D}
+  const D=svg._D||[];
+  const lines=ov.map((k,j)=>{const s=trSeries(k);const p=D.map((d,i)=>({x:i,d,y:s.val(d)})).filter(q=>q.y!=null);if(!p.length)return null;const v=p.map(q=>q.y);let a=Math.min(...v),b=Math.max(...v);const sp=(b-a)*.1||1;return{k,l:s.l,p,lo:a-sp,hi:b+sp,c:TR_COL[j%TR_COL.length],sh:same(k)}}).filter(Boolean);
+  trKpi(S0,pts);trLegend(S0,lines,intraday);
+  if(!pts.length){svg.setAttribute('viewBox',`0 0 ${W} ${H0}`);svg.innerHTML=`<text x="${W/2}" y="${H0/2}" text-anchor="middle" fill="var(--ink-2)" font-size="14">${intraday?'No intraday data yet':`No ${TR.cat==='FUT'?'':trMkName(TR.mon)+' '}values in this range`}</text>`;return}
+  const all=pts.map(p=>p.y).concat(...lines.filter(L=>L.sh).map(L=>L.p.map(q=>q.y)));let lo=Math.min(...all),hi=Math.max(...all);if(hi-lo<1){lo-=1;hi+=1}const sp=(hi-lo)*.1;lo-=sp;hi+=sp;
+  const X=x=>pad.l+(x-xs[0])/Math.max(1,xs[1]-xs[0])*(W-pad.l-pad.r),Y=y=>pad.t+(hi-y)/(hi-lo)*(H0-pad.t-pad.b);
+  const Yo=(L,y)=>L.sh?Y(y):pad.t+(L.hi-y)/(L.hi-L.lo)*(H0-pad.t-pad.b);const R0=lines.find(L=>!L.sh);
+  const path=(p,f)=>p.map((q,i)=>`${i?'L':'M'}${X(q.x).toFixed(1)},${f(q.y).toFixed(1)}`).join('');
+  let g='';
+  for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4,y=Y(v);g+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y}" y2="${y}" stroke="var(--hair)"/><text x="${pad.l-8}" y="${y+4}" text-anchor="end" font-size="11" fill="var(--ink-2)">${Math.round(v*10)/10}</text>`;
+    if(R0)g+=`<text x="${W-pad.r+8}" y="${y+4}" font-size="11" fill="${R0.c}">${Math.round((R0.lo+(R0.hi-R0.lo)*k/4)*10)/10}</text>`}
+  const tk=W<500?3:5;for(let k=0;k<tk;k++){const xv=intraday?xs[0]+(xs[1]-xs[0])*k/(tk-1):Math.round(xs[0]+(xs[1]-xs[0])*k/(tk-1));g+=`<text x="${X(xv)}" y="${H0-8}" text-anchor="${k===0?'start':k===tk-1?'end':'middle'}" font-size="11" fill="var(--ink-2)">${fdEsc(xl(xv))}</text>`}
+  lines.forEach(L=>g+=`<path d="${path(L.p,y=>Yo(L,y))}" fill="none" stroke="${L.c}" stroke-width="1.7" opacity=".9"/>`);
+  g+=`<path d="${path(pts,Y)}" fill="none" stroke="var(--orange)" stroke-width="2.6" stroke-linejoin="round"/>`;
+  if(!intraday&&pts.length<=100)g+=pts.filter(p=>S0.carry(p.d)).map(p=>`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="3.6" fill="var(--tr-card)" stroke="var(--orange)" stroke-width="1.8"/>`).join('');
+  if(!intraday){const si=D.indexOf(TR.sel);if(si>=0){const v=S0.val(TR.sel);g+=`<line x1="${X(si)}" x2="${X(si)}" y1="${pad.t}" y2="${H0-pad.b}" stroke="var(--ink)" stroke-dasharray="3 3" opacity=".5"/>`+(v!=null?`<circle cx="${X(si)}" cy="${Y(v)}" r="5" fill="var(--orange)" stroke="var(--tr-card)" stroke-width="2"/>`:'')}}
+  g+=`<g class="hov"></g><rect x="${pad.l}" y="${pad.t}" width="${W-pad.l-pad.r}" height="${H0-pad.t-pad.b}" fill="transparent" class="hit"/>`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H0}`);svg.innerHTML=g;
+  const hit=svg.querySelector('.hit'),hov=svg.querySelector('.hov');
+  const near=ev=>{const r=svg.getBoundingClientRect();const px=(ev.clientX-r.left)*(W/r.width);let best=pts[0];for(const p of pts)if(Math.abs(X(p.x)-px)<Math.abs(X(best.x)-px))best=p;return best};
+  hit.onpointermove=ev=>{const p=near(ev),tx=X(p.x);
+    const rows=[[xl(p.x),'#f1ebe3'],[`${S0.l}: ${trR2(p.y)}${!intraday&&S0.carry(p.d)?' (carried)':''}`,'#ff9a5c'],...lines.map(L=>{const q=L.p.find(z=>z.x===p.x);return [`${L.l}: ${q?trR2(q.y):'—'}`,'#f1ebe3']})];
+    const w=Math.max(...rows.map(r=>r[0].length))*6.7+18,h=rows.length*17+8,bx=tx+12+w>W-pad.r?tx-12-w:tx+12;
+    hov.innerHTML=`<line x1="${tx}" x2="${tx}" y1="${pad.t}" y2="${H0-pad.b}" stroke="var(--ink-2)" opacity=".4"/><circle cx="${tx}" cy="${Y(p.y)}" r="4" fill="var(--orange)"/>`+lines.map(L=>{const q=L.p.find(z=>z.x===p.x);return q?`<circle cx="${tx}" cy="${Yo(L,q.y)}" r="3.5" fill="${L.c}"/>`:''}).join('')+
+      `<rect x="${bx}" y="${pad.t}" width="${w}" height="${h}" rx="9" fill="#000" stroke="#3a3129" opacity=".95"/>`+rows.map((r,i)=>`<text x="${bx+9}" y="${pad.t+18+i*17}" font-size="12" font-weight="700" fill="${r[1]}">${fdEsc(r[0])}</text>`).join('')};
+  hit.onpointerleave=()=>{hov.innerHTML=''};
+  hit.onclick=ev=>{if(intraday)return;TR.sel=near(ev).d;trRender()};
+}
+function trKpi(S0,pts){
+  const last=pts.at(-1)?.y,first=pts[0]?.y;const ch=last!=null&&first!=null?trR2(last-first):null;
+  fd$('tr_kpi').innerHTML=`<span class="n">${fdEsc(S0.l)}${TR.cat!=='FUT'?' · '+trMkName(TR.mon):''}</span><b>${last==null?'—':trR2(last)}</b><span class="${ch>0?'up':ch<0?'dn':'eq'}" style="font-weight:800">${ch==null?'':(ch>0?'+':'')+ch+' in '+TR.rng}</span>`;
+}
+function trLegend(S0,lines,intraday){
+  const R0=lines.find(L=>!L.sh);
+  fd$('tr_legend').innerHTML=`<span><i style="background:var(--orange)"></i>${fdEsc(S0.l)}${TR.cat==='FUT'?(intraday?' · intraday':' · settlement'):''} · left axis</span>`+lines.map(L=>`<span><i style="background:${L.c}"></i>${fdEsc(L.l)}${L.sh?' · left axis':L===R0?' · right axis':''}</span>`).join('')+
+    (S0.cat==='FOB'&&TR.ser==='WHEAT'?'<span>○ carried: no PMX offer that day, earlier value kept</span>':'')+(TR.rng==='1D'&&TR.cat!=='FUT'?'<span>1D: one value per day — see the change table</span>':'');
+}
+function trRenderDay(){
+  const d=TR.sel;if(!d){fd$('tr_day').innerHTML='';return}
+  let keys=[];
+  if(TR.cat==='FOB')keys=Object.keys(TR_FOB).map(k=>'FOB:'+k).concat(Object.keys(TR_FUT).map(k=>'FUT:'+k));
+  else if(TR.cat==='FRT')keys=FD_FR[TR.ctry].rows.map(([k])=>`FRT:${TR.ctry}:${k}`);
+  else if(TR.cat==='FUT')keys=Object.keys(TR_FUT).map(k=>'FUT:'+k);
+  else keys=['SBM','CORN'].flatMap(k=>['CFR:'+k,'IND:'+k,'REPL:'+k]);
+  keys=[...keys,...TR.add.filter(k=>!keys.includes(k))];
+  fd$('tr_day').innerHTML=`<h2>Selected day</h2><div class="d">${trFd(d)}</div><table>${keys.map(k=>{const s=trSeries(k);const v=s.val(d);return `<tr><td>${fdEsc(s.l)}</td><td>${v==null?'—':trR2(v)}${s.carry(d)?' <span class="tr-carry">carried</span>':''}</td></tr>`}).join('')}</table>`;
+}
+function trRenderChg(){
+  const T=trTimeline();const L=T.length-1;let keys=[];
+  if(TR.cat==='FOB')keys=Object.keys(TR_FOB).map(k=>['FOB:'+k,k]);
+  else if(TR.cat==='FRT')keys=FD_FR[TR.ctry].rows.map(([k])=>[`FRT:${TR.ctry}:${k}`,k]);
+  else if(TR.cat==='FUT')keys=Object.keys(TR_FUT).map(k=>['FUT:'+k,k]);
+  else keys=[['CFR:SBM','SBM'],['CFR:CORN','CORN']];
+  const P=[['1D',1],['7D',5],['15D',11],['30D',21],['90D',63],['180D',126],['360D',252]];
+  const cur=TR.cat==='FRT'?TR.frow:TR.ser;
+  fd$('tr_chgT').textContent=`Changes · ${TR_CATS.find(c=>c[0]===TR.cat)[1]}${TR.cat!=='FUT'?' · '+trMkName(TR.mon):''}`;
+  fd$('tr_chg').innerHTML=`<thead><tr><th class="name">Series</th><th>Now</th>${P.map(p=>`<th>${p[0]}</th>`).join('')}</tr></thead><tbody>`+keys.map(([k,id])=>{const s=trSeries(k);const now=L>=0?s.val(T[L]):null;
+    return `<tr data-id="${fdEsc(id)}" class="${id===cur?'sel':''}"><td class="name">${fdEsc(s.l)}</td><td><b>${now==null?'—':trR2(now)}</b></td>${P.map(([,b])=>{const o=L-b>=0?s.val(T[L-b]):null;const c=now!=null&&o!=null?trR2(now-o):null;return `<td class="${c>0?'up':c<0?'dn':'eq'}">${c==null?'—':(c>0?'+':'')+c}</td>`}).join('')}</tr>`}).join('')+'</tbody>';
+  fd$('tr_chg').querySelectorAll('tbody tr').forEach(tr=>tr.onclick=()=>{if(TR.cat==='FRT')TR.frow=tr.dataset.id;else TR.ser=tr.dataset.id;trRender()});
+  fd$('tr_chgNote').textContent=`Change = latest value minus the value 1 / 5 / 11 / 21 / 63 / 126 / 252 records earlier. "—" = no value then (e.g. the ${TR.cat==='FUT'?'series':trMkName(TR.mon)+' month'} was not quoted yet, or the history does not reach back that far). Up is green, down is red.`;
+}
+function trRender(){if(!fd$('tr_cat'))return;trRenderCtl();trDraw();trRenderDay();trRenderChg();const p=fd$('tr_pop');if(p&&!p.hidden)trRenderPop()}
+
 </script>
 <script>
 if ('serviceWorker' in navigator) {
