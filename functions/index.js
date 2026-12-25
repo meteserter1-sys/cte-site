@@ -243,3 +243,179 @@ exports.classifyTraderNews = onCall({ secrets: [ANTHROPIC_API_KEY], timeoutSecon
 
   return sanitizeDraft(block.input);
 });
+
+// ===================== feedRead (2026-12-21, Mete) =====================
+// Backs the Input → Feed panel in index.html. Reads a broker's FOB message (text and/or screenshots)
+// or the freight desk's rate table and returns structured rows. Like classifyTraderNews it writes
+// nothing: the page shows the rows, Mete checks them, and only his clicks change state.
+const FEED_FOB_PROMPT = `You parse grain/oilseed FOB broker messages for a Vietnam importer's trading desk and turn them into quote rows by calling report_quotes.
+
+Products ("product"):
+- ASBM: ONLY Argentine standard soybean meal, 46.5 protein ("ARG 46,5 PROT SBM", "ARG SBM"), premium vs CBOT soymeal ("smF", "smH", "smK"...). Paraguayan (PY), 48 protein / hipro, EUDR or any other SBM origin or spec is OTHER (unless it is Brazilian, see BRZ).
+- BRZ: Brazilian soybean meal / pellets / hipro premium (BRA SBM, SBMP, Santos, Paranagua, Rio Grande sbm).
+- UPR: Argentine corn upriver (Up River, "upr", Rosario/San Lorenzo), premium.
+- BB: Argentine corn top-off (Bahia Blanca, Necochea, "neco/bb", "bb", "top off").
+- PMX: Argentine corn full panamax ("pnmx", "pmx", "up+neco/bb", "full pmx").
+- STS: Brazilian corn panamax (Santos, Tubarao, "sts/tub", Paranagua corn), premium.
+- WHEAT: Argentine milling wheat, flat USD/t. Fill "protein" from the spec with one decimal ("11.5/76/280" → "11.5"; the other numbers are test weight / falling number) and "load": "UPR" (upriver), "TOPOFF" (Neco/BB top off) or "PMX" (panamax up+neco/bb).
+- OTHER: anything else (barley, Paraguayan / 48-protein / EUDR SBM, other origins or products). Still report them as OTHER.
+
+Conventions:
+- "X v Y", "X vs Y", "X / Y" = ask X, bid Y. "@ 227" alone = ask 227. In a table, OFFER = ask, BID = bid.
+- "ns" = no seller (ask null). "nb" = no buyer (bid null). "seller asking bid" = ask null, note it.
+- "low 220´s" = bid about 221 with approx true.
+- A month pair like "Dec/Jan +12/11 vs +7" = Dec ask 12, Jan ask 11, bid 7 for both. A pair with one price = the same price for both months, one row per month. "MCH" = Mar.
+- "FH"/"1H" = first half, "LH"/"2H" = second half: put it in "half", the month stays the month.
+- Keep the sign of premiums. Put the futures reference in "basis" (e.g. "smF", "cH", "u", "z").
+- firm: "firm" if clearly firm or a named seller can sell; "indication" if called indication(s)/fwiw/idea; else "".
+- seller: a company named as seller (ADM, LDC, Cofco...), else "".
+- "raw": the exact fragment the row was read from. "month": three-letter English month.`;
+
+const FEED_FOB_TOOL = {
+  name: 'report_quotes',
+  description: 'Report every quote found in the message, one row per product + month.',
+  input_schema: {
+    type: 'object',
+    properties: {
+      rows: {
+        type: 'array',
+        items: {
+          type: 'object',
+          properties: {
+            product: { type: 'string', enum: ['ASBM', 'BRZ', 'UPR', 'BB', 'PMX', 'STS', 'WHEAT', 'OTHER'] },
+            month: { type: 'string' }, half: { type: 'string' },
+            ask: { type: ['number', 'null'] }, bid: { type: ['number', 'null'] },
+            basis: { type: 'string' }, firm: { type: 'string' }, seller: { type: 'string' },
+            protein: { type: 'string' }, load: { type: 'string' }, approx: { type: 'boolean' },
+            note: { type: 'string' }, raw: { type: 'string' },
+          },
+          required: ['product', 'month'],
+        },
+      },
+    },
+    required: ['rows'],
+  },
+};
+
+const FEED_FRT_PROMPT = `You read an ocean freight rate table for grain shipments from South America (ECSA) to Asia and report it by calling report_freight. The table has sections per destination: VIETNAM, MALAYSIA, INDONESIA. Each row has NO (row number — keep it exactly as written, e.g. "12" or "43A"), NAME (combination, e.g. "5M2C", "7C", "3C2D"), LOAD PORT, DISPORT, CARGO, UPRIVER / TOPOFF tonnages, load/discharge rates, and one USD/t rate per month column (e.g. JAN..JULY, possibly DEC).
+- country: "VN" Vietnam, "MY" Malaysia, "ID" Indonesia.
+- months: keys are three-letter English months (Jan..Dec), values the numbers exactly as printed; leave out empty cells.
+- Include every row of every section. Ignore footnotes.`;
+
+const FEED_FRT_TOOL = {
+  name: 'report_freight',
+  description: 'Report every row of the freight table.',
+  input_schema: {
+    type: 'object',
+    properties: {
+      title: { type: 'string' },
+      rows: {
+        type: 'array',
+        items: {
+          type: 'object',
+          properties: {
+            country: { type: 'string', enum: ['VN', 'MY', 'ID'] },
+            no: { type: 'string' }, name: { type: 'string' }, load: { type: 'string' },
+            disport: { type: 'string' }, cargo: { type: 'string' },
+            months: { type: 'object', additionalProperties: { type: 'number' } },
+          },
+          required: ['country', 'no', 'name', 'months'],
+        },
+      },
+    },
+    required: ['rows'],
+  },
+};
+
+// 2026-12-25: daily Vietnam CFR market table (rows = months, columns = sellers; merged cells span months)
+const FEED_CFR_PROMPT = `You read a daily CFR market table for Vietnam and report every offer by calling report_cfr. The table has a header row of sellers (e.g. BUNGE, LDC, ADM, CJ, ENERFO, GRL VN), and blocks per product: "SBM" and "SA/SAF CORN" (= corn). Each block has rows for months or periods (Jan, Feb, Mar, AMJJ, AM, JJ …) and one price per seller.
+- product: "SBM" or "CORN".
+- seller: the column header, as written.
+- months: the three-letter English months the price covers. A cell merged over several rows covers every month of those rows. Periods: "AMJJ" = Apr, May, Jun, Jul; "AM" = Apr, May; "JJ" = Jun, Jul; "FMA" = Feb, Mar, Apr; a single month = that month.
+- price: the number as printed. Leave out empty cells. Ignore colours and highlighting.`;
+const FEED_CFR_TOOL = {
+  name: 'report_cfr',
+  description: 'Report every offer of the CFR market table, one row per product + seller + cell.',
+  input_schema: {
+    type: 'object',
+    properties: {
+      rows: {
+        type: 'array',
+        items: {
+          type: 'object',
+          properties: {
+            product: { type: 'string', enum: ['SBM', 'CORN'] },
+            seller: { type: 'string' },
+            months: { type: 'array', items: { type: 'string' } },
+            price: { type: 'number' },
+          },
+          required: ['product', 'seller', 'months', 'price'],
+        },
+      },
+    },
+    required: ['rows'],
+  },
+};
+
+exports.feedRead = onCall({ secrets: [ANTHROPIC_API_KEY], timeoutSeconds: 180, memory: '512MiB' }, async (request) => {
+  if (!request.auth) throw new HttpsError('unauthenticated', 'Sign in required.');
+  const provider = request.auth.token && request.auth.token.firebase && request.auth.token.firebase.sign_in_provider;
+  if (provider === 'anonymous') throw new HttpsError('permission-denied', 'Anonymous sign-in is not allowed for this action.');
+
+  const data = request.data || {};
+  const kind = data.kind === 'FRT' ? 'FRT' : data.kind === 'CFR' ? 'CFR' : 'FOB';
+  const text = typeof data.text === 'string' ? data.text.trim().slice(0, 20000) : '';
+  const broker = typeof data.broker === 'string' ? data.broker.trim().slice(0, 60) : '';
+  const images = Array.isArray(data.images) ? data.images.slice(0, 4) : [];
+  if (!text && !images.length) throw new HttpsError('invalid-argument', 'Provide text or an image.');
+
+  const content = [];
+  let total = 0;
+  for (const im of images) {
+    const b64 = im && typeof im.data === 'string' ? im.data : '';
+    const mt = im && typeof im.mediaType === 'string' && /^image\/(png|jpeg|webp|gif)$/.test(im.mediaType) ? im.mediaType : 'image/png';
+    if (!b64) continue;
+    total += b64.length;
+    if (b64.length > MAX_B64_CHARS || total > 11 * 1024 * 1024) throw new HttpsError('invalid-argument', 'Images too large.');
+    content.push({ type: 'image', source: { type: 'base64', media_type: mt, data: b64 } });
+  }
+  let instr = '';
+  if (kind === 'FOB' && broker) instr += `Broker who sent it: ${broker}.\n\n`;
+  if (text) instr += `${kind === 'FOB' ? 'Message' : 'Table as text'}:\n"""\n${text}\n"""\n\n`;
+  if (!text) instr += 'Read it from the attached image(s).\n\n';
+  instr += kind === 'FOB' ? 'Report the quotes by calling report_quotes.' : kind === 'CFR' ? 'Report the offers by calling report_cfr.' : 'Report the table by calling report_freight.';
+  content.push({ type: 'text', text: instr });
+
+  const tool = kind === 'FOB' ? FEED_FOB_TOOL : kind === 'CFR' ? FEED_CFR_TOOL : FEED_FRT_TOOL;
+  const model = process.env.CLAUDE_MODEL || 'claude-sonnet-5';
+  let resp;
+  try {
+    resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-api-key': ANTHROPIC_API_KEY.value(), 'anthropic-version': '2023-06-01' },
+      body: JSON.stringify({
+        model,
+        max_tokens: 8000,
+        system: kind === 'FOB' ? FEED_FOB_PROMPT : kind === 'CFR' ? FEED_CFR_PROMPT : FEED_FRT_PROMPT,
+        tools: [tool],
+        tool_choice: { type: 'tool', name: tool.name },
+        messages: [{ role: 'user', content }],
+      }),
+    });
+  } catch (e) {
+    logger.error('feedRead: fetch to Anthropic failed', e);
+    throw new HttpsError('unavailable', 'Could not reach the reader. Try again.');
+  }
+  if (!resp.ok) {
+    const bodyText = await resp.text().catch(() => '');
+    logger.error('feedRead: Anthropic API error', resp.status, bodyText.slice(0, 500));
+    throw new HttpsError('internal', `Reader error (${resp.status}).`);
+  }
+  const json = await resp.json();
+  const block = (json.content || []).find((b) => b.type === 'tool_use' && b.name === tool.name);
+  if (!block || !block.input || !Array.isArray(block.input.rows)) {
+    logger.error('feedRead: no structured result', JSON.stringify(json).slice(0, 500));
+    throw new HttpsError('internal', 'The reader did not return a structured result.');
+  }
+  return { title: String(block.input.title || '').slice(0, 200), rows: block.input.rows.slice(0, 400) };
+});
