@@ -99,5 +99,11 @@ service cloud.firestore {
       allow read: if isAuthed();
       allow write: if false;
     }
+    // 2026-12-25, Mete: Trends tab history — small daily records written by collector.py (service
+    // account, bypasses rules). The page only reads them.
+    match /trends/{date} {
+      allow read: if isAuthed();
+      allow write: if false;
+    }
   }
 }
